@@ -1,0 +1,2026 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel de Sinistros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: barra de filtros fixa no topo, faixa de KPIs, insights automáticos, grade de gráficos de 12 colunas, tabelas em abas. Modais para detalhar. */
+:root{
+  --bg:#F2F5F7; --surface:#FFFFFF; --surface-2:#EAEFF3; --ink:#13202B; --muted:#586878; --line:#DAE1E7;
+  --accent:#1F5BFF; --accent-ink:#FFFFFF; --good:#13805A; --warn:#B66A00; --bad:#C93A3A;
+  --heat-hi:#FFFFFF; --shadow:0 1px 2px rgba(19,32,43,.06),0 8px 24px rgba(19,32,43,.06);
+  --t0:#4B6FD6; --t1:#2C9FCB; --t2:#E08A2E; --t3:#9A5FD0; --t4:#D14B4B; --t5:#7E9330; --t6:#1F9D8F;
+  --f-display:'Bricolage Grotesque','IBM Plex Sans',system-ui,sans-serif;
+  --f-body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0C131A; --surface:#131C25; --surface-2:#1B2733; --ink:#E6EDF3; --muted:#92A4B5; --line:#243342;
+  --accent:#6F95FF; --accent-ink:#0B1220; --good:#3CC593; --warn:#F0B04A; --bad:#FF7878;
+  --heat-hi:#0B1220; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+  --t0:#7C9BF2; --t1:#52BDE8; --t2:#F2A64F; --t3:#B98AE8; --t4:#FF7B7B; --t5:#A3BA55; --t6:#45C4B5; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C131A; --surface:#131C25; --surface-2:#1B2733; --ink:#E6EDF3; --muted:#92A4B5; --line:#243342;
+  --accent:#6F95FF; --accent-ink:#0B1220; --good:#3CC593; --warn:#F0B04A; --bad:#FF7878;
+  --heat-hi:#0B1220; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+  --t0:#7C9BF2; --t1:#52BDE8; --t2:#F2A64F; --t3:#B98AE8; --t4:#FF7B7B; --t5:#A3BA55; --t6:#45C4B5; color-scheme:dark}
+
+/* Vidro: só em camadas que flutuam sobre o conteúdo (filtros fixos, navegação móvel, menus, modal) */
+:root{--glass-bg:rgba(255,255,255,.62);--glass-line:rgba(255,255,255,.7);--glass-blur:blur(18px) saturate(170%);--glass-shine:inset 0 1px 0 rgba(255,255,255,.6);
+  --amb-1:rgba(31,91,255,.10);--amb-2:rgba(19,128,90,.07)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--glass-bg:rgba(19,28,37,.58);--glass-line:rgba(255,255,255,.10);--glass-shine:inset 0 1px 0 rgba(255,255,255,.07);--amb-1:rgba(111,149,255,.14);--amb-2:rgba(60,197,147,.08)}}
+:root[data-theme="dark"]{--glass-bg:rgba(19,28,37,.58);--glass-line:rgba(255,255,255,.10);--glass-shine:inset 0 1px 0 rgba(255,255,255,.07);--amb-1:rgba(111,149,255,.14);--amb-2:rgba(60,197,147,.08)}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5;padding:0;background-image:radial-gradient(60rem 40rem at 8% -5%,var(--amb-1),transparent 60%),radial-gradient(50rem 36rem at 100% 105%,var(--amb-2),transparent 60%);background-attachment:fixed}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1480px;margin-inline:auto}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--f-display);margin:0;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+
+/* Estrutura: barra lateral de abas + conteúdo */
+.app{display:grid;grid-template-columns:92px minmax(0,1fr);min-height:100%}
+.nav{background:var(--surface);border-right:1px solid var(--line)}
+.rail{position:sticky;top:env(safe-area-inset-top,0px);display:flex;flex-direction:column;gap:6px;padding:16px 8px}
+.rb .sh-l{display:none}
+.rb{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 4px 9px;border:0;background:none;border-radius:12px;color:var(--muted);font-size:12px;line-height:1.15;text-align:center;transition:background .15s,color .15s,transform .15s}
+.rb svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.rb:hover{background:var(--surface-2);color:var(--ink)}
+.rb:hover svg{transform:translateY(-2px)}
+.rb[aria-selected="true"]{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-weight:500}
+.rb .bd{position:absolute;top:3px;right:10px;min-width:19px;height:19px;padding:0 4px;border-radius:999px;background:var(--bad);color:var(--accent-ink);font:600 12px/19px var(--f-mono);font-style:normal;text-align:center}
+.rb .bd[hidden]{display:none}
+.main{padding:0 clamp(16px,2.2vw,32px) 48px;min-width:0}
+.panel:not([hidden]){animation:fadein .4s var(--ease) both}
+.panel>section:first-child{margin-top:20px}
+@keyframes fadein{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .nav{position:fixed;left:0;right:0;bottom:0;z-index:30;border-right:0;border-top:1px solid var(--line)}
+  .rail{position:static;flex-direction:row;justify-content:space-around;gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+  .rb{flex:1 1 0;min-width:0;padding:7px 2px 6px;font-size:12px}
+  .rb .lg-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .rb .sh-l{display:inline}
+  .rb .bd{right:calc(50% - 22px)}
+  .main{padding-bottom:96px}
+}
+
+/* Cabeçalho */
+.top{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;padding-block:24px 16px}
+.top h1{font-size:clamp(26px,3.4vw,38px);line-height:1.05}
+.top .meta{color:var(--muted);margin-top:6px;font-size:13px}
+.top .meta b{color:var(--ink);font-weight:500}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.pref{position:relative}
+.pbtn{display:inline-flex;align-items:center;gap:7px;min-height:36px}
+.pbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:260px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:var(--shadow)}
+.pmenu[hidden]{display:none}
+.pmenu hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+.pi{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:40px;padding:6px 10px;border:0;background:transparent;border-radius:8px;font-size:13.5px;color:var(--ink);text-align:left}
+button.pi:hover{background:var(--bg)}
+.pi.st .seg button{padding:6px 11px;font-size:12.5px;min-height:32px}
+.sw{position:relative;flex:none;width:34px;height:20px;border-radius:99px;background:var(--line);transition:background .18s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .18s}
+.pi[aria-checked="true"] .sw{background:var(--accent)}
+.pi[aria-checked="true"] .sw::after{transform:translateX(14px)}
+@media (max-width:520px){.pref{width:100%}.pbtn{width:100%;justify-content:center}.pmenu{left:0;right:0;min-width:0}}
+.btn{min-height:32px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:13px;transition:background .15s,border-color .15s,transform .15s}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:500}
+
+/* Filtros */
+.filters{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-block:1px solid var(--line);margin-inline:calc(-1 * clamp(16px,2.2vw,32px));padding:12px clamp(16px,2.2vw,32px)}
+.frow{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;max-width:1480px;margin-inline:auto}
+.fg{display:flex;flex-direction:column;gap:5px;min-width:0}
+.fg>label,.fg>span.l{font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.fg select{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0;max-width:100%}
+.pair{display:flex;gap:6px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12.5px;transition:background .15s,border-color .15s,color .15s,box-shadow .15s}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--dot,var(--muted));display:inline-block}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:hover{border-color:var(--accent)}
+.fhead{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;max-width:1480px;margin-inline:auto;margin-bottom:10px}
+.count{display:flex;align-items:baseline;gap:8px;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.count b{font-size:20px;color:var(--ink);font-family:var(--f-display);font-weight:700;font-variant-numeric:tabular-nums}
+.fsum{flex:1 1 200px;min-width:0;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fsum b{color:var(--ink);font-weight:500}
+.filters.collapsed .frow{display:none}
+.filters.collapsed .fhead{margin-bottom:0}
+.filters{padding-block:10px}
+@media (max-width:900px){.filters{position:static}}
+
+/* Grades e cartões */
+section{margin-top:28px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.sec-h h2{font-size:20px}
+.sec-h p{margin:0;color:var(--muted);font-size:13px}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+@media (max-width:1100px){.s4,.s5,.s6,.s7,.s8{grid-column:span 12}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0;box-shadow:var(--shadow)}
+.card h3{font-size:16px}
+.card .q{color:var(--muted);font-size:12.5px;margin:2px 0 12px}
+.card-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;border:0;min-height:32px;padding:4px 12px;font-size:12px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.chart{position:relative;height:290px}
+.chart.tall{height:340px}
+.chart.short{height:240px}
+.rise{animation:rise .55s var(--ease) both;animation-delay:calc(var(--d,0) * 45ms)}
+@keyframes rise{from{opacity:.35;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.kpis{grid-template-columns:minmax(0,1fr)}}
+.kpi{position:relative;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px 12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px;min-width:0;transition:transform .18s,border-color .18s}
+.kpi:hover{transform:translateY(-3px);border-color:var(--accent)}
+.kpi .lab{font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.kpi .val{font-family:var(--f-display);font-weight:700;font-size:clamp(26px,2.6vw,34px);line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpi .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:22px}
+.kpi .sub{color:var(--muted);font-size:12px}
+.kpi svg{display:block;width:100%;height:30px;margin-top:6px;overflow:visible}
+.delta{font-family:var(--f-mono);font-size:12px;padding:1px 7px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+.delta.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:color-mix(in srgb,var(--bad) 70%,var(--ink))}
+.delta.good{background:color-mix(in srgb,var(--good) 16%,transparent);color:color-mix(in srgb,var(--good) 70%,var(--ink))}
+
+/* Insights */
+.kpis.k9{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1100px){.kpis.k9{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis.k9 .kpi:last-child{grid-column:span 2}}
+@media (max-width:520px){.kpis.k9{grid-template-columns:minmax(0,1fr)}.kpis.k9 .kpi:last-child{grid-column:auto}}
+.nb{margin:12px 0 0;padding:8px 12px;border-radius:8px;border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);background:color-mix(in srgb,var(--warn) 12%,transparent);font-size:12.5px;line-height:1.45}
+.nb[hidden]{display:none}
+.kpis.k5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1100px){.kpis.k5{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis.k5 .kpi:last-child{grid-column:span 2}}
+@media (max-width:520px){.kpis.k5{grid-template-columns:minmax(0,1fr)}.kpis.k5 .kpi:last-child{grid-column:auto}}
+.kpi.st{cursor:pointer;text-align:left;font:inherit;color:inherit}
+.kpi.st[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 28%,transparent),var(--shadow)}
+.kpi.st .go{margin-top:4px;font-size:12px;color:var(--accent);font-weight:600}
+.xp{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:200;font-size:13px;box-shadow:var(--shadow);max-width:90vw;text-align:center}
+.toast[hidden]{display:none}
+.ct{display:flex;align-items:center;gap:9px;margin-bottom:12px;min-width:0}
+.ct h3{min-width:0}
+.ti{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.ti svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.info{position:relative;flex:none;width:22px;height:22px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);transition:background .15s,color .15s}
+.info::before{content:"";position:absolute;inset:-5px}
+.info svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.info:hover,.info[aria-expanded="true"]{background:var(--accent);color:var(--accent-ink)}
+.card .q.qh{display:none}
+.ipop{position:fixed;z-index:70;max-width:300px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.45;box-shadow:var(--shadow);pointer-events:none}
+.ipop[hidden]{display:none}
+
+.mrow{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+.mrow label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.mrow .inp{display:flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:0 10px}
+.mrow input{width:96px;border:0;background:none;padding:8px 0;color:var(--ink);font-variant-numeric:tabular-nums;outline-offset:6px}
+.ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:1100px){.ins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ins{grid-template-columns:minmax(0,1fr)}}
+.in{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;text-align:left;min-width:0;box-shadow:var(--shadow)}
+button.in{transition:transform .18s,border-color .18s}
+button.in:hover{transform:translateY(-3px);border-color:var(--accent)}
+.in h3{font-size:15px;line-height:1.25}
+.in p{margin:0;color:var(--muted);font-size:13px}
+.in p b{color:var(--ink);font-weight:600}
+.insmore{grid-column:1/-1;justify-self:start;min-height:36px;padding:7px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--accent);font-size:13px;font-weight:500}
+.insmore:hover{border-color:var(--accent)}
+.tag{align-self:flex-start;font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px}
+.tag.alerta{background:color-mix(in srgb,var(--bad) 16%,transparent);color:color-mix(in srgb,var(--bad) 70%,var(--ink))}
+.tag.atencao{background:color-mix(in srgb,var(--warn) 18%,transparent);color:color-mix(in srgb,var(--warn) 70%,var(--ink))}
+.tag.info{background:color-mix(in srgb,var(--accent) 16%,transparent);color:color-mix(in srgb,var(--accent) 70%,var(--ink))}
+.tag.ok{background:color-mix(in srgb,var(--good) 16%,transparent);color:color-mix(in srgb,var(--good) 70%,var(--ink))}
+.go{margin-top:auto;font-size:12px;color:var(--accent)}
+
+/* Mapas de calor */
+.heat{overflow-x:auto}
+.heat table{border-collapse:separate;border-spacing:3px;width:100%;min-width:560px;font-family:var(--f-mono);font-size:12px}
+.heat th{font-weight:400;color:var(--muted);text-align:center;padding:2px 4px;white-space:nowrap}
+.heat th.r{text-align:left;padding-right:10px}
+.heat td{text-align:center;padding:7px 2px;border-radius:5px;background:color-mix(in srgb,var(--accent) calc(var(--v) * 1%),var(--surface-2));transition:background .5s}
+.heat td[data-hi]{color:var(--heat-hi)}
+.heat tr.clk th.r{cursor:pointer}
+.heat tr.clk th.r:hover{color:var(--accent)}
+
+/* Tabelas */
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:12px}
+.tabs button{background:none;border:0;min-height:36px;padding:8px 14px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:500}
+.tw{overflow-x:auto}
+table.dt{width:100%;border-collapse:collapse;font-size:13px}
+.dt th{font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+.dt th.n,.dt td.n{text-align:right;font-variant-numeric:tabular-nums}
+.dt th[aria-sort]::after{content:attr(data-arrow);margin-left:4px;color:var(--accent)}
+.dt td{padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.dt tbody tr{cursor:pointer;transition:background .12s}
+.dt tbody tr:hover{background:var(--surface-2)}
+.more{margin-top:10px}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--surface-2)}
+.pill.pago,.pill.sim{background:color-mix(in srgb,var(--good) 16%,transparent);color:color-mix(in srgb,var(--good) 70%,var(--ink))}
+.pill.em_analise{background:color-mix(in srgb,var(--warn) 18%,transparent);color:color-mix(in srgb,var(--warn) 70%,var(--ink))}
+.pill.aberto{background:color-mix(in srgb,var(--accent) 16%,transparent);color:color-mix(in srgb,var(--accent) 70%,var(--ink))}
+.pill.negado,.pill.nao{background:color-mix(in srgb,var(--bad) 16%,transparent);color:color-mix(in srgb,var(--bad) 70%,var(--ink))}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--dot)}
+
+/* Gráficos SVG */
+.cx{position:absolute;inset:0;overflow:hidden}
+.cx svg{display:block;max-width:100%}
+.cx .gl{stroke:var(--line);stroke-width:1}
+.cx .ax{font:12px var(--f-body);fill:var(--muted)}
+.cx .vl{font:600 12px var(--f-body);fill:var(--ink);pointer-events:none}
+.cx .vl.in{fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:2.5px;stroke-linejoin:round}
+.cx .dl{font:600 12px var(--f-body);fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.5);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.cx .pb{fill:var(--surface);stroke:var(--line);pointer-events:none}
+.cx .hit{fill:transparent}
+.cx.clk .hit,.cx.clk .arc,.cx.clk .bub{cursor:pointer}
+.cx .hit:hover{fill:var(--ink);fill-opacity:.07}
+.cx .bar,.cx .ln,.cx .pt{pointer-events:none}
+.cx .ln{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cx .arc{fill:none;transition:opacity .15s}
+.cx .donut:hover .arc:not(:hover){opacity:.5!important}
+.cx .bub{transition:fill-opacity .15s}
+.cx .bub:hover{fill-opacity:.7!important}
+.cx .cbig{font:700 24px var(--f-display);fill:var(--ink)}
+.cx .csm{font:12px var(--f-body);fill:var(--muted)}
+.cx .lg{display:flex;flex-wrap:wrap;gap:2px 8px;justify-content:center;align-content:flex-start;padding:8px 8px 0}
+.cx .lgi,.cx .lgd{display:inline-flex;align-items:center;gap:5px;min-height:32px;background:none;border:0;padding:3px 8px;border-radius:6px;font-size:12px;color:var(--ink)}
+.cx .lgi i,.cx .lgd i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.cx .lgi.off{opacity:.4;text-decoration:line-through}
+.cx .lgi:hover,.cx .lgd:hover{background:var(--surface-2)}
+.anim .bar.v{transform-box:fill-box;transform-origin:50% 100%;animation:gv .6s var(--ease) both;animation-delay:calc(var(--i,0) * 20ms)}
+.anim .bar.h{transform-box:fill-box;transform-origin:0 50%;animation:gh .6s var(--ease) both;animation-delay:calc(var(--i,0) * 25ms)}
+.anim .ln,.anim .arc{stroke-dasharray:1;stroke-dashoffset:1;animation:dash .9s .15s cubic-bezier(.3,.7,.2,1) forwards}
+.anim .arc{animation-delay:calc(var(--i,0) * 130ms)}
+.anim .pt{opacity:0;animation:fade2 .3s .75s forwards}
+.anim .vl,.anim .dl,.anim .cbig,.anim .csm{opacity:0;animation:fade2 .45s .55s forwards}
+.cx .bub{transition:fill-opacity .15s,transform .2s var(--ease);transform-box:fill-box;transform-origin:center}
+.cx .arc{transition:opacity .15s,stroke-width .2s}
+.anim .bub{transform-box:fill-box;transform-origin:center;animation:pop2 .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 40ms)}
+@keyframes gv{from{transform:scaleY(0)}}
+@keyframes gh{from{transform:scaleX(0)}}
+@keyframes dash{to{stroke-dashoffset:0}}
+@keyframes fade2{to{opacity:1}}
+@keyframes pop2{from{transform:scale(.2);opacity:0}}
+.tip{position:fixed;z-index:80;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.45;max-width:270px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.tip b{display:block;margin-bottom:3px}
+.tip .tr{display:flex;justify-content:space-between;gap:14px}
+.tip .tr i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px}
+.tip .tx{opacity:.85;margin-top:3px}
+.tip small{display:block;opacity:.7;margin-top:5px;font-size:12px}
+.pm{position:fixed;z-index:70;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.28);padding:6px;min-width:220px;animation:pop .15s both}
+.pm[hidden]{display:none}
+.pm .pt{font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:4px 8px}
+.pm button{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 10px;border-radius:7px;font-size:13px}
+.pm button:hover,.pm button:focus-visible{background:var(--surface-2)}
+.heat td{cursor:pointer}
+.heat td:hover{outline:2px solid var(--ink);outline-offset:-2px}
+.heat th.sel{color:var(--accent);font-weight:600}
+
+/* Modal */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(7,12,18,.55);backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px 16px;overflow-y:auto;animation:fade .2s both}
+.ov[hidden]{display:none}
+.md{background:var(--surface);border:1px solid var(--line);border-radius:14px;width:min(860px,100%);margin-block:4vh;box-shadow:0 24px 64px rgba(0,0,0,.35);animation:pop .28s cubic-bezier(.2,.8,.2,1) both}
+.md-h{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:18px 20px 12px;border-bottom:1px solid var(--line)}
+.md-h h2{font-size:22px}
+.md-h p{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+.md-b{padding:16px 20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.md-f{display:flex;gap:8px;justify-content:flex-end;padding:12px 20px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.mk{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px}
+.mk div{background:var(--surface-2);border-radius:10px;padding:10px 12px;min-width:0}
+.mk small{display:block;font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.mk b{display:block;font-family:var(--f-display);font-size:17px;line-height:1.25;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.mk b .mm{display:block;font:500 11px var(--f-body);color:var(--muted);margin-top:1px}
+.md h3{font-size:14px;margin-bottom:6px}
+.mchart{position:relative;height:200px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 20px;margin:0}
+.kv div{border-bottom:1px solid var(--line);padding:5px 0}
+.kv dt{font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.kv dd{margin:0;font-weight:500}
+.note{background:var(--surface-2);border-radius:10px;padding:10px 12px;color:var(--muted);font-size:13px}
+.note b{color:var(--ink)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+
+.empty{display:none;margin-top:16px;padding:14px 16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+.empty.on{display:block}
+footer{margin-top:36px;color:var(--muted);font-size:12.5px;max-width:60ch;text-wrap:pretty}
+footer b{color:var(--ink)}
+html.noanim *,html.noanim *::before{animation:none!important;transition:none!important}
+
+.kgroups{display:flex;flex-direction:column;gap:20px}
+.kg-h{font-size:15px;margin:0 0 8px}
+.kpis.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1100px){.kpis.k3{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis.k3 .kpi:last-child{grid-column:span 2}}
+@media (max-width:520px){.kpis.k3{grid-template-columns:minmax(0,1fr)}.kpis.k3 .kpi:last-child{grid-column:auto}}
+.res{display:grid;grid-template-columns:auto 1fr auto;gap:8px 28px;align-items:center;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px;box-shadow:var(--shadow);transition:border-color .15s}
+.res:hover{border-color:var(--accent)}
+.res-b{display:flex;flex-direction:column;gap:2px}
+.res-l{font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.res-v{font-family:var(--f-display);font-weight:700;font-size:clamp(36px,4vw,48px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.res-x{display:flex;flex-direction:column;gap:6px;min-width:0}
+.res-t{font-size:15px;line-height:1.45;max-width:62ch;text-wrap:pretty}
+.res-s{display:flex;flex-wrap:wrap;gap:2px 20px;color:var(--muted);font-size:12.5px}
+.res-s b{color:var(--ink);font-variant-numeric:tabular-nums}
+.res-d{font-size:12.5px;color:color-mix(in srgb,var(--warn) 70%,var(--ink))}
+.res-go{font-size:12.5px;color:var(--accent);white-space:nowrap}
+@media (max-width:760px){.res{grid-template-columns:minmax(0,1fr);padding:14px 16px}.res-go{justify-self:start}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cx:focus-visible,.heat:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:8px}
+.cx .kf{stroke:var(--ink);stroke-width:2}
+.cx .hit.kf{fill:color-mix(in srgb,var(--accent) 14%,transparent);stroke:var(--accent);stroke-width:1.5}
+.heat .kf{outline:2px solid var(--accent);outline-offset:-2px}
+.in-t{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.imp{font-size:12.5px;color:var(--muted)}
+.imp b{color:var(--ink);font-variant-numeric:tabular-nums}
+/* Neon, sombras em camadas e ease-out. O brilho fica em poucos pontos: faixa de resultado, hover/foco, linhas dos KPIs e aba ativa */
+:root{--ease:cubic-bezier(.22,1,.36,1);--neon:#1F5BFF;--neon-a:color-mix(in srgb,var(--neon) 55%,transparent);--neon-b:color-mix(in srgb,var(--neon) 30%,transparent);--neon-c:color-mix(in srgb,var(--neon) 14%,transparent);
+  --glow:0 0 0 1px var(--neon-a),0 0 14px var(--neon-b),0 0 38px var(--neon-c);--lift:0 2px 4px rgba(19,32,43,.08),0 14px 32px rgba(19,32,43,.12);--txt-glow:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--neon:#3DDCFF;--lift:0 2px 4px rgba(0,0,0,.5),0 16px 36px rgba(0,0,0,.55);--txt-glow:0 0 18px color-mix(in srgb,var(--neon) 50%,transparent)}}
+:root[data-theme="dark"]{--neon:#3DDCFF;--lift:0 2px 4px rgba(0,0,0,.5),0 16px 36px rgba(0,0,0,.55);--txt-glow:0 0 18px color-mix(in srgb,var(--neon) 50%,transparent)}
+.kpi,.in,.res,.card,.rb{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease),background .35s var(--ease),color .35s var(--ease)}
+.card:hover{box-shadow:var(--lift)}
+.kpi:hover,.kpi:focus-visible,button.in:hover,button.in:focus-visible,.res:hover,.res:focus-visible{transform:translateY(-3px);border-color:var(--neon);box-shadow:var(--lift),var(--glow)}
+.res{box-shadow:var(--shadow),0 0 0 1px var(--neon-b),0 0 26px var(--neon-c)}
+.kpi .val,.res-v{text-shadow:var(--txt-glow)}
+.kpi svg path[stroke]{filter:drop-shadow(0 0 3px var(--neon-b))}
+.kpi svg circle{filter:drop-shadow(0 0 5px var(--neon))}
+.rb[aria-selected="true"]{box-shadow:var(--glow)}
+/* Vidro: aplicado por último para vencer as regras base */
+.filters,.pm,.ipop{background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-color:var(--glass-line);box-shadow:var(--glass-shine),var(--shadow)}
+.filters{border-inline:0}
+.ov{background:rgba(7,12,18,.42);backdrop-filter:blur(8px) saturate(120%);-webkit-backdrop-filter:blur(8px) saturate(120%)}
+.md{background:color-mix(in srgb,var(--surface) 80%,transparent);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-color:var(--glass-line);box-shadow:var(--glass-shine),0 24px 64px rgba(0,0,0,.35)}
+@media (max-width:900px){.nav{background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-top-color:var(--glass-line);box-shadow:var(--glass-shine)}}
+/* Sem vidro quando o navegador não suporta, o usuário pede menos transparência ou usa alto contraste */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.filters,.pm,.ipop,.md,.nav{background:var(--surface)}}
+@media (prefers-reduced-transparency:reduce),(forced-colors:active){.filters,.pm,.ipop,.md,.nav{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}.ov{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(7,12,18,.7)}}
+</style>
+
+<div class="app">
+<nav class="nav" aria-label="Seções do painel"><div class="rail" role="tablist" aria-orientation="vertical" id="rail"><button class="rb" type="button" role="tab" data-p="visao" aria-selected="true" aria-controls="p-visao" title="Visão geral"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/></svg><span>Visão geral</span><i class="bd" id="bd-visao" hidden></i></button><button class="rb" type="button" role="tab" data-p="evolucao" aria-selected="false" aria-controls="p-evolucao" title="Evolução"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4.5 3.5 3L20 7"/></svg><span>Evolução</span></button><button class="rb" type="button" role="tab" data-p="geografia" aria-selected="false" aria-controls="p-geografia" title="Geografia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s-7-6-7-11.5a7 7 0 0114 0c0 5.500-7 11.500-7 11.500z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Geografia</span></button><button class="rb" type="button" role="tab" data-p="operacao" aria-selected="false" aria-controls="p-operacao" title="Operação"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a8 8 0 1116 0"/><path d="M12 18l4-6"/><circle cx="12" cy="18" r="1.2"/></svg><span>Operação</span></button><button class="rb" type="button" role="tab" data-p="sinist" aria-selected="false" aria-controls="p-sinist" title="Sinistralidade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.300 8-8 9-4.700-1-8-4.500-8-9V6z"/><path d="M9 14.500l6-5.500"/><circle cx="9.300" cy="9.600" r="1"/><circle cx="14.700" cy="14.400" r="1"/></svg><span><span class="lg-l">Sinistralidade</span><span class="sh-l" aria-hidden="true">Sinistr.</span></span></button><button class="rb" type="button" role="tab" data-p="tabelas" aria-selected="false" aria-controls="p-tabelas" title="Tabelas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 10v10"/></svg><span>Tabelas</span></button></div></nav>
+<main class="main"><div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Painel de Sinistros</h1>
+      <div class="meta">Proteção veicular · <b id="periodo">jan/24 a set/26</b> · dados até <b id="corte"></b> · dados fictícios</div>
+    </div>
+    <div class="actions">
+      <div class="pref">
+        <button class="btn pbtn" id="btn-pref" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="pref-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3h0a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5h0a1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9v0a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>Preferências</button>
+        <div class="pmenu" id="pref-menu" hidden>
+          <button class="pi" id="btn-anim" type="button" role="switch" aria-checked="true"><span>Animações</span><i class="sw" aria-hidden="true"></i></button>
+          <button class="pi" id="btn-vals" type="button" role="switch" aria-checked="true"><span>Valores nos gráficos</span><i class="sw" aria-hidden="true"></i></button>
+          <div class="pi st"><span id="lbl-theme">Tema</span><div class="seg" id="seg-theme" role="group" aria-labelledby="lbl-theme"><button type="button" data-t="auto" aria-pressed="true">Auto</button><button type="button" data-t="light" aria-pressed="false">Claro</button><button type="button" data-t="dark" aria-pressed="false">Escuro</button></div></div>
+          <hr>
+          <button class="pi" id="btn-gloss" type="button"><span>Glossário de termos</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="filters" id="filters" role="region" aria-label="Filtros">
+    <div class="fhead">
+      <div class="count"><b id="cnt">0</b><span id="cnt2"></span></div>
+      <div class="fsum" id="fsum"></div>
+      <button class="btn" id="f-reset" type="button">Limpar filtros</button>
+      <button class="btn" id="f-toggle" type="button" aria-expanded="true" aria-controls="frow">Recolher filtros</button>
+    </div>
+    <div class="frow" id="frow">
+      <div class="fg"><span class="l">Período</span>
+        <div class="pair"><select id="f-from" aria-label="Mês inicial"></select><span aria-hidden="true">–</span><select id="f-to" aria-label="Mês final"></select></div></div>
+      <div class="fg"><span class="l">Atalhos</span>
+        <div class="chips"><button class="chip" type="button" data-preset="all">Tudo</button><button class="chip" type="button" data-preset="12m">12 meses</button><button class="chip" type="button" data-preset="2026">2026</button></div></div>
+      <div class="fg"><span class="l">Tipo de sinistro</span><div class="chips" id="f-tipo"></div></div>
+      <div class="fg"><span class="l">Status</span><div class="chips" id="f-status"></div></div>
+      <div class="fg"><label for="f-uf">UF do associado</label><select id="f-uf"></select></div>
+      <div class="fg"><label for="f-pl">Plano</label><select id="f-pl"></select></div>
+      <div class="fg"><label for="f-ma">Marca</label><select id="f-ma"></select></div>
+      <div class="fg"><label for="f-of">Oficina</label><select id="f-of"></select></div>
+    </div>
+  </div>
+
+  <div class="empty" id="empty">Nenhum sinistro com esses filtros. Amplie o período ou limpe os filtros.</div>
+
+  <div class="panel" id="p-visao" role="tabpanel">
+  <section aria-labelledby="h-res">
+    <div class="sec-h"><h2 id="h-res">Resultado da carteira</h2><p>Quanto da mensalidade vira sinistro pago, no período e nos filtros atuais.</p></div>
+    <button type="button" class="res" id="res"></button>
+  </section>
+
+  <section aria-labelledby="h-kpi">
+    <div class="sec-h"><h2 id="h-kpi">Indicadores</h2><p>Clique em um indicador para ver a definição, a evolução mensal e a quebra por tipo. A variação compara os últimos 3 meses do período com os 3 anteriores.</p></div>
+    <div class="kgroups" id="kpis"></div>
+  </section>
+
+  <section aria-labelledby="h-ins">
+    <div class="sec-h"><h2 id="h-ins">O que os dados mostram</h2><p>Leituras geradas a partir do recorte atual. Mudam junto com os filtros.</p></div>
+    <div class="ins" id="ins"></div>
+  </section>
+
+  </div>
+  <div class="panel" id="p-evolucao" role="tabpanel" hidden>
+  <section aria-labelledby="h-evo">
+    <div class="sec-h"><h2 id="h-evo">Evolução e composição</h2></div>
+    <div class="g12">
+      <div class="card s8 rise" style="--d:1">
+        <div class="card-h"><div><h3>Sinistros ao longo do tempo</h3><p class="q">O volume está subindo? A linha é a média móvel de 3 meses.</p></div>
+          <div class="seg" id="seg-serie"><button type="button" data-m="n" aria-pressed="true">Quantidade</button><button type="button" data-m="custo" aria-pressed="false">Custo pago</button></div></div>
+        <div class="chart tall"><div class="cx" id="c-serie" role="img" aria-label="Série mensal de sinistros"></div></div>
+      </div>
+      <div class="card s4 rise" style="--d:2">
+        <h3>Situação dos sinistros</h3><p class="q">Quanto já foi decidido e quanto ainda está pendente.</p>
+        <div class="chart tall"><div class="cx" id="c-status" role="img" aria-label="Distribuição por status"></div></div>
+      </div>
+      <div class="card s7 rise" style="--d:3">
+        <h3>Onde está o dinheiro (Pareto por tipo)</h3><p class="q">Barras: custo pago por tipo. Linha: percentual acumulado. Clique numa barra para detalhar.</p>
+        <div class="chart"><div class="cx" id="c-pareto" role="img" aria-label="Pareto de custo por tipo"></div></div>
+      </div>
+      <div class="card s5 rise" style="--d:4">
+        <h3>Diagnóstico do volume por trimestre</h3><p class="q">Qual tipo explica a alta recente? Use a legenda para isolar tipos.</p>
+        <div class="chart"><div class="cx" id="c-trim" role="img" aria-label="Sinistros por trimestre e tipo"></div></div>
+      </div>
+    </div>
+  </section>
+
+  </div>
+  <div class="panel" id="p-geografia" role="tabpanel" hidden>
+  <section aria-labelledby="h-geo">
+    <div class="sec-h"><h2 id="h-geo">Geografia e sazonalidade</h2></div>
+    <div class="g12">
+      <div class="card s6 rise" style="--d:1">
+        <h3>Custo pago por UF</h3><p class="q">Quais estados concentram o gasto. Clique numa barra.</p>
+        <div class="chart tall"><div class="cx" id="c-uf" role="img" aria-label="Custo por UF"></div></div>
+      </div>
+      <div class="card s6 rise" style="--d:2">
+        <h3>Peso de roubo e furto por UF</h3><p class="q" id="q-ufrf">Percentual dos sinistros que são roubo ou furto.</p>
+        <div class="chart tall"><div class="cx" id="c-ufrf" role="img" aria-label="Percentual de roubo e furto por UF"></div></div>
+      </div>
+      <div class="card s12 rise" style="--d:3">
+        <h3>Quando cada tipo acontece</h3><p class="q">Média de sinistros por mês do ano, calculada sobre os meses do período filtrado. Cor mais forte = mês mais intenso daquele tipo. Clique no nome do tipo.</p>
+        <div class="heat" id="heat-sazon"></div>
+      </div>
+      <div class="card s12 rise" style="--d:4">
+        <h3>Onde o volume cresceu (UF por trimestre)</h3><p class="q">Quantidade de sinistros. Cor mais forte = trimestre mais intenso naquela UF. Clique na UF.</p>
+        <div class="heat" id="heat-uf"></div>
+      </div>
+    </div>
+  </section>
+
+  </div>
+  <div class="panel" id="p-operacao" role="tabpanel" hidden>
+  <section aria-labelledby="h-ope">
+    <div class="sec-h"><h2 id="h-ope">Operação, planos e carteira</h2></div>
+    <div class="g12">
+      <div class="card s4 rise" style="--d:1">
+        <h3>Prazo até encerrar</h3><p class="q">Dias entre abertura e encerramento, por tipo.</p>
+        <div class="chart"><div class="cx" id="c-prazo" role="img" aria-label="Prazo médio por tipo"></div></div>
+      </div>
+      <div class="card s4 rise" style="--d:2">
+        <h3>Planos: ticket e negação</h3><p class="q">Barras: ticket médio pago. Linha: % de negados.</p>
+        <div class="chart"><div class="cx" id="c-plano" role="img" aria-label="Ticket e negação por plano"></div></div>
+      </div>
+      <div class="card s4 rise" style="--d:3">
+        <div class="card-h"><div><h3>Marcas: volume × orçamento</h3><p class="q" id="q-marca">Eixo X: sinistros. Eixo Y: orçamento médio. Tamanho: custo pago.</p></div>
+          <div class="seg" id="seg-marca"><button type="button" data-m="bol" aria-pressed="true">Bolhas</button><button type="button" data-m="bar" aria-pressed="false">Barras</button></div></div>
+        <div class="chart"><div class="cx" id="c-marca" role="img" aria-label="Marcas por volume e orçamento"></div></div>
+      </div>
+      <div class="card s4 rise" style="--d:4">
+        <h3>Distribuição do valor orçado</h3><p class="q" id="q-hist">Quantos sinistros caem em cada faixa.</p>
+        <div class="chart short"><div class="cx" id="c-hist" role="img" aria-label="Histograma do valor orçado"></div></div>
+      </div>
+      <div class="card s4 rise" style="--d:5">
+        <h3>Reincidência por veículo</h3><p class="q" id="q-reinc">Quantos veículos tiveram 1, 2, 3… sinistros.</p>
+        <div class="chart short"><div class="cx" id="c-reinc" role="img" aria-label="Sinistros por veículo"></div></div>
+      </div>
+      <div class="card s4 rise" style="--d:6">
+        <h3>Demora para avisar</h3><p class="q" id="q-abe">Dias entre a ocorrência e a abertura.</p>
+        <div class="chart short"><div class="cx" id="c-abe" role="img" aria-label="Dias entre ocorrência e abertura"></div></div>
+      </div>
+    </div>
+  </section>
+
+  </div>
+  <div class="panel" id="p-sinist" role="tabpanel" hidden>
+  <section aria-labelledby="h-sin">
+    <div class="sec-h"><h2 id="h-sin">Sinistralidade</h2><p>Custo dos sinistros em relação aos veículos protegidos em cada mês. Clique num cartão para selecioná-lo e abrir o relatório.</p></div>
+    <div class="card rise">
+      <h3>Carteira e mensalidade média por plano</h3>
+      <p class="q">A base não traz mensalidade e tem só 2.000 veículos para 5.000 sinistros. A escala multiplica a frota da base para simular uma carteira maior; com dados reais, use 1. As mensalidades permitem calcular a sinistralidade (custo pago ÷ mensalidades). Sem elas, os gráficos mostram o custo por veículo por mês, que é a mensalidade mínima para empatar com os sinistros.</p>
+      <div class="mrow">
+        <label for="mn-scale">Escala da carteira<span class="inp">×<input id="mn-scale" type="number" inputmode="decimal" min="1" step="1" placeholder="1"></span></label>
+        <label for="mn-0">Básico<span class="inp">R$<input id="mn-0" type="number" inputmode="decimal" min="0" step="1" placeholder="0"></span></label>
+        <label for="mn-1">Intermediário<span class="inp">R$<input id="mn-1" type="number" inputmode="decimal" min="0" step="1" placeholder="0"></span></label>
+        <label for="mn-2">Completo<span class="inp">R$<input id="mn-2" type="number" inputmode="decimal" min="0" step="1" placeholder="0"></span></label>
+        <button class="btn" id="mn-clr" type="button">Limpar mensalidades</button>
+      </div>
+      <p class="nb" id="mn-demo" hidden></p>
+    </div>
+    <p class="nb" id="sin-note" hidden>Os filtros de tipo, status, oficina e faixa de valor mudam só os sinistros contados. Os veículos expostos continuam sendo toda a carteira do recorte de período, UF, plano e marca. Por isso frequência, custo por veículo e sinistralidade mostram apenas a parte da carteira que passa nesses filtros.</p>
+    <div class="kpis k5" id="kpis2" style="margin-top:16px"></div>
+  </section>
+  <section aria-labelledby="h-sin2">
+    <div class="sec-h"><h2 id="h-sin2">O que a sinistralidade mostra</h2></div>
+    <div class="ins" id="ins2" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))"></div>
+  </section>
+  <section aria-labelledby="h-sin3">
+    <div class="sec-h"><h2 id="h-sin3">Por tipo, por mês e por região</h2><p>Clique em qualquer barra, ponto ou célula para filtrar ou detalhar.</p></div>
+    <div class="g12">
+      <div class="card s6 rise" style="--d:1">
+        <h3>% dos sinistros × % do custo, por tipo</h3><p class="q">Se a barra laranja passa da azul, o tipo custa mais do que o volume sugere.</p>
+        <div class="chart"><div class="cx" id="c-peso" role="img" aria-label="Percentual de sinistros e de custo por tipo"></div></div>
+      </div>
+      <div class="card s6 rise" style="--d:2">
+        <h3>Mês a mês</h3><p class="q" id="q-smes"></p>
+        <div class="chart"><div class="cx" id="c-smes" role="img" aria-label="Frequência e custo por veículo por mês"></div></div>
+      </div>
+      <div class="card s6 rise" style="--d:3">
+        <h3 id="h-suf">Por UF</h3><p class="q" id="q-suf"></p>
+        <div class="chart tall"><div class="cx" id="c-suf" role="img" aria-label="Sinistralidade ou custo por veículo por UF"></div></div>
+      </div>
+      <div class="card s6 rise" style="--d:4">
+        <h3>Frequência por UF</h3><p class="q" id="q-fuf"></p>
+        <div class="chart tall"><div class="cx" id="c-fuf" role="img" aria-label="Frequência de sinistros por UF"></div></div>
+      </div>
+      <div class="card s6 rise" style="--d:5">
+        <h3>Por região do país</h3><p class="q" id="q-sreg"></p>
+        <div class="chart"><div class="cx" id="c-sreg" role="img" aria-label="Sinistralidade por região"></div></div>
+      </div>
+      <div class="card s6 rise" style="--d:6">
+        <h3>Por plano</h3><p class="q" id="q-spl"></p>
+        <div class="chart"><div class="cx" id="c-spl" role="img" aria-label="Sinistralidade por plano"></div></div>
+      </div>
+      <div class="card s12 rise" style="--d:7">
+        <h3>Frequência por UF e trimestre</h3><p class="q">Sinistros por 100 veículos por mês. Cor mais forte = trimestre mais intenso naquela UF. Clique na UF ou na célula.</p>
+        <div class="heat" id="heat-sin"></div>
+      </div>
+      <div class="card s12 rise" style="--d:8">
+        <h3>Incidência de cada tipo por UF</h3><p class="q">Sinistros por 1.000 veículos por mês. Cor mais forte = UF onde aquele tipo mais acontece. Clique no tipo ou na célula.</p>
+        <div class="heat" id="heat-tuf"></div>
+      </div>
+    </div>
+  </section>
+
+  </div>
+  <div class="panel" id="p-tabelas" role="tabpanel" hidden>
+  <section aria-labelledby="h-tab">
+    <div class="sec-h"><h2 id="h-tab">Tabelas</h2><p>Clique no cabeçalho para ordenar e numa linha para abrir o detalhe.</p><div class="xp"><button class="btn" id="xp-xlsx" type="button">Baixar Excel (aba atual)</button><button class="btn" id="xp-all" type="button">Excel com todas as abas</button><button class="btn" id="xp-csv" type="button">Baixar CSV</button></div></div>
+    <div class="card">
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="tw" id="tbl"></div>
+      <button class="btn more" id="tbl-more" type="button" hidden></button>
+    </div>
+  </section>
+
+  </div>
+
+  <footer>
+    <p><b>Fonte:</b> base de 5.000 sinistros (jan/2024 a set/2026), já tratada. <b>Custo pago</b> é a soma dos valores pagos nos sinistros pagos com valor. <b>Ticket médio</b> divide esse custo pelos sinistros pagos com valor; negados têm valor pago zero e não entram. Definições completas no Glossário.</p>
+  </footer>
+</div></main></div>
+
+<div class="ov" id="ov" hidden>
+  <div class="md" role="dialog" aria-modal="true" aria-labelledby="md-t" id="md">
+    <div class="md-h"><div><h2 id="md-t"></h2><p id="md-s"></p></div>
+      <div class="actions"><button class="btn" id="md-back" type="button" hidden>← Voltar</button><button class="btn" id="md-x" type="button" aria-label="Fechar">Fechar</button></div></div>
+    <div class="md-b" id="md-b"></div>
+    <div class="md-f" id="md-f"></div>
+  </div>
+</div>
+
+<div class="tip" id="tip" hidden></div>
+<div class="sr" id="kb-live" role="status" aria-live="polite"></div>
+<div class="ipop" id="ipop" role="tooltip" hidden></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="pm" id="pm" role="menu" hidden></div>
+
+<script>
+const D = __DATA__;
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let RM=matchMedia('(prefers-reduced-motion: reduce)').matches;try{const s=localStorage.getItem('sin-anim');if(s!=null)RM=s==='0'}catch(e){}
+const nf0=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0});
+const nf1=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const nf2=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtInt=v=>nf0.format(v);
+const brl=v=>'R$ '+nf2.format(v);
+const brlC=v=>{const a=Math.abs(v);if(a>=1e6)return 'R$ '+nf2.format(v/1e6)+' mi';if(a>=1e4)return 'R$ '+nf1.format(v/1e3)+' mil';if(a>=1e3)return 'R$ '+nf2.format(v/1e3)+' mil';return 'R$ '+nf0.format(v)};
+const pct=v=>nf1.format(v*100)+'%';
+const days=v=>nf1.format(v)+' d';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+/* ---------- Dados ---------- */
+const N=D.id.length, BASE=Date.UTC(2024,0,1);
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const mLabel=m=>MES[m%12]+'/'+String(24+Math.floor(m/12));
+const dayStr=d=>new Date(BASE+d*864e5).toLocaleDateString('pt-BR',{timeZone:'UTC'});
+const TL={colisao:'Colisão',fenomeno_natural:'Fenômeno natural',furto:'Furto',incendio:'Incêndio',roubo:'Roubo',terceiros:'Terceiros',vidros:'Vidros'};
+const SL={pago:'Pago',em_analise:'Em análise',aberto:'Aberto',negado:'Negado'};
+const PL={basico:'Básico',intermediario:'Intermediário',completo:'Completo'};
+const tipoName=i=>TL[D.tipos[i]]||D.tipos[i], statusName=i=>SL[D.status[i]], planoName=i=>PL[D.planos[i]];
+const T=D.t,S=D.s,UF=D.uf,PLN=D.pl,MA=D.ma,MO=D.mo,OF=D.of_,ORC=D.orc,PAGO=D.pago,DO=D.do,DA=D.da,DE=D.de,FIPE=D.fipe;
+const RF=new Set([D.tipos.indexOf('furto'),D.tipos.indexOf('roubo')]);
+const OFI=new Map(D.of.map(o=>[o.id,o]));
+const MI=new Int16Array(N); let maxM=0, REF=0;
+for(let i=0;i<N;i++){const dt=new Date(BASE+DO[i]*864e5);MI[i]=(dt.getUTCFullYear()-2024)*12+dt.getUTCMonth();if(MI[i]>maxM)maxM=MI[i];if(DA[i]>REF)REF=DA[i];}
+$('#corte').textContent=dayStr(REF);
+$('#periodo').textContent=mLabel(0)+' a '+mLabel(maxM);
+const tcol=i=>css('--t'+i);
+
+/* ---------- Filtros ---------- */
+const F={from:0,to:maxM,t:new Set(),s:new Set(),uf:'',pl:'',ma:'',of:'all',bin:-1};
+function passes(i){
+  const m=MI[i]; if(m<F.from||m>F.to)return false;
+  if(F.t.size&&!F.t.has(T[i]))return false;
+  if(F.s.size&&!F.s.has(S[i]))return false;
+  if(F.uf!==''&&UF[i]!==+F.uf)return false;
+  if(F.pl!==''&&PLN[i]!==+F.pl)return false;
+  if(F.ma!==''&&MA[i]!==+F.ma)return false;
+  if(F.bin>=0){const v=ORC[i];if(v<EDGES[F.bin]||v>=EDGES[F.bin+1])return false}
+  const o=OF[i];
+  if(F.of==='cred'){if(o==null||!OFI.get(o).k)return false}
+  else if(F.of==='nocred'){if(o==null||OFI.get(o).k)return false}
+  else if(F.of==='none'){if(o!=null)return false}
+  else if(F.of!=='all'&&o!==+F.of.slice(1))return false;
+  return true;
+}
+function opt(sel,items,all){sel.innerHTML=`<option value="">${all}</option>`+items.map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('')}
+function buildFilters(){
+  const months=[...Array(maxM+1).keys()].map(m=>[m,mLabel(m)]);
+  $('#f-from').innerHTML=months.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
+  $('#f-to').innerHTML=$('#f-from').innerHTML;
+  $('#f-tipo').innerHTML=D.tipos.map((t,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="false" style="--dot:var(--t${i})"><i></i>${TL[t]}</button>`).join('');
+  $('#f-status').innerHTML=D.status.map((t,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="false">${SL[t]}</button>`).join('');
+  opt($('#f-uf'),D.ufs.map((u,i)=>[i,u]),'Todas');
+  opt($('#f-pl'),D.planos.map((u,i)=>[i,PL[u]]),'Todos');
+  opt($('#f-ma'),D.marcas.map((u,i)=>[i,u]),'Todas');
+  $('#f-of').innerHTML='<option value="all">Todas</option><option value="cred">Só credenciadas</option><option value="nocred">Só não credenciadas</option><option value="none">Sem oficina (roubo/furto)</option><optgroup label="Oficina específica">'+D.of.map(o=>`<option value="o${o.id}">${esc(o.n)} · ${esc(o.c)}</option>`).join('')+'</optgroup>';
+}
+function syncUI(){
+  $('#f-from').value=F.from;$('#f-to').value=F.to;
+  $$('#f-tipo .chip').forEach(b=>b.setAttribute('aria-pressed',F.t.has(+b.dataset.i)));
+  $$('#f-status .chip').forEach(b=>b.setAttribute('aria-pressed',F.s.has(+b.dataset.i)));
+  $('#f-uf').value=F.uf;$('#f-pl').value=F.pl;$('#f-ma').value=F.ma;$('#f-of').value=F.of;
+}
+function bindFilters(){
+  $('#f-from').onchange=e=>{F.from=+e.target.value;if(F.from>F.to)F.to=F.from;syncUI();render()};
+  $('#f-to').onchange=e=>{F.to=+e.target.value;if(F.to<F.from)F.from=F.to;syncUI();render()};
+  $('#f-tipo').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const i=+b.dataset.i;F.t.has(i)?F.t.delete(i):F.t.add(i);syncUI();render()};
+  $('#f-status').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const i=+b.dataset.i;F.s.has(i)?F.s.delete(i):F.s.add(i);syncUI();render()};
+  for(const [id,k] of [['uf','uf'],['pl','pl'],['ma','ma'],['of','of']]) $('#f-'+id).onchange=e=>{F[k]=e.target.value;render()};
+  $('#f-reset').onclick=()=>{Object.assign(F,{from:0,to:maxM,uf:'',pl:'',ma:'',of:'all',bin:-1});F.t.clear();F.s.clear();syncUI();render()};
+  $$('[data-preset]').forEach(b=>b.onclick=()=>{const p=b.dataset.preset;if(p==='all'){F.from=0;F.to=maxM}else if(p==='12m'){F.to=maxM;F.from=Math.max(0,maxM-11)}else{F.from=24;F.to=maxM}syncUI();render()});
+}
+
+/* ---------- Agregação ---------- */
+const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+function A(ix,med){
+  const o={n:ix.length,pago:0,pagoN:0,neg:0,dec:0,back:0,backAge:0,back90:0,encSum:0,encN:0,rfN:0,rfCost:0,orcP:0,semVal:0,gtFipe:0,orc:0,abeSum:0,tn:D.tipos.map(()=>0),tc:D.tipos.map(()=>0)};
+  const pa=med?[]:null, ea=med?[]:null;
+  for(const i of ix){
+    const s=S[i];
+    o.orc+=ORC[i]; o.abeSum+=DA[i]-DO[i]; o.tn[T[i]]++;
+    if(s===0){o.dec++; if(PAGO[i]!=null){o.tc[T[i]]+=PAGO[i];o.pagoN++;o.pago+=PAGO[i];o.orcP+=ORC[i];if(pa)pa.push(PAGO[i])}else o.semVal++}
+    else if(s===3){o.neg++;o.dec++}
+    else{o.back++;const age=REF-DA[i];o.backAge+=age;if(age>90)o.back90++}
+    if(DE[i]!=null){const d=DE[i]-DA[i];o.encSum+=d;o.encN++;if(ea)ea.push(d)}
+    if(RF.has(T[i])){o.rfN++;if(PAGO[i]!=null)o.rfCost+=PAGO[i]}
+    if(FIPE[i]&&ORC[i]>FIPE[i])o.gtFipe++;
+  }
+  o.ticket=o.pagoN?o.pago/o.pagoN:null; o.prazo=o.encN?o.encSum/o.encN:null;
+  o.negRate=o.n?o.neg/o.n:null; o.negDec=o.dec?o.neg/o.dec:null;
+  o.rfShare=o.n?o.rfN/o.n:null; o.rfCostShare=o.pago?o.rfCost/o.pago:null;
+  o.backAvg=o.back?o.backAge/o.back:null; o.abe=o.n?o.abeSum/o.n:null;
+  {let bi=-1,bv=0;if(o.n&&o.pago)for(let k=0;k<o.tn.length;k++){if(o.tn[k]<3)continue;const v=(o.tc[k]/o.pago)/(o.tn[k]/o.n);if(v>bv){bv=v;bi=k}}
+   o.idxT=bi;o.idx=bi>=0?bv:null;o.idxN=bi>=0?o.tn[bi]/o.n:null;o.idxC=bi>=0?o.tc[bi]/o.pago:null}
+  if(med){o.med=median(pa);o.encMed=median(ea)}
+  return o;
+}
+function groupBy(ix,fn){const m=new Map();for(const i of ix){const k=fn(i);if(k==null)continue;let a=m.get(k);if(!a)m.set(k,a=[]);a.push(i)}return m}
+let rows=[], AT=null;
+
+/* ---------- KPIs ---------- */
+const KPIS=[
+ {id:'n',lab:'Sinistros',fmt:fmtInt,val:a=>a.n,sub:a=>`${fmtInt(a.pagoN)} pagos · ${fmtInt(a.neg)} negados`,bad:'up',
+  def:'Quantidade de sinistros com data de ocorrência dentro do período e que passam em todos os filtros.'},
+ {id:'custo',lab:'Custo pago',fmt:brlC,val:a=>a.pago,sub:a=>`${fmtInt(a.pagoN)} sinistros pagos com valor`,bad:'up',
+  def:'Soma dos valores pagos. Considera só sinistros com status pago e valor preenchido. Negados valem zero.'},
+ {id:'ticket',lab:'Ticket médio pago',fmt:brlC,val:a=>a.ticket,sub:a=>a.med!=null?`mediana ${brlC(a.med)}`:'',bad:'up',
+  def:'Custo pago dividido pelo número de sinistros pagos com valor. A mediana mostra o sinistro típico, sem o peso de roubo e furto.'},
+ {id:'neg',lab:'Taxa de negação',fmt:pct,val:a=>a.negRate,sub:a=>a.negDec!=null?`${pct(a.negDec)} dos sinistros decididos`:'',bad:null,
+  def:'Sinistros negados divididos pelo total de sinistros. Na linha de baixo, a mesma conta sobre os decididos (pagos + negados), que ignora os pendentes.'},
+ {id:'back',lab:'Backlog',fmt:fmtInt,val:a=>a.back,sub:a=>a.back?`idade média ${nf0.format(a.backAvg)} d · ${fmtInt(a.back90)} acima de 90 d`:'sem pendências',bad:'up',
+  def:'Sinistros abertos ou em análise, sem encerramento. A idade conta os dias desde a abertura até a data de corte dos dados.'},
+ {id:'prazo',lab:'Prazo de encerramento',fmt:days,val:a=>a.prazo,sub:a=>a.encMed!=null?`mediana ${nf0.format(a.encMed)} d · ${fmtInt(a.encN)} encerrados`:'',bad:'up',
+  def:'Média de dias entre abertura e encerramento, nos sinistros já encerrados (pagos e negados).'},
+ {id:'rf',lab:'Roubo + furto no custo',fmt:pct,val:a=>a.rfCostShare,sub:a=>a.rfShare!=null?`${pct(a.rfShare)} dos sinistros`:'',bad:null,
+  def:'Parcela do custo pago que vem de roubo e furto. Compare com a parcela deles na quantidade de sinistros, na linha de baixo.'},
+ {id:'idx',lab:'Custo × volume por tipo',fmt:v=>nf1.format(v)+'×',val:a=>a.idx,sub:a=>a.idx!=null?`${tipoName(a.idxT)}: ${pct(a.idxC)} do custo · ${pct(a.idxN)} dos sinistros`:'',bad:null,
+  def:'Compara, para o tipo de sinistro que mais pesa além do seu volume, a parcela do custo pago com a parcela da quantidade. 3,0× significa que o tipo gera 3 vezes mais custo do que a sua fatia de sinistros indicaria. Considera tipos com pelo menos 3 sinistros. A tabela completa por tipo está ao abrir o indicador.'},
+ {id:'ratio',lab:'Pago ÷ orçado',fmt:pct,val:a=>a.orcP?a.pago/a.orcP:null,sub:a=>a.orcP?`diferença de ${brlC(a.orcP-a.pago)}`:'',bad:null,
+  def:'Quanto do valor orçado foi efetivamente pago, nos sinistros pagos com valor. A diferença representa glosa ou desconto sobre o orçamento.'}
+];
+function spark(vals){
+  const pts=vals.map((v,i)=>[i,v]).filter(p=>p[1]!=null&&isFinite(p[1]));
+  if(pts.length<2)return '';
+  const W=200,H=30,xs=vals.length-1||1,min=Math.min(...pts.map(p=>p[1])),max=Math.max(...pts.map(p=>p[1])),r=(max-min)||1;
+  const X=i=>i/xs*W, Y=v=>H-3-((v-min)/r)*(H-8);
+  const d=pts.map((p,k)=>(k?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('');
+  const last=pts[pts.length-1];
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}L${X(last[0]).toFixed(1)} ${H}L${X(pts[0][0]).toFixed(1)} ${H}Z" fill="var(--accent)" opacity=".12"/><path d="${d}" fill="none" stroke="var(--accent)" stroke-width="1.8" vector-effect="non-scaling-stroke"/><circle cx="${X(last[0]).toFixed(1)}" cy="${Y(last[1]).toFixed(1)}" r="3" fill="var(--accent)"/></svg>`;
+}
+function monthBuckets(ix){const b=[];for(let m=F.from;m<=F.to;m++)b.push([]);for(const i of ix)b[MI[i]-F.from].push(i);return b}
+function animNum(el,to,fmt){
+  const from=el._v;el._v=to;cancelAnimationFrame(el._r);
+  if(to==null||!isFinite(to)){el.textContent='—';return}
+  if(RM||from==null||!isFinite(from)){el.textContent=fmt(to);return}
+  cancelAnimationFrame(el._r);const t0=performance.now(),dur=650;
+  const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e);if(k<1)el._r=requestAnimationFrame(step)};
+  el._r=requestAnimationFrame(step);
+}
+const KGROUPS=[{h:'Custo e perda',ids:['custo','rf','idx']},{h:'Fila e decisão',ids:['back','prazo','neg']},{h:'Volume e valor',ids:['n','ticket','ratio']}];
+function buildKPIs(){
+  let n=0;
+  const card=k=>`<button class="kpi rise" style="--d:${n++}" type="button" data-k="${k.id}"><span class="lab">${k.lab}</span><span class="val" data-v></span><span class="row"><span class="delta" data-d hidden></span><span class="sub" data-s></span></span><span data-sp></span></button>`;
+  $('#kpis').innerHTML=KGROUPS.map((g,gi)=>`<div class="kgroup" role="group" aria-labelledby="kg${gi}"><h3 class="kg-h" id="kg${gi}">${g.h}</h3><div class="kpis k3">${g.ids.map(id=>card(KPIS.find(k=>k.id===id))).join('')}</div></div>`).join('');
+  $('#res').onclick=()=>showPanel('sinist');
+  $('#kpis').onclick=e=>{const b=e.target.closest('.kpi');if(b)kpiModal(b.dataset.k)};
+}
+function updateResult(){
+  const el=$('#res');if(!el)return;
+  if(!rows.length){el.innerHTML='<span class="res-v">—</span><span class="res-x"><span class="res-t">Sem sinistros com esses filtros.</span></span>';return}
+  const ex=expo(),eq=ex.tot?AT.pago/ex.tot:null,avg=ex.tot&&ex.rev?ex.rev/ex.tot:null,sin=ex.ok&&ex.rev?AT.pago/ex.rev:null;
+  let big='—',txt='Informe as três mensalidades na aba Sinistralidade para calcular quanto da mensalidade vira sinistro pago.';
+  if(sin!=null){big=pct(sin);const rest=100-sin*100;
+    txt=rest>=0?`A cada R$ 100 de mensalidade, ${brl(sin*100)} vão para sinistros pagos e restam ${brl(rest)} para despesas e reserva.`:`A cada R$ 100 de mensalidade, ${brl(sin*100)} vão para sinistros pagos: ${brl(-rest)} acima do que a mensalidade cobre.`}
+  const st=[];if(eq!=null)st.push(`Mensalidade de equilíbrio <b>${brl(eq)}</b>`);if(avg!=null)st.push(`Mensalidade média cobrada <b>${brl(avg)}</b>`);
+  const demo=MENS_DEMO||SCALE!==1;
+  el.innerHTML=`<span class="res-b"><span class="res-l">Sinistralidade</span><span class="res-v">${big}</span></span><span class="res-x"><span class="res-t">${txt}</span><span class="res-s">${st.map(s=>`<span>${s}</span>`).join('')}</span>${demo?`<span class="res-d">Estimativa com escala ×${nf0.format(SCALE)} e ${MENS_DEMO?'mensalidades de demonstração':'mensalidades informadas'}. Ajuste na aba Sinistralidade.</span>`:''}</span><span class="res-go">Ver relatório →</span>`;
+  const rv=el.querySelector('.res-v');if(sin!=null){rv._v=el._sv!=null?el._sv:0;animNum(rv,sin,pct)}el._sv=sin;
+}
+function updateKPIs(){
+  const bk=monthBuckets(rows), len=bk.length;
+  const sum=(a,b)=>{const o=[];for(let m=a;m<=b;m++)if(bk[m])o.push(...bk[m]);return o};
+  const last=len>=6?A(sum(len-3,len-1)):null, prev=len>=6?A(sum(len-6,len-4)):null;
+  KPIS.forEach(k=>{
+    const el=$(`.kpi[data-k="${k.id}"]`);
+    const ve=el.querySelector('[data-v]');if(ve._v==null&&rows.length)ve._v=0;
+    animNum(ve,rows.length?k.val(AT):null,k.fmt);
+    el.querySelector('[data-s]').textContent=rows.length?k.sub(AT):'';
+    const dEl=el.querySelector('[data-d]');
+    let show=false;
+    if(last&&prev){const a=k.val(prev),b=k.val(last);if(a&&b!=null&&isFinite(a)&&isFinite(b)&&a!==0){const ch=(b-a)/Math.abs(a);dEl.textContent=(ch>=0?'▲ ':'▼ ')+nf1.format(Math.abs(ch)*100)+'%';dEl.className='delta'+(Math.abs(ch)<.03||!k.bad?'':((ch>0)===(k.bad==='up')?' bad':' good'));show=true}}
+    dEl.hidden=!show; dEl.title='Últimos 3 meses do período contra os 3 anteriores';
+    el.querySelector('[data-sp]').innerHTML=spark(bk.map(ix=>ix.length?k.val(A(ix)):null));
+  });
+}
+
+/* ---------- Insights ---------- */
+function insights(){
+  const out=[]; if(!rows.length)return out;
+  const a=AT, gT=groupBy(rows,i=>T[i]), gUF=groupBy(rows,i=>UF[i]), bk=monthBuckets(rows), len=bk.length;
+  // Tendência
+  if(len>=6){
+    const cat=(x,y)=>{const o=[];for(let m=x;m<=y;m++)o.push(...bk[m]);return o};
+    const l=cat(len-3,len-1),p=cat(len-6,len-4); const ch=p.length?(l.length-p.length)/p.length:null;
+    if(ch!=null){
+      const lt=groupBy(l,i=>T[i]),pt=groupBy(p,i=>T[i]);let best=null,bd=-1e9;
+      for(const k of new Set([...lt.keys(),...pt.keys()])){const d=(lt.get(k)||[]).length-(pt.get(k)||[]).length;if(d>bd){bd=d;best=k}}
+      const totalDelta=l.length-p.length;
+      out.push({tag:ch>.15?'alerta':ch<-.1?'ok':'info',title:ch>=0?`Volume ${nf0.format(ch*100)}% acima nos últimos 3 meses`:`Volume ${nf0.format(-ch*100)}% abaixo nos últimos 3 meses`,
+        text:`${fmtInt(l.length)} sinistros entre ${mLabel(F.to-2)} e ${mLabel(F.to)}, contra ${fmtInt(p.length)} nos 3 meses anteriores.`+(totalDelta>0&&best!=null?` O maior aumento absoluto vem de <b>${tipoName(best)}</b> (+${fmtInt(bd)}).`:''),
+        imp:totalDelta>0&&a.n?totalDelta*(a.pago/a.n):null,impL:'custo extra estimado',go:best!=null&&totalDelta>0?()=>entityModal('t',best):null});
+    }
+  }
+  // Concentração roubo/furto
+  if(a.rfN&&a.pago){
+    const rfPaid=rows.filter(i=>RF.has(T[i])&&PAGO[i]!=null).length, othN=a.pagoN-rfPaid;
+    const mult=(rfPaid&&othN&&a.pago>a.rfCost)?(a.rfCost/rfPaid)/((a.pago-a.rfCost)/othN):null;
+    out.push({tag:a.rfCostShare>.4?'alerta':'info',title:`Roubo e furto: ${pct(a.rfCostShare)} do custo`,
+      text:`Eles são só <b>${pct(a.rfShare)}</b> dos sinistros (${fmtInt(a.rfN)}), mas somam <b>${brlC(a.rfCost)}</b> do custo pago.`+(mult?` O ticket deles é <b>${nf1.format(mult)}×</b> o dos demais tipos.`:''),
+      imp:a.rfCost,impL:'custo pago',go:()=>{F.t=new Set(RF);syncUI();render();showPanel('geografia')}});
+  }
+  // Tipo com maior custo
+  let top=null;for(const [k,ix] of gT){const p=A(ix);if(!top||p.pago>top.p.pago)top={k,p}}
+  if(top&&top.p.pago)out.push({tag:'info',title:`${tipoName(top.k)} lidera o gasto`,text:`<b>${brlC(top.p.pago)}</b> pagos (${pct(top.p.pago/a.pago)} do total), com ticket de ${brlC(top.p.ticket||0)}.`,imp:top.p.pago,impL:'custo pago',go:()=>entityModal('t',top.k)});
+  // UF
+  let tu=null,hu=null;for(const [k,ix] of gUF){const p=A(ix);if(!tu||p.pago>tu.p.pago)tu={k,p};if(p.n>=30&&(!hu||p.rfShare>hu.p.rfShare))hu={k,p}}
+  if(tu&&tu.p.pago)out.push({tag:'info',title:`${D.ufs[tu.k]} concentra ${pct(tu.p.pago/a.pago)} do custo`,text:`${brlC(tu.p.pago)} em ${fmtInt(tu.p.n)} sinistros.`+(hu&&hu.k!==tu.k?` O maior peso de roubo/furto está em <b>${D.ufs[hu.k]}</b>: ${pct(hu.p.rfShare)} dos sinistros.`:''),imp:tu.p.pago,impL:'custo pago',go:()=>entityModal('uf',tu.k)});
+  // Backlog
+  const b90=a.back?rows.filter(i=>S[i]>0&&S[i]<3&&REF-DA[i]>90).reduce((s,i)=>s+ORC[i],0):0;
+  if(a.back)out.push({tag:a.back90>a.back*.4?'alerta':'atencao',title:`${fmtInt(a.back)} sinistros pendentes`,text:`Idade média de <b>${nf0.format(a.backAvg)} dias</b>. ${fmtInt(a.back90)} estão abertos há mais de 90 dias, somando ${brlC(b90)} em orçamentos.`,imp:b90,impL:'em orçamentos abertos há +90 d',
+    go:()=>{setTab('backlog');showPanel('tabelas')}});
+  // Negação
+  let hn=null;for(const [k,ix] of groupBy(rows,i=>T[i])){const p=A(ix);if(p.n>=30&&(!hn||p.negRate>hn.p.negRate))hn={k,p}}
+  if(hn&&a.neg)out.push({tag:'info',title:`Negação mais alta: ${tipoName(hn.k)}`,text:`${pct(hn.p.negRate)} dos sinistros desse tipo foram negados, contra ${pct(a.negRate)} no recorte todo.`,imp:rows.filter(i=>T[i]===hn.k&&S[i]===3).reduce((s,i)=>s+(ORC[i]||0),0),impL:'orçado e negado',go:()=>entityModal('t',hn.k)});
+  // Oficinas
+  const rep=rows.filter(i=>OF[i]!=null);
+  if(rep.length>40){
+    const c=A(rep.filter(i=>OFI.get(OF[i]).k)),n=A(rep.filter(i=>!OFI.get(OF[i]).k));
+    if(c.ticket&&n.ticket){const r=(n.ticket-c.ticket)/c.ticket;
+      out.push({tag:Math.abs(r)>.1?'atencao':'info',title:`Oficina não credenciada: ticket ${r>=0?nf0.format(r*100)+'% maior':nf0.format(-r*100)+'% menor'}`,text:`Sinistros com reparo (exclui roubo e furto): ${brlC(n.ticket)} em não credenciadas contra ${brlC(c.ticket)} em credenciadas. Base: ${fmtInt(n.pagoN)} contra ${fmtInt(c.pagoN)} pagos.`,imp:r>0?(n.ticket-c.ticket)*n.pagoN:null,impL:'a mais que o ticket credenciado',go:()=>{setTab('oficinas');showPanel('tabelas')}})}
+  }
+  // Reincidência
+  const gv=groupBy(rows,i=>D.vei[i]);let rein=0;for(const ix of gv.values())if(ix.length>=4)rein++;
+  if(gv.size&&rein)out.push({tag:rein/gv.size>.2?'atencao':'info',title:`${fmtInt(rein)} veículos com 4+ sinistros`,text:`São ${pct(rein/gv.size)} dos ${fmtInt(gv.size)} veículos com sinistro no recorte. Em média, cada veículo teve ${nf1.format(rows.length/gv.size)} ocorrências.`,go:null});
+  // Qualidade
+  if(a.semVal||a.gtFipe)out.push({tag:'atencao',title:'Pontos de qualidade dos dados',text:`<b>${fmtInt(a.semVal)}</b> sinistros pagos sem valor pago (fora do custo e do ticket) e <b>${fmtInt(a.gtFipe)}</b> orçamentos acima do valor FIPE do veículo.`,go:null});
+  return out;
+}
+function renderInsights(){
+  const W={alerta:0,atencao:1,info:2,ok:3};
+  const list=insights().map((x,i)=>[x,i]).sort((a,b)=>(W[a[0].tag]-W[b[0].tag])||((b[0].imp||0)-(a[0].imp||0))||(a[1]-b[1])).map(v=>v[0]); const el=$('#ins');
+  paintIns(el,list,3);
+  const na=list.filter(x=>x.tag==='alerta').length,bd=$('#bd-visao'),al=na+(na===1?' alerta':' alertas');bd.textContent=na;bd.hidden=!na;bd.title=al;bd.setAttribute('aria-hidden','true');$('#rail [data-p="visao"]').setAttribute('aria-label',na?'Visão geral, '+al:'Visão geral');
+}
+let insAll=false;
+function paintIns(el,list,limit){
+  const cut=limit&&list.length>limit&&!insAll,full=list;list=cut?list.slice(0,limit):list;
+  el.innerHTML=list.map((x,i)=>`<button class="in rise" style="--d:${i}" type="button" data-i="${i}"><span class="in-t"><span class="tag ${x.tag}">${{alerta:'alerta',atencao:'atenção',info:'info',ok:'bom sinal'}[x.tag]}</span>${x.imp>0?`<span class="imp"><b data-v="${x.imp}">${brlC(x.imp)}</b> ${x.impL}</span>`:''}</span><h3>${x.title}</h3><p>${x.text}</p><span class="go">Ver detalhe →</span></button>`).join('')||'<div class="in"><p>Sem dados para este recorte.</p></div>';
+  const pv=el._pv||(el._pv=[]);el.querySelectorAll('.imp b[data-v]').forEach((b,i)=>{b._v=pv[i]!=null?pv[i]:0;animNum(b,+b.dataset.v,brlC);pv[i]=+b.dataset.v});
+  if(limit&&full.length>limit)el.insertAdjacentHTML('beforeend',`<button class="insmore" type="button" aria-expanded="${!cut}">${cut?'Ver todos os '+full.length+' insights':'Mostrar só os '+limit+' principais'}</button>`);
+  el.onclick=e=>{if(e.target.closest('.insmore')){insAll=!insAll;paintIns(el,full,limit);return}
+    const b=e.target.closest('button.in');if(!b)return;const x=list[+b.dataset.i];
+    if(x.go&&String(x.go).includes('entityModal('))x.go();else insightModal(x)};
+}
+function insightModal(x){
+  showModal({title:x.title.replace(/<[^>]+>/g,''),sub:'Relatório rápido · respeitando os filtros atuais',
+    foot:x.go?[{label:'Abrir análise detalhada',primary:true,fn:()=>{closeModal();x.go()}}]:[],
+    render(b){
+      b.innerHTML=`<div class="note"><b>Relatório rápido.</b> ${x.imp>0?`<b>${brlC(x.imp)}</b> ${x.impL}. `:''}${x.text}</div>`;
+      if(AT&&AT.n)b.insertAdjacentHTML('beforeend',mk([['Sinistros',fmtInt(AT.n)],['Custo pago',brlC(AT.pago)],['Ticket médio',AT.ticket!=null?brlC(AT.ticket):'—'],['Negação',pct(AT.negRate)],['Backlog',fmtInt(AT.back)]]));
+      if(x.rep)x.rep(b);
+    }});
+}
+
+/* ---------- Motor de gráficos (SVG próprio, sem biblioteca externa) ---------- */
+let showVals=true, serieMode='n';
+const REG=new Map();
+const moneyTick=v=>brlC(v).replace('R$ ','');
+const qLabel=q=>(q%4+1)+'T'+String(24+Math.floor(q/4));
+const EDGES=[0,1e3,3e3,5e3,1e4,2e4,5e4,1e5,Infinity], BINL=['<1k','1–3k','3–5k','5–10k','10–20k','20–50k','50–100k','100k+'];
+const tw=(s,px)=>String(s).length*((px||6.2)*1.08), twc=s=>String(s).length*6.2;
+function nice(max,ticks){
+  if(!(max>0))return {max:1,list:[0,.25,.5,.75,1]};
+  const raw=max/(ticks||4),p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p;
+  const st=(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p,m=Math.ceil(max/st-1e-9)*st,l=[];
+  for(let v=0;v<=m+st/1e3;v+=st)l.push(+v.toFixed(10));
+  return {max:m,list:l};
+}
+function legendHeight(labels,W){let rows=1,acc=0;labels.forEach(l=>{const w=tw(l,6.4)+34;if(acc+w>W-16){rows++;acc=0}acc+=w});return 12+rows*34}
+function splitLabel(c){
+  c=String(c);if(c.indexOf(' ')<0)return [c];
+  let best=-1,bd=1e9;for(let i=0;i<c.length;i++)if(c[i]===' '&&Math.abs(i-c.length/2)<bd){bd=Math.abs(i-c.length/2);best=i}
+  return [c.slice(0,best),c.slice(best+1)];
+}
+
+const ro=new ResizeObserver(es=>{for(const e of es){const r=REG.get(e.target.id);if(r&&r.el===e.target&&e.target.isConnected)paintChart(r)}});
+function chart(id,spec){
+  const el=document.getElementById(id);if(!el)return;
+  let r=REG.get(id);
+  if(!r||r.el!==el){r={el,hidden:new Set()};REG.set(id,r);ro.observe(el);bindChartEvents(r)}
+  r.spec=spec;r.anim=true;paintChart(r);
+}
+function redrawAll(anim){for(const r of REG.values()){if(!r.el.isConnected)continue;if(anim)r.anim=true;paintChart(r)}}
+function replayPanel(id){for(const r of REG.values()){const pn=r.el.closest('.panel');if(pn&&pn.id==='p-'+id){r.anim=true;paintChart(r)}}}
+function paintChart(r){
+  const el=r.el,W=el.clientWidth,H=el.clientHeight;
+  if(W<40||H<40||!r.spec)return;
+  const anim=r.anim&&!RM;r.anim=false;
+  const s=r.spec,out=s.kind==='donut'?donut(r,W,H):s.kind==='bubble'?bubble(r,W,H):bars(r,W,H);
+  el.classList.toggle('anim',anim);el.classList.toggle('clk',!!s.click);
+  el.innerHTML=out.svg+(out.legend||'');r.geo=out.geo;kbSetup(r);
+}
+function kbSetup(r){
+  const el=r.el,has=!!el.querySelector('svg [data-i]');
+  if(el.dataset.lbl==null)el.dataset.lbl=el.getAttribute('aria-label')||'';
+  if(has){el.tabIndex=0;el.setAttribute('role','group');el.setAttribute('aria-label',el.dataset.lbl+(r.spec.click?'. Use as setas para percorrer e Enter para filtrar.':'. Use as setas para ler os valores.'));if(document.activeElement===el)kbMark(r)}
+  else{el.removeAttribute('tabindex');el.setAttribute('role','img');el.setAttribute('aria-label',el.dataset.lbl)}
+}
+const kbMarks=r=>[...r.el.querySelectorAll('svg [data-i]')];
+function kbMark(r){const m=kbMarks(r);r.el.querySelectorAll('.kf').forEach(x=>x.classList.remove('kf'));if(m.length)m[Math.min(r.kb||0,m.length-1)].classList.add('kf')}
+function kbGo(r,k,say){
+  const m=kbMarks(r);if(!m.length)return;r.kb=Math.max(0,Math.min(m.length-1,k));kbMark(r);
+  const bb=m[r.kb].getBoundingClientRect(),html=tipHtml(r,+m[r.kb].dataset.i);
+  showTip({clientX:bb.left+bb.width/2,clientY:bb.top},html);
+  if(say)document.getElementById('kb-live').textContent=html.replace(/<small>.*?<\/small>/,'').replace(/<\/(div|b)>/g,'; ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()+(r.spec.click?'. Enter para filtrar.':'');
+}
+function bindChartEvents(r){
+  const el=r.el;
+  el.addEventListener('mousemove',e=>{const h=e.target.closest('[data-i]');if(!h||!r.spec){hideTip();return}showTip(e,tipHtml(r,+h.dataset.i))});
+  el.addEventListener('mouseleave',hideTip);
+  el.addEventListener('focus',e=>{if(e.target===el&&r.spec)kbGo(r,r.kb||0,true)});
+  el.addEventListener('blur',e=>{if(e.target!==el)return;hideTip();el.querySelectorAll('.kf').forEach(x=>x.classList.remove('kf'))});
+  el.addEventListener('keydown',e=>{
+    if(e.target!==el||!r.spec)return;const m=kbMarks(r);if(!m.length)return;const k=r.kb||0;
+    const nx={ArrowRight:k+1,ArrowDown:k+1,ArrowLeft:k-1,ArrowUp:k-1,Home:0,End:m.length-1}[e.key];
+    if(nx!=null){e.preventDefault();kbGo(r,nx,true);return}
+    if((e.key==='Enter'||e.key===' ')&&r.spec.click){
+      e.preventDefault();const bb=m[k].getBoundingClientRect(),i=+m[k].dataset.i,ev={clientX:bb.left+bb.width/2,clientY:bb.top+bb.height/2,target:m[k],preventDefault(){}};
+      hideTip();const si=r.geo&&r.geo.pick?r.geo.pick(i,ev):0;r.spec.click(i,si,ev)}
+  });
+  el.addEventListener('click',e=>{
+    const lg=e.target.closest('.lgi');
+    if(lg){const k=+lg.dataset.s;r.hidden.has(k)?r.hidden.delete(k):r.hidden.add(k);paintChart(r);return}
+    const h=e.target.closest('[data-i]');if(!h||!r.spec||!r.spec.click)return;
+    hideTip();const i=+h.dataset.i;const si=r.geo&&r.geo.pick?r.geo.pick(i,e):0;
+    r.spec.click(i,si,e);
+  });
+}
+function tipHtml(r,i){
+  const s=r.spec,hint=s.click?'<small>Clique para filtrar ou detalhar</small>':'';
+  if(s.kind==='donut'){const it=s.items[i];return `<b>${esc(it.label)}</b><div class="tr"><span>${esc(s.tfmt?s.tfmt(it):fmtInt(it.val))}</span></div>`+hint}
+  if(s.kind==='bubble'){const p=s.pts[i];return `<b>${esc(p.label)}</b>`+p.rows.map(x=>`<div class="tr"><span>${x[0]}</span><span>${x[1]}</span></div>`).join('')+hint}
+  let h=`<b>${esc(s.cats[i])}</b>`;
+  s.series.forEach((x,k)=>{if(r.hidden.has(k))return;const v=x.vals[i];if(v==null)return;const col=x.colors?x.colors[i]:x.color;h+=`<div class="tr"><span><i style="background:${col}"></i>${esc(x.name)}</span><span>${(x.tfmt||x.fmt||fmtInt)(v)}</span></div>`});
+  if(s.extra)h+=`<div class="tx">${s.extra(i)}</div>`;
+  return h+hint;
+}
+function showTip(e,html){
+  const t=$('#tip');t.innerHTML=html;t.hidden=false;
+  const w=t.offsetWidth,h=t.offsetHeight;let x=e.clientX+14,y=e.clientY+14;
+  if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;
+  t.style.left=Math.max(8,x)+'px';t.style.top=Math.max(8,y)+'px';
+}
+function hideTip(){const t=$('#tip');if(t)t.hidden=true}
+
+function bars(r,W,H){
+  const s=r.spec,hid=r.hidden,horiz=!!s.horiz,n=s.cats.length;
+  const ser=s.series.map((x,k)=>({...x,k})).filter(x=>!hid.has(x.k));
+  const barS=ser.filter(x=>x.type!=='line'),lineS=ser.filter(x=>x.type==='line');
+  const lgH=s.legend?legendHeight(s.series.map(x=>x.name),W):0,Hs=H-lgH;
+  const g=s.grace==null?.14:s.grace;
+  let m1=0,m2=0;
+  if(s.stacked){for(let i=0;i<n;i++){let t=0;barS.forEach(x=>t+=x.vals[i]||0);if(t>m1)m1=t}}
+  else barS.forEach(x=>x.vals.forEach(v=>{if(v>m1)m1=v}));
+  lineS.forEach(x=>x.vals.forEach(v=>{if(v==null)return;if(x.axis===2){if(v>m2)m2=v}else if(v>m1)m1=v}));
+  const sc1=nice(m1*(1+g),4),has2=lineS.some(x=>x.axis===2);
+  const sc2=has2?(s.y2&&s.y2.max?{max:s.y2.max,list:[0,.25,.5,.75,1].map(f=>f*s.y2.max)}:nice(m2*((s.y2&&s.y2.scale)||1.4),4)):null;
+  const yf=s.yfmt||fmtInt,y2f=(s.y2&&s.y2.fmt)||fmtInt;
+  // rótulos de categoria (2 linhas quando não cabem)
+  const maxCat=Math.max(1,...s.cats.map(c=>tw(c)));
+  let lines=s.cats.map(c=>[String(c)]),step=1,mb=horiz?24:28,rot=false;
+  const prelim=(horiz?0:Math.max(34,Math.max(...sc1.list.map(v=>tw(yf(v))))+12));
+  const pwEst=Math.max(10,W-prelim-(has2?50:14));
+  if(!horiz){
+    const bandEst=pwEst/n,mc=Math.max(...s.cats.map(twc));
+    if(n<=14&&mc>bandEst-6&&bandEst<56){rot=true;mb=Math.min(80,18+mc*.6)}
+    else{
+      if(maxCat>bandEst-6){lines=s.cats.map(splitLabel);if(lines.some(l=>l.length>1))mb=42}
+      const mlw=Math.max(...lines.map(l=>Math.max(...l.map(twc))));
+      step=Math.max(1,Math.ceil((mlw+10)/bandEst));
+    }
+  }
+  const ml=horiz?Math.min(140,maxCat+14):prelim;
+  const mr=has2?Math.max(...sc2.list.map(v=>tw(y2f(v))))+14:(horiz?Math.max(18,tw(yf(sc1.list[sc1.list.length-1]))/2+8):12);
+  const mt=s.top==null?(horiz?8:26):s.top;
+  const px0=ml,px1=W-mr,py0=mt,py1=Hs-mb,pw=Math.max(10,px1-px0),ph=Math.max(10,py1-py0);
+  const V1=v=>horiz?px0+v/sc1.max*pw:py1-v/sc1.max*ph;
+  const V2=v=>py1-v/sc2.max*ph;
+  const band=(horiz?ph:pw)/Math.max(1,n);
+  const C=i=>(horiz?py0:px0)+(i+.5)*band;
+  let o='';
+  sc1.list.forEach(v=>{const p=V1(v);
+    o+=horiz?`<line class="gl" x1="${p}" x2="${p}" y1="${py0}" y2="${py1}"/><text class="ax" x="${p}" y="${py1+16}" text-anchor="middle">${yf(v)}</text>`
+            :`<line class="gl" x1="${px0}" x2="${px1}" y1="${p}" y2="${p}"/><text class="ax" x="${px0-6}" y="${p+4}" text-anchor="end">${yf(v)}</text>`});
+  if(has2)sc2.list.forEach(v=>{o+=`<text class="ax" x="${px1+6}" y="${V2(v)+4}">${y2f(v)}</text>`});
+  if(horiz)s.cats.forEach((c,i)=>{o+=`<text class="ax" x="${px0-8}" y="${C(i)+4}" text-anchor="end">${esc(c)}</text>`});
+  else if(rot)s.cats.forEach((c,i)=>{o+=`<text class="ax" transform="translate(${C(i).toFixed(1)} ${py1+14}) rotate(-35)" text-anchor="end">${esc(c)}</text>`});
+  else s.cats.forEach((c,i)=>{if(i%step!==0)return;lines[i].forEach((ln,j)=>{o+=`<text class="ax" x="${C(i)}" y="${py1+16+j*13}" text-anchor="middle">${esc(ln)}</text>`})});
+  // barras
+  const nb=s.stacked?1:Math.max(1,barS.length);
+  const bw=Math.max(2,Math.min(horiz?30:60,band*.72/nb));
+  barS.forEach((x,bi)=>{
+    for(let i=0;i<n;i++){
+      const v=x.vals[i];if(v==null)continue;
+      const col=x.colors?x.colors[i]:x.color,dim=s.sel&&s.sel(i)===false,op=(x.op||1)*(dim?.32:1);
+      let base=0;if(s.stacked){for(const y of barS){if(y===x)break;base+=y.vals[i]||0}}
+      const off=s.stacked?0:(bi-(nb-1)/2)*bw,a=V1(base),b=V1(base+v);
+      o+=horiz?`<rect class="bar h" style="fill:${col};fill-opacity:${op};--i:${i}" x="${Math.min(a,b).toFixed(1)}" y="${(C(i)+off-bw/2).toFixed(1)}" width="${Math.abs(b-a).toFixed(1)}" height="${bw.toFixed(1)}" rx="3"/>`
+                 :`<rect class="bar v" style="fill:${col};fill-opacity:${op};--i:${i}" x="${(C(i)+off-bw/2).toFixed(1)}" y="${Math.min(a,b).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.abs(b-a).toFixed(1)}" rx="${s.stacked?1.5:3}"/>`;
+    }
+  });
+  // linhas
+  lineS.forEach(x=>{
+    const Y=x.axis===2?V2:V1;let segs=[],cur=[];
+    for(let i=0;i<n;i++){const v=x.vals[i];if(v==null){if(cur.length)segs.push(cur);cur=[];continue}cur.push([C(i),Y(v),i,v])}
+    if(cur.length)segs.push(cur);
+    segs.forEach(sg=>{
+      const d=sg.map((p,k)=>(k?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+      if(x.area&&sg.length>1)o+=`<path style="fill:${x.color};fill-opacity:.13" d="${d}L${sg[sg.length-1][0].toFixed(1)} ${py1}L${sg[0][0].toFixed(1)} ${py1}Z"/>`;
+      o+=`<path class="ln" pathLength="1" style="stroke:${x.color}" d="${d}"/>`;
+      if(n<=40)sg.forEach(p=>{o+=`<circle class="pt" style="fill:${x.color};--i:${p[2]}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${x.area?2.5:3.6}"/>`});
+    });
+  });
+  // valores
+  if(showVals){
+    const lst=s.lblStep?Math.ceil(n/s.lblStep):1,show=i=>lst<=1||i%lst===0||i===n-1;
+    barS.forEach((x,bi)=>{
+      if(!x.label||s.stacked)return;
+      const off=(bi-(nb-1)/2)*bw;
+      for(let i=0;i<n;i++){const v=x.vals[i];if(v==null||!show(i)||(x.skipZero&&!v))continue;const t=(x.fmt||fmtInt)(v);
+        if(!horiz&&tw(t,6.2)>band+6)continue;
+        if(horiz){o+=`<text class="vl" x="${(V1(v)+5).toFixed(1)}" y="${(C(i)+off+4).toFixed(1)}">${t}</text>`;continue}
+        let top=V1(v);
+        if(x.inside&&py1-top>=24){o+=`<text class="vl in" x="${(C(i)+off).toFixed(1)}" y="${(top+15).toFixed(1)}" text-anchor="middle">${t}</text>`;continue}
+        lineS.forEach(l=>{if(l.axis!==2&&l.vals[i]!=null)top=Math.min(top,V1(l.vals[i]))});
+        o+=`<text class="vl" x="${(C(i)+off).toFixed(1)}" y="${(top-7).toFixed(1)}" text-anchor="middle">${t}</text>`}
+    });
+    if(s.stacked&&s.totals)s.totals.forEach((t,i)=>{if(t&&tw(fmtInt(t),6.2)<=band+6)o+=`<text class="vl" x="${C(i).toFixed(1)}" y="${(V1(t)-6).toFixed(1)}" text-anchor="middle">${fmtInt(t)}</text>`});
+    lineS.forEach(x=>{if(!x.label||(!horiz&&band<60))return;const Y=x.axis===2?V2:V1;
+      for(let i=0;i<n;i++){const v=x.vals[i];if(v==null||!show(i))continue;const t=(x.fmt||fmtInt)(v),w=tw(t,6.4)+10,px=C(i),py=Y(v);
+        o+=`<rect class="pb" x="${(px-w/2).toFixed(1)}" y="${(py-25).toFixed(1)}" width="${w.toFixed(1)}" height="17" rx="6"/><text class="vl" x="${px.toFixed(1)}" y="${(py-13).toFixed(1)}" text-anchor="middle">${t}</text>`}
+    });
+  }
+  // áreas de clique/hover
+  for(let i=0;i<n;i++)o+=horiz?`<rect class="hit" data-i="${i}" x="${px0}" y="${(py0+i*band).toFixed(1)}" width="${pw}" height="${band.toFixed(1)}"/>`
+                              :`<rect class="hit" data-i="${i}" x="${(px0+i*band).toFixed(1)}" y="${py0}" width="${band.toFixed(1)}" height="${ph}"/>`;
+  const pick=(i,e)=>{
+    const bb=r.el.querySelector('svg').getBoundingClientRect(),my=e.clientY-bb.top,mx=e.clientX-bb.left;
+    if(!horiz)for(const x of lineS){const v=x.vals[i];if(v==null)continue;if(Math.abs((x.axis===2?V2:V1)(v)-my)<12&&Math.abs(C(i)-mx)<16)return x.k}
+    if(s.stacked){let acc=0,last=barS.length?barS[barS.length-1].k:0;for(const y of barS){const v=y.vals[i]||0;if(v&&my<=V1(acc)&&my>=V1(acc+v))return y.k;acc+=v}return last}
+    return barS.length?barS[0].k:0;
+  };
+  const legend=s.legend?`<div class="lg">${s.series.map((x,k)=>`<button type="button" class="lgi${hid.has(k)?' off':''}" data-s="${k}"><i style="background:${x.lc||x.color||(x.colors&&x.colors[0])||'var(--accent)'}"></i>${esc(x.name)}</button>`).join('')}</div>`:'';
+  return {svg:`<svg width="${W}" height="${Hs}" viewBox="0 0 ${W} ${Hs}" role="img">${o}</svg>`,legend,geo:{pick}};
+}
+
+function donut(r,W,H){
+  const s=r.spec,hid=r.hidden,its=s.items;
+  const lgH=legendHeight(its.map(x=>x.label),W),Hs=H-lgH;
+  const total=its.reduce((a,x,k)=>a+(hid.has(k)?0:x.val),0);
+  const cx=W/2,cy=Hs/2,R=Math.max(20,Math.min(W,Hs)/2-10),ring=R*.42,rm=R-ring/2;
+  let o='',lab='';
+  if(!total)o=`<text class="csm" x="${cx}" y="${cy}" text-anchor="middle">Sem dados</text>`;
+  else{
+    let ang=-Math.PI/2;o='<g class="donut">';
+    its.forEach((x,k)=>{
+      if(hid.has(k)||!x.val)return;
+      const f=x.val/total,a0=ang,a1=ang+f*Math.PI*2;ang=a1;
+      const gp=f<.999?.012:0,A0=a0+gp,A1=a1-gp,P=a=>[cx+rm*Math.cos(a),cy+rm*Math.sin(a)];
+      let d;
+      if(f>=.999)d=`M ${cx} ${cy-rm} A ${rm} ${rm} 0 1 1 ${cx-.01} ${cy-rm}`;
+      else{const [x0,y0]=P(A0),[x1,y1]=P(A1);d=`M ${x0.toFixed(2)} ${y0.toFixed(2)} A ${rm} ${rm} 0 ${A1-A0>Math.PI?1:0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`}
+      const dim=s.sel&&s.sel(k)===false;
+      o+=`<path class="arc" data-i="${k}" pathLength="1" style="stroke:${x.color};stroke-width:${ring.toFixed(1)};opacity:${dim?.35:1};--i:${k}" d="${d}"/>`;
+      if(showVals&&f>=.06){const m=(a0+a1)/2;lab+=`<text class="dl" x="${(cx+rm*Math.cos(m)).toFixed(1)}" y="${(cy+rm*Math.sin(m)+4).toFixed(1)}" text-anchor="middle">${esc(pct(f))}</text>`}
+    });
+    o+='</g>'+lab;
+    if(s.center)o+=`<text class="cbig" x="${cx}" y="${cy+4}" text-anchor="middle">${esc(s.center.big)}</text><text class="csm" x="${cx}" y="${cy+22}" text-anchor="middle">${esc(s.center.small)}</text>`;
+  }
+  const legend=`<div class="lg">${its.map((x,k)=>`<button type="button" class="lgd" data-i="${k}"><i style="background:${x.color}"></i>${esc(x.label)}</button>`).join('')}</div>`;
+  return {svg:`<svg width="${W}" height="${Hs}" viewBox="0 0 ${W} ${Hs}" role="img">${o}</svg>`,legend,geo:null};
+}
+
+function bubble(r,W,H){
+  const s=r.spec,pts=s.pts;
+  if(!pts.length)return {svg:`<svg width="${W}" height="${H}"><text class="csm" x="${W/2}" y="${H/2}" text-anchor="middle">Sem dados</text></svg>`};
+  const mx=nice(Math.max(1,...pts.map(p=>p.x))*1.15,4),my=nice(Math.max(1,...pts.map(p=>p.y))*1.25,4);
+  const ml=Math.max(...my.list.map(v=>tw(s.yfmt(v))))+36,mr=24,mt=30,mb=44;
+  const px0=ml,px1=W-mr,py0=mt,py1=H-mb,pw=px1-px0,ph=py1-py0;
+  const X=v=>px0+v/mx.max*pw,Y=v=>py1-v/my.max*ph;
+  let o='';
+  mx.list.forEach(v=>{o+=`<line class="gl" x1="${X(v)}" x2="${X(v)}" y1="${py0}" y2="${py1}"/><text class="ax" x="${X(v)}" y="${py1+16}" text-anchor="middle">${fmtInt(v)}</text>`});
+  my.list.forEach(v=>{o+=`<line class="gl" x1="${px0}" x2="${px1}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${px0-6}" y="${Y(v)+4}" text-anchor="end">${s.yfmt(v)}</text>`});
+  o+=`<text class="ax" x="${(px0+px1)/2}" y="${H-6}" text-anchor="middle">${esc(s.xtitle||'')}</text><text class="ax" transform="translate(12 ${(py0+py1)/2}) rotate(-90)" text-anchor="middle">${esc(s.ytitle||'')}</text>`;
+  // maiores primeiro: as menores ficam por cima e continuam clicáveis
+  pts.map((p,i)=>[p,i]).sort((a,b)=>b[0].r-a[0].r).forEach(([p,i])=>{const dim=s.sel&&s.sel(i)===false;o+=`<circle class="bub" data-i="${i}" style="fill:var(--accent);fill-opacity:${dim?.15:.3};stroke:var(--accent);stroke-width:1.5;--i:${i}" cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${p.r.toFixed(1)}"/>`});
+  if(showVals){
+    const placed=[],hit=(a,b)=>!(a.x1<b.x0||a.x0>b.x1||a.y1<b.y0||a.y0>b.y1);
+    [...pts].sort((a,b)=>b.r-a.r).forEach(p=>{
+      const txt=`${p.label} · ${fmtInt(p.x)}`,w=tw(txt,6.2),cxp=X(p.x),cyp=Y(p.y);
+      const cand=[[0,-p.r-5,'middle'],[0,p.r+13,'middle'],[p.r+5,4,'start'],[-p.r-5,4,'end'],[0,-p.r-19,'middle'],[0,p.r+27,'middle'],[0,-p.r-33,'middle'],[0,p.r+41,'middle']];
+      for(const [dx,dy,an] of cand){
+        const lx=cxp+dx,x0=an==='middle'?lx-w/2:an==='start'?lx:lx-w,box={x0,x1:x0+w,y0:cyp+dy-11,y1:cyp+dy+3};
+        if(box.x0<px0-30||box.x1>W-4||box.y0<4||box.y1>H-4)continue;
+        if(placed.some(q=>hit(q,box)))continue;
+        placed.push(box);
+        if(Math.abs(dy)>p.r+14)o+=`<line class="gl" x1="${cxp.toFixed(1)}" y1="${(cyp+(dy<0?-p.r:p.r)).toFixed(1)}" x2="${lx.toFixed(1)}" y2="${(cyp+dy+(dy<0?3:-9)).toFixed(1)}"/>`;
+        o+=`<text class="vl" x="${lx.toFixed(1)}" y="${(cyp+dy).toFixed(1)}" text-anchor="${an}">${esc(txt)}</text>`;break;
+      }
+    });
+  }
+  return {svg:`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img">${o}</svg>`,legend:'',geo:null};
+}
+
+/* ---------- Menu de clique e filtro cruzado ---------- */
+const selTest={t:k=>F.t.has(k),st:k=>F.s.has(k),uf:k=>F.uf===String(k),pl:k=>F.pl===String(k),ma:k=>F.ma===String(k),of:k=>F.of==='o'+k,
+  m:k=>F.from===k&&F.to===k,q:k=>F.from===k*3&&F.to===Math.min(maxM,k*3+2),bin:k=>F.bin===k};
+const hasSel={t:()=>F.t.size>0,st:()=>F.s.size>0,uf:()=>F.uf!=='',pl:()=>F.pl!=='',ma:()=>F.ma!=='',of:()=>F.of!=='all',m:()=>F.from>0||F.to<maxM,q:()=>F.from>0||F.to<maxM,bin:()=>F.bin>=0};
+const selFn=(kind,keys)=>hasSel[kind]()?(i=>selTest[kind](keys[i])):null;
+const DET=new Set(['t','uf','pl','ma','mo','of','m','st']);
+function nameOf(kind,key){return {t:tipoName,st:statusName,uf:k=>D.ufs[k],pl:planoName,ma:k=>D.marcas[k],mo:k=>D.modelos[k],of:k=>OFI.get(k).n,m:mLabel,q:qLabel,bin:k=>'orçado '+BINL[k]}[kind](key)}
+function filterBy(kind,key){
+  const on=selTest[kind]&&selTest[kind](key);
+  if(kind==='t')F.t=on&&F.t.size===1?new Set():new Set([key]);
+  else if(kind==='st')F.s=on&&F.s.size===1?new Set():new Set([key]);
+  else if(kind==='uf'||kind==='pl'||kind==='ma')F[kind]=on?'':String(key);
+  else if(kind==='of')F.of=on?'all':'o'+key;
+  else if(kind==='m'){if(on){F.from=0;F.to=maxM}else{F.from=F.to=key}}
+  else if(kind==='q'){if(on){F.from=0;F.to=maxM}else{F.from=key*3;F.to=Math.min(maxM,key*3+2)}}
+  else if(kind==='bin')F.bin=on?-1:key;
+  syncUI();render();
+}
+let menuAt=0,menuFrom=null;
+function showMenu(e,title,items){
+  menuAt=performance.now();menuFrom=document.activeElement;const m=$('#pm');
+  m.innerHTML=`<div class="pt">${esc(title)}</div>`+items.map((x,k)=>`<button type="button" role="menuitem" data-k="${k}">${esc(x.label)}</button>`).join('');
+  m.hidden=false;const w=m.offsetWidth,h=m.offsetHeight;
+  m.style.left=Math.max(8,Math.min(e.clientX+4,innerWidth-w-8))+'px';m.style.top=Math.max(8,Math.min(e.clientY+4,innerHeight-h-8))+'px';
+  m.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;m.hidden=true;if(menuFrom&&menuFrom.focus)menuFrom.focus({preventScroll:true});items[+b.dataset.k].fn()};
+  const b0=m.querySelector('button');if(b0)b0.focus({preventScroll:true});
+}
+function menuFor(e,kind,key,extra){
+  const on=selTest[kind]&&selTest[kind](key),nm=nameOf(kind,key);
+  const items=[{label:on?`Remover filtro: ${nm}`:`Filtrar por ${nm}`,fn:()=>filterBy(kind,key)}];
+  if(DET.has(kind))items.push({label:`Ver detalhes: ${nm}`,fn:()=>entityModal(kind,key)});
+  (extra||[]).forEach(x=>items.push(x));
+  showMenu(e,nm,items);
+}
+function bindMenu(){
+  addEventListener('mousedown',e=>{const m=$('#pm');if(!m.hidden&&!e.target.closest('#pm'))m.hidden=true});
+  addEventListener('keydown',e=>{const m=$('#pm');
+    if(e.key==='Escape'){if(!m.hidden&&menuFrom&&menuFrom.focus)menuFrom.focus({preventScroll:true});m.hidden=true;hideTip()}
+    else if(!m.hidden&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();const b=[...m.querySelectorAll('button')],k=b.indexOf(document.activeElement);b[(k+(e.key==='ArrowDown'?1:-1)+b.length)%b.length].focus()}});
+  addEventListener('scroll',()=>{if(performance.now()-menuAt>400)$('#pm').hidden=true;hideTip()},{passive:true});
+}
+function listModal(title,sub,ix){
+  const p=A(ix,true);
+  showModal({title,sub,render(b){
+    if(!ix.length){b.innerHTML='<div class="note">Nenhum sinistro nesta seleção.</div>';return}
+    b.insertAdjacentHTML('beforeend',mk([['Sinistros',fmtInt(p.n)],['Custo pago',brlC(p.pago)],['Ticket médio',p.ticket!=null?brlC(p.ticket):'—'],['Negação',pct(p.negRate)],['Prazo',p.prazo!=null?days(p.prazo):'—'],['Backlog',fmtInt(p.back)]]));
+    const g=[...groupBy(ix,i=>T[i])].map(([k,x])=>({k,p:A(x)})).sort((a,c)=>c.p.n-a.p.n);
+    b.insertAdjacentHTML('beforeend',`<div><h3>Por tipo</h3>${miniTable(['Tipo','Sinistros','Custo pago'],g.map(r=>`<tr><td>${tipoCell(r.k)}</td><td class="n">${fmtInt(r.p.n)}</td><td class="n">${brlC(r.p.pago)}</td></tr>`).join(''))}</div>`);
+    const top=[...ix].sort((a,c)=>ORC[c]-ORC[a]).slice(0,10),w=document.createElement('div');
+    w.innerHTML='<h3>Maiores orçamentos</h3>'+miniTable(['Sinistro','Tipo','Status','Orçado'],top.map(i=>`<tr data-s="${i}"><td>#${D.id[i]}</td><td class="n" style="text-align:left">${tipoCell(T[i])}</td><td class="n" style="text-align:left">${pillS(S[i])}</td><td class="n">${brlC(ORC[i])}</td></tr>`).join(''));
+    w.onclick=e=>{const r=e.target.closest('tr[data-s]');if(r)sinistroModal(+r.dataset.s)};b.appendChild(w);
+  }});
+}
+
+/* ---------- Gráficos ---------- */
+const tipTable=(rowsArr)=>rowsArr.join('<br>');
+function chartSerie(){
+  const bk=monthBuckets(rows),n=bk.length,keys=bk.map((_,k)=>F.from+k);
+  const vals=bk.map(ix=>serieMode==='n'?ix.length:ix.reduce((s,i)=>s+(PAGO[i]||0),0));
+  const ma=vals.map((_,k)=>k<2?null:(vals[k]+vals[k-1]+vals[k-2])/3);
+  const money=serieMode!=='n';
+  chart('c-serie',{kind:'bars',cats:keys.map(mLabel),legend:true,lblStep:12,yfmt:money?moneyTick:fmtInt,sel:selFn('m',keys),
+    series:[{name:money?'Custo pago':'Sinistros',vals,color:'var(--accent)',op:.55,label:true,fmt:money?moneyTick:fmtInt,tfmt:money?brl:fmtInt},
+            {name:'Média móvel 3 meses',vals:ma,type:'line',color:'var(--ink)',tfmt:money?brlC:v=>nf1.format(v)}],
+    extra:i=>`${fmtInt(bk[i].length)} sinistros no mês`,
+    click:(i,si,e)=>menuFor(e,'m',keys[i])});
+}
+function chartStatus(){
+  const g=groupBy(rows,i=>S[i]),tot=Math.max(1,rows.length),cols=['var(--good)','var(--warn)','var(--accent)','var(--bad)'];
+  chart('c-status',{kind:'donut',center:{big:fmtInt(rows.length),small:'sinistros'},sel:selFn('st',D.status.map((_,k)=>k)),
+    items:D.status.map((s,k)=>{const v=(g.get(k)||[]).length;return {label:`${SL[s]} · ${fmtInt(v)}`,val:v,color:cols[k]}}),
+    tfmt:it=>`${fmtInt(it.val)} sinistros (${pct(it.val/tot)})`,
+    click:(i,si,e)=>menuFor(e,'st',i)});
+}
+function chartPareto(){
+  const g=groupBy(rows,i=>T[i]);const arr=D.tipos.map((_,k)=>({k,v:(g.get(k)||[]).reduce((s,i)=>s+(PAGO[i]||0),0)})).sort((a,b)=>b.v-a.v);
+  const tot=arr.reduce((s,x)=>s+x.v,0);let acc=0;const cum=arr.map(x=>(acc+=x.v,x.v>0&&tot?acc/tot*100:null)),keys=arr.map(x=>x.k);
+  chart('c-pareto',{kind:'bars',cats:arr.map(x=>tipoName(x.k)),legend:true,sel:selFn('t',keys),y2:{max:100,fmt:v=>nf0.format(v)+'%'},yfmt:moneyTick,
+    series:[{name:'Custo pago',vals:arr.map(x=>x.v),colors:arr.map(x=>`var(--t${x.k})`),lc:'var(--accent)',label:true,skipZero:true,inside:true,fmt:moneyTick,tfmt:brl},
+            {name:'% acumulado',vals:cum,type:'line',axis:2,color:'var(--ink)',label:true,fmt:v=>nf0.format(v)+'%',tfmt:v=>nf1.format(v)+'%'}],
+    click:(i,si,e)=>menuFor(e,'t',keys[i])});
+}
+function chartTrim(){
+  const qs=[];for(let q=Math.floor(F.from/3);q<=Math.floor(F.to/3);q++)qs.push(q);
+  const cnt=D.tipos.map(()=>qs.map(()=>0));for(const i of rows)cnt[T[i]][Math.floor(MI[i]/3)-qs[0]]++;
+  const totals=qs.map((_,j)=>cnt.reduce((s,r)=>s+r[j],0));
+  chart('c-trim',{kind:'bars',stacked:true,legend:true,cats:qs.map(qLabel),totals,sel:null,
+    series:D.tipos.map((t,k)=>({name:TL[t],vals:cnt[k],color:`var(--t${k})`})),
+    extra:i=>`Total: ${fmtInt(totals[i])} sinistros`,
+    click:(i,si,e)=>menuFor(e,'t',si,[{label:`${selTest.q(qs[i])?'Remover filtro':'Filtrar por'}: ${qLabel(qs[i])}`,fn:()=>filterBy('q',qs[i])}])});
+}
+function chartUF(){
+  const g=groupBy(rows,i=>UF[i]);const arr=[...g].map(([k,ix])=>({k,v:ix.reduce((s,i)=>s+(PAGO[i]||0),0),n:ix.length})).sort((a,b)=>b.v-a.v),keys=arr.map(x=>x.k);
+  chart('c-uf',{kind:'bars',horiz:true,cats:arr.map(x=>D.ufs[x.k]),sel:selFn('uf',keys),yfmt:moneyTick,grace:.2,
+    series:[{name:'Custo pago',vals:arr.map(x=>x.v),color:'var(--accent)',label:true,fmt:moneyTick,tfmt:brl}],
+    extra:i=>`${fmtInt(arr[i].n)} sinistros`,click:(i,si,e)=>menuFor(e,'uf',keys[i])});
+}
+function chartUFRF(){
+  const g=groupBy(rows,i=>UF[i]);const avg=AT&&AT.rfShare!=null?AT.rfShare:0;
+  const arr=[...g].map(([k,ix])=>({k,v:ix.filter(i=>RF.has(T[i])).length/ix.length,n:ix.length})).sort((a,b)=>b.v-a.v),keys=arr.map(x=>x.k);
+  $('#q-ufrf').textContent=`Percentual dos sinistros que são roubo ou furto. Média do recorte: ${pct(avg)}. Barras em vermelho estão mais de 20% acima dela.`;
+  chart('c-ufrf',{kind:'bars',horiz:true,cats:arr.map(x=>D.ufs[x.k]),sel:selFn('uf',keys),yfmt:v=>nf0.format(v)+'%',grace:.2,
+    series:[{name:'% roubo/furto',vals:arr.map(x=>x.v*100),colors:arr.map(x=>x.v>avg*1.2?'var(--bad)':'var(--muted)'),op:.85,label:true,fmt:v=>nf1.format(v)+'%',tfmt:v=>nf1.format(v)+'%'}],
+    extra:i=>`${fmtInt(arr[i].n)} sinistros na UF`,click:(i,si,e)=>menuFor(e,'uf',keys[i])});
+}
+function chartPrazo(){
+  const g=groupBy(rows.filter(i=>DE[i]!=null),i=>T[i]);const arr=[...g].map(([k,ix])=>({k,v:ix.reduce((s,i)=>s+DE[i]-DA[i],0)/ix.length,n:ix.length})).sort((a,b)=>b.v-a.v),keys=arr.map(x=>x.k);
+  chart('c-prazo',{kind:'bars',horiz:true,cats:arr.map(x=>tipoName(x.k)),sel:selFn('t',keys),yfmt:v=>fmtInt(v)+' d',grace:.22,
+    series:[{name:'Prazo médio',vals:arr.map(x=>x.v),colors:arr.map(x=>`var(--t${x.k})`),label:true,fmt:v=>nf1.format(v)+' d',tfmt:v=>nf1.format(v)+' dias'}],
+    extra:i=>`${fmtInt(arr[i].n)} sinistros encerrados`,click:(i,si,e)=>menuFor(e,'t',keys[i])});
+}
+function chartPlano(){
+  const g=groupBy(rows,i=>PLN[i]);const arr=D.planos.map((_,k)=>{const p=A(g.get(k)||[]);return {k,t:p.ticket||0,n:p.negRate!=null?p.negRate*100:null,q:p.n}}),keys=arr.map(x=>x.k);
+  chart('c-plano',{kind:'bars',legend:true,cats:arr.map(x=>PL[D.planos[x.k]]),sel:selFn('pl',keys),yfmt:moneyTick,y2:{fmt:v=>nf0.format(v)+'%',scale:2.6},
+    series:[{name:'Ticket médio pago',vals:arr.map(x=>x.t),color:'var(--accent)',op:.75,label:true,inside:true,fmt:moneyTick,tfmt:brl},
+            {name:'% negados',vals:arr.map(x=>x.n),type:'line',axis:2,color:'var(--bad)',label:true,fmt:v=>nf1.format(v)+'%',tfmt:v=>nf1.format(v)+'%'}],
+    extra:i=>`${fmtInt(arr[i].q)} sinistros`,click:(i,si,e)=>menuFor(e,'pl',keys[i])});
+}
+let marcaMode='bol';
+function chartMarca(){
+  const g=groupBy(rows,i=>MA[i]);const arr=[...g].map(([k,ix])=>{const p=A(ix);return {k,x:p.n,y:p.orc/p.n,pago:p.pago,l:D.marcas[k]}});
+  $('#q-marca').textContent=marcaMode==='bar'?'Barras: sinistros por marca. Passe o mouse ou use as setas para ver orçamento médio e custo pago.':'Eixo X: sinistros. Eixo Y: orçamento médio. Tamanho: custo pago.';
+  if(marcaMode==='bar'){
+    arr.sort((a,b)=>b.x-a.x);const ks=arr.map(a=>a.k);
+    chart('c-marca',{kind:'bars',horiz:true,cats:arr.map(a=>a.l),sel:selFn('ma',ks),yfmt:fmtInt,grace:.2,
+      series:[{name:'Sinistros',vals:arr.map(a=>a.x),color:'var(--accent)',label:true,fmt:fmtInt,tfmt:fmtInt}],
+      extra:i=>`Orçamento médio ${brl(arr[i].y)} · custo pago ${brlC(arr[i].pago)}`,click:(i,si,e)=>menuFor(e,'ma',ks[i])});
+    return}
+  const mx=Math.max(1,...arr.map(a=>a.pago)),keys=arr.map(a=>a.k);
+  chart('c-marca',{kind:'bubble',xtitle:'sinistros',ytitle:'orçamento médio',yfmt:moneyTick,sel:selFn('ma',keys),
+    pts:arr.map(a=>({x:a.x,y:a.y,r:6+Math.sqrt(a.pago/mx)*13,label:a.l,rows:[['Sinistros',fmtInt(a.x)],['Orçamento médio',brl(a.y)],['Custo pago',brlC(a.pago)]]})),
+    click:(i,si,e)=>menuFor(e,'ma',keys[i])});
+}
+function chartHist(){
+  const c=BINL.map(()=>0);for(const i of rows){const v=ORC[i];for(let b=0;b<8;b++)if(v>=EDGES[b]&&v<EDGES[b+1]){c[b]++;break}}
+  const med=median(rows.map(i=>ORC[i])),avg=rows.length?AT.orc/rows.length:null,keys=BINL.map((_,k)=>k);
+  $('#q-hist').textContent=med!=null?`Mediana ${brlC(med)} contra média ${brlC(avg)}: poucos sinistros muito caros puxam a média.`:'Quantos sinistros caem em cada faixa.';
+  chart('c-hist',{kind:'bars',cats:BINL,sel:selFn('bin',keys),
+    series:[{name:'Sinistros',vals:c,color:'var(--accent)',label:true,fmt:fmtInt}],
+    click:(i,si,e)=>menuFor(e,'bin',i,[{label:`Ver sinistros: orçado ${BINL[i]}`,fn:()=>listModal('Orçado '+BINL[i],'Sinistros do recorte nesta faixa de valor',rows.filter(x=>ORC[x]>=EDGES[i]&&ORC[x]<EDGES[i+1]))}])});
+}
+function chartReinc(){
+  const g=groupBy(rows,i=>D.vei[i]);const c=[0,0,0,0,0,0];for(const ix of g.values())c[Math.min(ix.length,6)-1]++;
+  $('#q-reinc').textContent=`${fmtInt(g.size)} veículos com sinistro no recorte. Veículos com 4 ou mais ocorrências merecem revisão de risco.`;
+  chart('c-reinc',{kind:'bars',cats:['1','2','3','4','5','6+'],
+    series:[{name:'Veículos',vals:c,color:'var(--warn)',label:true,fmt:fmtInt}],extra:()=>'sinistros por veículo no eixo X',
+    click:(i)=>{const ix=[];for(const x of g.values())if(Math.min(x.length,6)-1===i)ix.push(...x);listModal(`Veículos com ${i<5?i+1:'6 ou mais'} sinistro${i?'s':''}`,fmtInt(c[i])+' veículos · sinistros deles no recorte atual',ix)}});
+}
+function chartAbe(){
+  const bins=[0,0,0,0,0,0],labs=['mesmo dia','1 dia','2 dias','3 dias','4 a 7','8+'],f=d=>d<=3?d:d<=7?4:5;
+  for(const i of rows)bins[f(DA[i]-DO[i])]++;
+  $('#q-abe').textContent=rows.length?`Em média, o associado leva ${nf1.format(AT.abe)} dias para abrir o sinistro.`:'';
+  chart('c-abe',{kind:'bars',cats:labs,series:[{name:'Sinistros',vals:bins,color:'var(--good)',label:true,fmt:fmtInt}],
+    click:(i)=>listModal('Abertura: '+labs[i],'Dias entre ocorrência e abertura',rows.filter(x=>f(DA[x]-DO[x])===i))});
+}
+
+/* ---------- Mapas de calor ---------- */
+const cssRgb=h=>{h=h.trim();if(h[0]==='#'){if(h.length===4)h='#'+[...h.slice(1)].map(c=>c+c).join('');return [1,3,5].map(i=>parseInt(h.substr(i,2),16))}return (h.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(Number)};
+const relLum=c=>{const a=c.map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*a[0]+.7152*a[1]+.0722*a[2]};
+// true quando o texto claro (--heat-hi) contrasta mais que o escuro (--ink) sobre a célula de intensidade p (%)
+function heatInk(){const cs=getComputedStyle(document.documentElement),g=n=>cssRgb(cs.getPropertyValue(n)),ac=g('--accent'),bg=g('--surface-2'),La=relLum(g('--ink')),Lb=relLum(g('--heat-hi')),ct=(x,y)=>(Math.max(x,y)+.05)/(Math.min(x,y)+.05);
+  return p=>{const L=relLum(ac.map((v,i)=>v*p/100+bg[i]*(1-p/100)));return ct(L,Lb)>ct(L,La)}}
+function heat(el,rowLabels,colLabels,mat,rowKind,keys,fmt,onCell){
+  const hi=heatInk();
+  let h='<table><thead><tr><th class="r"></th>'+colLabels.map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>';
+  mat.forEach((r,i)=>{const mx=Math.max(...r)||1,sel=hasSel[rowKind]()&&selTest[rowKind](keys[i]);
+    h+=`<tr class="clk"><th class="r${sel?' sel':''}" data-k="${keys[i]}" data-kind="${rowKind}" scope="row">${rowLabels[i]}</th>`+r.map((v,j)=>{const p=Math.round(v/mx*88);return `<td data-k="${keys[i]}" data-c="${j}" style="--v:${p}" ${hi(p)?'data-hi':''} title="${fmt(v)}">${v?fmt(v):''}</td>`}).join('')+'</tr>'});
+  el.innerHTML=h+'</tbody></table>';
+  el.onclick=e=>{const c=e.target.closest('td[data-c]');if(c){onCell(+c.dataset.k,+c.dataset.c,e);return}const t=e.target.closest('th.r');if(t&&t.dataset.k!=null)menuFor(e,t.dataset.kind,+t.dataset.k)};
+  const lbl=((el.closest('.card')||document).querySelector('h3')||{}).textContent||'Mapa de calor';
+  el.tabIndex=0;el.setAttribute('role','group');el.setAttribute('aria-label',lbl.trim()+'. Use as setas para percorrer e Enter para abrir o menu de filtro.');
+  const P=el._kp||(el._kp={r:0,c:1}),trs=()=>el.querySelectorAll('tbody tr'),cellAt=(r,c)=>{const tr=trs()[r];return tr&&(c===0?tr.querySelector('th.r'):tr.querySelectorAll('td')[c-1])};
+  const mark=say=>{el.querySelectorAll('.kf').forEach(x=>x.classList.remove('kf'));P.r=Math.max(0,Math.min(P.r,trs().length-1));const x=cellAt(P.r,P.c);if(!x)return;x.classList.add('kf');x.scrollIntoView({block:'nearest',inline:'nearest'});
+    if(say){const rh=trs()[P.r].querySelector('th.r').textContent.trim();document.getElementById('kb-live').textContent=P.c===0?rh+'. Enter abre o menu.':`${rh}, ${el.querySelectorAll('thead th')[P.c].textContent.trim()}: ${x.textContent.trim()||'sem ocorrência'}. Enter abre o menu.`}};
+  const at=x=>{const b=x.getBoundingClientRect();return {clientX:b.left+b.width/2,clientY:b.bottom}};
+  el.onfocus=()=>mark(true);el.onblur=()=>el.querySelectorAll('.kf').forEach(x=>x.classList.remove('kf'));
+  el.onkeydown=e=>{const nr=trs().length,nc=nr?trs()[0].querySelectorAll('td').length:0;let r=P.r,c=P.c;
+    if(e.key==='ArrowRight')c=Math.min(nc,c+1);else if(e.key==='ArrowLeft')c=Math.max(0,c-1);else if(e.key==='ArrowDown')r=Math.min(nr-1,r+1);else if(e.key==='ArrowUp')r=Math.max(0,r-1);else if(e.key==='Home')c=0;else if(e.key==='End')c=nc;
+    else if(e.key==='Enter'||e.key===' '){e.preventDefault();const x=cellAt(P.r,P.c);if(!x)return;hideTip();if(P.c===0)menuFor(at(x),x.dataset.kind,+x.dataset.k);else onCell(+x.dataset.k,+x.dataset.c,at(x));return}
+    else return;
+    e.preventDefault();P.r=r;P.c=c;mark(true)};
+  if(document.activeElement===el)mark(false);
+}
+function heats(){
+  const inst=Array(12).fill(0);for(let m=F.from;m<=F.to;m++)inst[m%12]++;
+  const mat=D.tipos.map(()=>Array(12).fill(0));for(const i of rows)mat[T[i]][MI[i]%12]++;
+  heat($('#heat-sazon'),D.tipos.map((t,i)=>`<span class="dot" style="--dot:var(--t${i})"></span>${TL[t]}`),MES.map(m=>m),mat.map(r=>r.map((v,m)=>inst[m]?+(v/inst[m]).toFixed(1):0)),'t',D.tipos.map((_,i)=>i),v=>nf1.format(v),(k,c,e)=>menuFor(e,'t',k));
+  const qs=[];for(let q=Math.floor(F.from/3);q<=Math.floor(F.to/3);q++)qs.push(q);
+  const m2=D.ufs.map(()=>qs.map(()=>0));for(const i of rows)m2[UF[i]][Math.floor(MI[i]/3)-qs[0]]++;
+  const ord=D.ufs.map((_,i)=>i).sort((a,b)=>m2[b].reduce((s,x)=>s+x,0)-m2[a].reduce((s,x)=>s+x,0));
+  heat($('#heat-uf'),ord.map(i=>D.ufs[i]),qs.map(qLabel),ord.map(i=>m2[i]),'uf',ord,v=>fmtInt(v),(k,c,e)=>menuFor(e,'uf',k,[{label:`${selTest.q(qs[c])?'Remover filtro':'Filtrar por'}: ${qLabel(qs[c])}`,fn:()=>filterBy('q',qs[c])}]));
+}
+
+/* ---------- Tabelas ---------- */
+const pillS=i=>`<span class="pill ${D.status[i]}">${statusName(i)}</span>`;
+const tipoCell=i=>`<span class="dot" style="--dot:var(--t${i})"></span>${tipoName(i)}`;
+function statsRow(ix){const p=A(ix);return {n:p.n,pago:p.pago,ticket:p.ticket,orcAvg:p.n?p.orc/p.n:null,neg:p.negRate,prazo:p.prazo,rf:p.rfShare,back:p.back}}
+const TABS=[
+ {id:'oficinas',label:'Oficinas',build(){const g=groupBy(rows,i=>OF[i]);return {limit:12,sort:'pago',
+  cols:[{k:'nome',l:'Oficina',h:r=>esc(r.nome)},{k:'cidade',l:'Cidade',h:r=>esc(r.cidade)},{k:'cred',l:'Credenciada',h:r=>`<span class="pill ${r.cred?'sim':'nao'}">${r.cred?'Sim':'Não'}</span>`},{k:'n',l:'Sinistros',num:1,f:fmtInt},{k:'pago',l:'Custo pago',num:1,f:brlC},{k:'ticket',l:'Ticket',num:1,f:brlC},{k:'prazo',l:'Prazo',num:1,f:days},{k:'neg',l:'Negação',num:1,f:pct}],
+  rows:[...g].map(([id,ix])=>{const o=OFI.get(id);return {key:id,kind:'of',nome:o.n,cidade:o.c+'/'+o.u,cred:o.k,...statsRow(ix)}})}}},
+ {id:'ufs',label:'Estados',build(){const g=groupBy(rows,i=>UF[i]);return {limit:14,sort:'pago',
+  cols:[{k:'nome',l:'UF',h:r=>esc(r.nome)},{k:'n',l:'Sinistros',num:1,f:fmtInt},{k:'pago',l:'Custo pago',num:1,f:brlC},{k:'ticket',l:'Ticket',num:1,f:brlC},{k:'rf',l:'% roubo/furto',num:1,f:pct},{k:'neg',l:'Negação',num:1,f:pct},{k:'prazo',l:'Prazo',num:1,f:days},{k:'back',l:'Backlog',num:1,f:fmtInt}],
+  rows:[...g].map(([k,ix])=>({key:k,kind:'uf',nome:D.ufs[k],...statsRow(ix)}))}}},
+ {id:'sinist',label:'Sinistralidade',build(){const ex=SX.ex,g=groupBy(rows,i=>UF[i]);return {limit:14,sort:'cvm',
+  cols:[{k:'nome',l:'UF',h:r=>esc(r.nome)},{k:'reg',l:'Região'},{k:'exp',l:'Veículos (média)',num:1,f:fmtInt},{k:'n',l:'Sinistros',num:1,f:fmtInt},{k:'freq',l:'Frequência /100',num:1,f:v=>nf2.format(v)},{k:'pago',l:'Custo pago',num:1,f:brlC},{k:'cvm',l:'Custo/veículo/mês',num:1,f:brl},{k:'sin',l:'Sinistralidade',num:1,f:pct}],
+  rows:D.ufs.map((_,k)=>k).filter(k=>ex.byUF[k]>0).map(k=>{const ix=g.get(k)||[],c=costOf(ix);return {key:k,kind:'uf',nome:D.ufs[k],reg:REGN[REGOF[k]],exp:ex.byUF[k]/SX.mon,n:ix.length,freq:ix.length/ex.byUF[k]*100,pago:c,cvm:c/ex.byUF[k],sin:ex.ok&&ex.revUF[k]?c/ex.revUF[k]:null}})}}},
+ {id:'marcas',label:'Marcas',build(){const g=groupBy(rows,i=>MA[i]);return {limit:12,sort:'pago',
+  cols:[{k:'nome',l:'Marca',h:r=>esc(r.nome)},{k:'n',l:'Sinistros',num:1,f:fmtInt},{k:'pago',l:'Custo pago',num:1,f:brlC},{k:'ticket',l:'Ticket',num:1,f:brlC},{k:'orcAvg',l:'Orçado médio',num:1,f:brlC},{k:'rf',l:'% roubo/furto',num:1,f:pct},{k:'neg',l:'Negação',num:1,f:pct}],
+  rows:[...g].map(([k,ix])=>({key:k,kind:'ma',nome:D.marcas[k],...statsRow(ix)}))}}},
+ {id:'modelos',label:'Modelos',build(){const g=groupBy(rows,i=>MO[i]);return {limit:17,sort:'pago',
+  cols:[{k:'nome',l:'Modelo',h:r=>esc(r.nome)},{k:'marca',l:'Marca'},{k:'n',l:'Sinistros',num:1,f:fmtInt},{k:'pago',l:'Custo pago',num:1,f:brlC},{k:'ticket',l:'Ticket',num:1,f:brlC},{k:'rf',l:'% roubo/furto',num:1,f:pct},{k:'neg',l:'Negação',num:1,f:pct}],
+  rows:[...g].map(([k,ix])=>({key:k,kind:'mo',nome:D.modelos[k],marca:D.marcas[MA[ix[0]]],...statsRow(ix)}))}}},
+ {id:'backlog',label:'Backlog',build(){return {limit:15,sort:'idade',
+  cols:[{k:'id',l:'Sinistro',num:1,f:v=>'#'+v},{k:'tipo',l:'Tipo',h:r=>tipoCell(r.t)},{k:'st',l:'Status',h:r=>pillS(r.s)},{k:'uf',l:'UF'},{k:'abertura',l:'Abertura'},{k:'idade',l:'Idade',num:1,f:v=>fmtInt(v)+' d'},{k:'orc',l:'Orçado',num:1,f:brlC}],
+  rows:rows.filter(i=>S[i]===1||S[i]===2).map(i=>({key:i,kind:'s',id:D.id[i],t:T[i],tipo:tipoName(T[i]),s:S[i],st:statusName(S[i]),uf:D.ufs[UF[i]],abertura:dayStr(DA[i]),idade:REF-DA[i],orc:ORC[i]}))}}},
+ {id:'maiores',label:'Maiores sinistros',build(){return {limit:15,sort:'orc',
+  cols:[{k:'id',l:'Sinistro',num:1,f:v=>'#'+v},{k:'tipo',l:'Tipo',h:r=>tipoCell(r.t)},{k:'st',l:'Status',h:r=>pillS(r.s)},{k:'veic',l:'Veículo'},{k:'uf',l:'UF'},{k:'orc',l:'Orçado',num:1,f:brlC},{k:'pago',l:'Pago',num:1,f:brlC},{k:'fipe',l:'FIPE',num:1,f:brlC},{k:'rel',l:'Orçado/FIPE',num:1,f:pct}],
+  rows:[...rows].sort((a,b)=>ORC[b]-ORC[a]).slice(0,60).map(i=>({key:i,kind:'s',id:D.id[i],t:T[i],tipo:tipoName(T[i]),s:S[i],st:statusName(S[i]),veic:D.marcas[MA[i]]+' '+D.modelos[MO[i]],uf:D.ufs[UF[i]],orc:ORC[i],pago:PAGO[i],fipe:FIPE[i],rel:ORC[i]/FIPE[i]}))}}}
+];
+let tab='oficinas', tSort={}, tAll=false, tData=null;
+function setTab(id){tab=id;tAll=false;renderTabs();renderTable()}
+function renderTabs(){$('#tabs').innerHTML=TABS.map(t=>`<button type="button" role="tab" data-t="${t.id}" aria-selected="${t.id===tab}">${t.label}</button>`).join('')}
+function renderTable(){
+  const def=TABS.find(t=>t.id===tab).build();const st=tSort[tab]||(tSort[tab]={k:def.sort,d:-1});
+  const rs=[...def.rows].sort((a,b)=>{const x=a[st.k],y=b[st.k];if(x==null)return 1;if(y==null)return -1;return (typeof x==='string'?x.localeCompare(y,'pt-BR'):x-y)*st.d});
+  tData=rs;const shown=tAll?rs:rs.slice(0,def.limit);
+  const th=def.cols.map(c=>`<th class="${c.num?'n':''}" data-k="${c.k}" ${st.k===c.k?`aria-sort="${st.d<0?'descending':'ascending'}" data-arrow="${st.d<0?'↓':'↑'}"`:''}>${c.l}</th>`).join('');
+  const body=shown.map((r,i)=>'<tr data-r="'+i+'">'+def.cols.map(c=>`<td class="${c.num?'n':''}">${c.h?c.h(r):c.f?(r[c.k]==null?'—':c.f(r[c.k])):esc(r[c.k]??'—')}</td>`).join('')+'</tr>').join('');
+  $('#tbl').innerHTML=`<table class="dt"><thead><tr>${th}</tr></thead><tbody>${body||'<tr><td colspan="9">Sem dados.</td></tr>'}</tbody></table>`;
+  const more=$('#tbl-more');more.hidden=rs.length<=def.limit;more.textContent=tAll?'Mostrar menos':`Mostrar todos (${rs.length})`;
+}
+function bindTable(){
+  $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)};
+  $('#tbl').onclick=e=>{
+    const h=e.target.closest('th');if(h){const st=tSort[tab];st.d=st.k===h.dataset.k?-st.d:-1;st.k=h.dataset.k;renderTable();return}
+    const r=e.target.closest('tr[data-r]');if(!r||!tData)return;const row=tData[+r.dataset.r];
+    row.kind==='s'?sinistroModal(row.key):entityModal(row.kind,row.key);
+  };
+  $('#tbl-more').onclick=()=>{tAll=!tAll;renderTable()};
+}
+
+/* ---------- Modais ---------- */
+let MS=[], mChart=null, lastFocus=null;
+function killChart(){if(mChart){mChart.destroy();mChart=null}}
+function showModal(d){MS.push(d);if(MS.length===1)lastFocus=document.activeElement;paint()}
+function paint(){
+  const d=MS[MS.length-1];killChart();
+  $('#md-t').textContent=d.title;$('#md-s').textContent=d.sub||'';
+  const b=$('#md-b');b.innerHTML='';d.render(b);
+  const f=$('#md-f');f.innerHTML='';(d.foot||[]).forEach(x=>{const bt=document.createElement('button');bt.type='button';bt.className='btn'+(x.primary?' primary':'');bt.textContent=x.label;bt.onclick=x.fn;f.appendChild(bt)});
+  {const pb=document.createElement('button');pb.type='button';pb.className='btn';pb.textContent='Baixar PDF';pb.onclick=exportPdf;f.appendChild(pb)}
+  f.hidden=false;
+  $('#md-back').hidden=MS.length<2;
+  const ov=$('#ov');ov.hidden=false;document.body.style.overflow='hidden';$('#md').style.animation='none';void $('#md').offsetWidth;$('#md').style.animation='';ov.scrollTop=0;$('#md-x').focus();
+}
+function closeModal(){MS=[];killChart();$('#ov').hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+function backModal(){MS.pop();MS.length?paint():closeModal()}
+function bindModal(){
+  $('#md-x').onclick=closeModal;$('#md-back').onclick=backModal;
+  $('#ov').addEventListener('mousedown',e=>{if(e.target===$('#ov'))closeModal()});
+  document.addEventListener('keydown',e=>{
+    if($('#ov').hidden)return;
+    if(e.key==='Escape')closeModal();
+    if(e.key==='Tab'){const f=$$('#md button, #md [tabindex="0"]').filter(x=>!x.hidden&&x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+  });
+}
+const mk=(pairs)=>`<div class="mk">${pairs.map(([l,v])=>`<div><small>${l}</small><b>${v}</b></div>`).join('')}</div>`;
+function miniTable(head,rowsHtml){return `<div class="tw"><table class="dt"><thead><tr>${head.map((h,i)=>`<th class="${i?'n':''}" style="cursor:default">${h}</th>`).join('')}</tr></thead><tbody>${rowsHtml}</tbody></table></div>`}
+function miniMonthly(body,ix,color){
+  const wrap=document.createElement('div');wrap.className='mchart';wrap.innerHTML='<div class="cx" id="m-chart" role="img" aria-label="Sinistros por mês"></div>';body.appendChild(wrap);
+  const bk=[];for(let m=F.from;m<=F.to;m++)bk.push(0);for(const i of ix)bk[MI[i]-F.from]++;
+  chart('m-chart',{kind:'bars',cats:bk.map((_,k)=>mLabel(F.from+k)),grace:.1,top:14,lblStep:10,series:[{name:'Sinistros',vals:bk,color,label:true,skipZero:true,fmt:fmtInt}]});
+}
+const FIELD={t:T,uf:UF,pl:PLN,ma:MA,mo:MO,of:OF,m:MI,st:S};
+const NAME={t:k=>tipoName(k),uf:k=>D.ufs[k],pl:k=>planoName(k),ma:k=>D.marcas[k],mo:k=>D.modelos[k],of:k=>OFI.get(k).n,m:k=>mLabel(k),st:k=>statusName(k)};
+const KIND_L={t:'Tipo de sinistro',uf:'UF do associado',pl:'Plano',ma:'Marca',mo:'Modelo',of:'Oficina',m:'Mês de ocorrência',st:'Status'};
+function entityModal(kind,key){
+  const ix=rows.filter(i=>FIELD[kind][i]===key);const p=A(ix,true);const color=kind==='t'?tcol(key):css('--accent');
+  const sec={t:['uf','UF',i=>UF[i],k=>D.ufs[k]],uf:['t','Tipo',i=>T[i],k=>tipoName(k)],pl:['t','Tipo',i=>T[i],k=>tipoName(k)],ma:['mo','Modelo',i=>MO[i],k=>D.modelos[k]],mo:['t','Tipo',i=>T[i],k=>tipoName(k)],of:['t','Tipo',i=>T[i],k=>tipoName(k)],m:['t','Tipo',i=>T[i],k=>tipoName(k)],st:['t','Tipo',i=>T[i],k=>tipoName(k)]}[kind];
+  const foot=[];
+  if(kind!=='mo')foot.push({label:selTest[kind](key)?'Remover filtro':'Aplicar como filtro',primary:true,fn:()=>{closeModal();filterBy(kind,key)}});
+  const sub=kind==='of'?`${OFI.get(key).c}/${OFI.get(key).u} · ${OFI.get(key).k?'credenciada':'não credenciada'} · respeitando os filtros atuais`:`${KIND_L[kind]} · respeitando os filtros atuais`;
+  showModal({title:NAME[kind](key),sub,foot,render(b){
+    if(!ix.length){b.innerHTML='<div class="note">Sem sinistros neste recorte.</div>';return}
+    b.insertAdjacentHTML('beforeend',quickRep(kind,key,ix,p));
+    b.insertAdjacentHTML('beforeend',mk([['Sinistros',fmtInt(p.n)],['Custo pago',brlC(p.pago)],['Ticket médio',p.ticket!=null?brlC(p.ticket):'—'],['Negação',pct(p.negRate)],['Prazo',p.prazo!=null?days(p.prazo):'—'],['Backlog',fmtInt(p.back)]]));
+    b.insertAdjacentHTML('beforeend','<div><h3>Sinistros por mês</h3></div>');miniMonthly(b,ix,color);
+    const g=groupBy(ix,sec[2]);const rs=[...g].map(([k,x])=>({k,p:A(x)})).sort((a,c)=>c.p.pago-a.p.pago).slice(0,8);
+    b.insertAdjacentHTML('beforeend',`<div><h3>Por ${sec[1].toLowerCase()}</h3>${miniTable([sec[1],'Sinistros','Custo pago','Ticket','Negação'],rs.map(r=>`<tr><td>${esc(sec[3](r.k))}</td><td class="n">${fmtInt(r.p.n)}</td><td class="n">${brlC(r.p.pago)}</td><td class="n">${r.p.ticket!=null?brlC(r.p.ticket):'—'}</td><td class="n">${pct(r.p.negRate)}</td></tr>`).join(''))}</div>`);
+    const top=[...ix].sort((a,c)=>ORC[c]-ORC[a]).slice(0,6);
+    const w=document.createElement('div');w.innerHTML=`<h3>Maiores orçamentos</h3>`+miniTable(['Sinistro','Tipo','Status','Orçado'],top.map(i=>`<tr data-s="${i}"><td>#${D.id[i]}</td><td class="n" style="text-align:left">${tipoCell(T[i])}</td><td class="n" style="text-align:left">${pillS(S[i])}</td><td class="n">${brlC(ORC[i])}</td></tr>`).join(''));
+    w.onclick=e=>{const r=e.target.closest('tr[data-s]');if(r)sinistroModal(+r.dataset.s)};b.appendChild(w);
+  }});
+}
+function sinistroModal(i){
+  const o=OF[i]!=null?OFI.get(OF[i]):null;
+  showModal({title:`Sinistro #${D.id[i]}`,sub:`${tipoName(T[i])} · ${statusName(S[i])}`,render(b){
+    const kv=[['Ocorrência',dayStr(DO[i])],['Abertura',dayStr(DA[i])+` (${DA[i]-DO[i]} d depois)`],['Encerramento',DE[i]!=null?dayStr(DE[i])+` (${DE[i]-DA[i]} d de prazo)`:'Em aberto'],
+      ['Valor orçado',brl(ORC[i])],['Valor pago',PAGO[i]!=null?brl(PAGO[i]):(S[i]===0?'Pago sem valor registrado':'—')],['Valor FIPE',brl(FIPE[i])],
+      ['Orçado ÷ FIPE',pct(ORC[i]/FIPE[i])],['Veículo',`${D.marcas[MA[i]]} ${D.modelos[MO[i]]} ${D.ano[i]}`],['Associado',`#${D.as_[i]} · ${D.ufs[UF[i]]} · plano ${planoName(PLN[i])}`],
+      ['Oficina',o?`${o.n} · ${o.c}/${o.u}${o.k?'':' (não credenciada)'}`:'Sem oficina (roubo ou furto)']];
+    const qr=`Sinistro de ${tipoName(T[i]).toLowerCase()} ocorrido em ${dayStr(DO[i])}, aberto ${DA[i]-DO[i]} dia(s) depois e hoje ${statusName(S[i]).toLowerCase()}. Orçado ${brl(ORC[i])}${PAGO[i]!=null?', pago '+brl(PAGO[i]):''}${ORC[i]>FIPE[i]?', acima do valor FIPE do veículo':''}. Veículo ${D.marcas[MA[i]]} ${D.modelos[MO[i]]} ${D.ano[i]}, associado de ${D.ufs[UF[i]]} no plano ${planoName(PLN[i]).toLowerCase()}. ${o?`Atendido por ${o.n} (${o.c}/${o.u}).`:'Sem oficina, como é comum em roubo e furto.'}`;
+    b.innerHTML=`<div class="note"><b>Relatório rápido.</b> ${esc(qr)}</div><dl class="kv">${kv.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><div class="note"><b>Descrição.</b> ${esc(D.descs[D.ds[i]])}</div>`+
+      (ORC[i]>FIPE[i]?'<div class="note"><b>Atenção:</b> o orçamento passa do valor FIPE do veículo. Em geral indica perda total.</div>':'')+
+      (S[i]===0&&PAGO[i]==null?'<div class="note"><b>Atenção:</b> status pago sem valor pago. Este sinistro fica fora do custo e do ticket.</div>':'');
+  }});
+}
+function kpiModal(id){
+  const k=KPIS.find(x=>x.id===id);
+  showModal({title:k.lab,sub:'Indicador · respeitando os filtros atuais',render(b){
+    b.innerHTML=`<div class="note"><b>Definição.</b> ${k.def}</div>`+mk([['Valor atual',rows.length?k.fmt(k.val(AT)):'—']]);
+    const bk=monthBuckets(rows);const wrap=document.createElement('div');wrap.className='mchart';wrap.innerHTML='<div class="cx" id="m-chart" role="img" aria-label="Evolução mensal"></div>';
+    b.insertAdjacentHTML('beforeend','<div><h3>Evolução mensal</h3></div>');b.appendChild(wrap);
+    chart('m-chart',{kind:'bars',cats:bk.map((_,j)=>mLabel(F.from+j)),grace:.12,top:14,yfmt:v=>k.fmt(v),series:[{name:k.lab,type:'line',area:true,color:'var(--accent)',vals:bk.map(ix=>ix.length?k.val(A(ix)):null),tfmt:k.fmt}]});
+    if(id==='idx'){
+      const tr=D.tipos.map((_,j)=>({j,n:AT.tn[j],c:AT.tc[j]})).filter(x=>x.n).sort((a,c)=>c.c-a.c);
+      b.insertAdjacentHTML('beforeend',`<div><h3>% dos sinistros × % do custo</h3>${miniTable(['Tipo','% sinistros','% custo','Índice'],tr.map(x=>{const pn=x.n/AT.n,pc=AT.pago?x.c/AT.pago:0;return `<tr><td>${tipoCell(x.j)}</td><td class="n">${pct(pn)}</td><td class="n">${pct(pc)}</td><td class="n">${nf1.format(pc/pn)}×</td></tr>`}).join(''))}</div>`);
+      return;
+    }
+    const g=groupBy(rows,i=>T[i]);const rs=[...g].map(([t,ix])=>({t,v:k.val(A(ix))})).sort((a,c)=>(c.v??-1)-(a.v??-1));
+    b.insertAdjacentHTML('beforeend',`<div><h3>Por tipo de sinistro</h3>${miniTable(['Tipo',k.lab],rs.map(r=>`<tr><td>${tipoCell(r.t)}</td><td class="n">${r.v!=null?k.fmt(r.v):'—'}</td></tr>`).join(''))}</div>`);
+  }});
+}
+function glossModal(){
+  showModal({title:'Glossário',sub:'Como cada número é calculado',render(b){
+    b.innerHTML=KPIS.map(k=>`<div class="note"><b>${k.lab}.</b> ${k.def}</div>`).join('')+
+    '<div class="note"><b>Roubo e furto.</b> Esses tipos não passam por oficina, por isso não aparecem no ranking de oficinas.</div><div class="note"><b>Média móvel de 3 meses.</b> Média do mês e dos dois anteriores. Suaviza oscilações pontuais.</div><div class="note"><b>Mapa de sazonalidade.</b> Sinistros por mês do ano divididos pelo número de vezes que aquele mês aparece no período filtrado.</div><div class="note"><b>Veículo-mês.</b> Cada veículo conta como exposto a partir do mês da adesão do associado, proporcional aos dias, e é multiplicado pela escala da carteira definida na aba Sinistralidade (padrão 10 na demonstração, 1 com dados reais). Não há data de cancelamento na base, então nenhum veículo sai da conta.</div><div class="note"><b>Frequência.</b> Sinistros do recorte divididos pelos veículos-mês, vezes 100.</div><div class="note"><b>Mensalidade de equilíbrio.</b> Custo pago dividido pelos veículos-mês: quanto cada veículo teria que pagar por mês só para cobrir os sinistros.</div><div class="note"><b>Sinistralidade.</b> Custo pago dividido pela arrecadação estimada (veículos-mês × mensalidade informada por plano). Só aparece depois de preencher os três valores.</div><div class="note"><b>Data de corte.</b> Maior data de abertura na base. As idades do backlog são contadas até ela.</div>';
+  }});
+}
+
+/* ---------- Sinistralidade (custo ÷ exposição) ---------- */
+const VX=D.vx,NV=VX.ad.length,NM=maxM+1;
+const MST=[];for(let m=0;m<=NM;m++)MST.push((Date.UTC(2024,m,1)-BASE)/864e5);
+const VM=new Float32Array(NV*NM);
+for(let v=0;v<NV;v++)for(let m=0;m<NM;m++){const a=MST[m],b=MST[m+1],e=(b-Math.max(VX.ad[v],a))/(b-a);VM[v*NM+m]=e<=0?0:e>1?1:e}
+const REGN=['Norte','Nordeste','Centro-Oeste','Sudeste','Sul'];
+const UFREG={AM:0,BA:1,CE:1,PE:1,DF:2,GO:2,ES:3,MG:3,RJ:3,SP:3,PR:4,RS:4,SC:4};
+const REGOF=D.ufs.map(u=>UFREG[u]);
+const CFG=D.cfg||{},DEMO_MENS=CFG.mens||[130,160,200],DEMO_SCALE=CFG.escala||10;
+let MENS=DEMO_MENS.slice(),MENS_DEMO=CFG.demo!==false,SCALE=DEMO_SCALE;
+try{const s=JSON.parse(localStorage.getItem('sin-mens')||'null');if(Array.isArray(s)&&s.length===3){MENS=s.map(x=>x>0?+x:null);MENS_DEMO=false}
+  const k=parseFloat(localStorage.getItem('sin-scale'));if(k>=1){SCALE=k;MENS_DEMO=MENS_DEMO&&k===DEMO_SCALE}}catch(e){}
+const MENSOK=()=>MENS.every(x=>x>0);
+const costOf=ix=>{let s=0;for(const i of ix)if(PAGO[i]!=null)s+=PAGO[i];return s};
+let SX=null;
+function expo(){
+  const nU=D.ufs.length,nP=D.planos.length,ok=MENSOK();
+  const o={ok,tot:0,rev:0,byM:new Float64Array(NM),revM:new Float64Array(NM),byUF:new Float64Array(nU),revUF:new Float64Array(nU),byPL:new Float64Array(nP),revPL:new Float64Array(nP),byUFM:new Float64Array(nU*NM)};
+  for(let v=0;v<NV;v++){
+    const u=VX.uf[v],p=VX.pl[v];
+    if(F.uf!==''&&u!==+F.uf)continue;if(F.pl!==''&&p!==+F.pl)continue;if(F.ma!==''&&VX.ma[v]!==+F.ma)continue;
+    const r=ok?MENS[p]:0;
+    for(let m=F.from;m<=F.to;m++){const e=VM[v*NM+m]*SCALE;if(!e)continue;
+      o.tot+=e;o.byM[m]+=e;o.byUF[u]+=e;o.byPL[p]+=e;o.byUFM[u*NM+m]+=e;
+      if(r){o.rev+=e*r;o.revM[m]+=e*r;o.revUF[u]+=e*r;o.revPL[p]+=e*r}}
+  }
+  return o;
+}
+/* valor principal do gráfico: sinistralidade (%) quando há mensalidade, senão custo por veículo/mês (R$) */
+const mVal=(c,e,r)=>SX.ex.ok?(r?c/r*100:null):(e?c/e:null);
+const mName=()=>SX.ex.ok?'Sinistralidade':'Custo por veículo/mês';
+const mAxis=()=>SX.ex.ok?(v=>nf0.format(v)+'%'):moneyTick;
+const mLbl=()=>SX.ex.ok?(v=>nf1.format(v)+'%'):(v=>'R$ '+nf0.format(v));
+const mTip=()=>SX.ex.ok?(v=>nf1.format(v)+'%'):brl;
+const frq=(n,e)=>e?n/e*100:null;
+function sinRender(){
+  demoNote();
+  $('#sin-note').hidden=!(F.t.size||F.s.size||F.of!=='all'||F.bin>=0);
+  const ex=expo(),n=rows.length;
+  SX={ex,n,cost:AT.pago,mon:F.to-F.from+1,freq:frq(n,ex.tot),cvm:ex.tot?AT.pago/ex.tot:null,sin:ex.ok&&ex.rev?AT.pago/ex.rev:null};
+  $('#h-suf').textContent=SX.ex.ok?'Sinistralidade por UF':'Custo por veículo/mês, por UF';
+  $('#q-suf').textContent=(SX.ex.ok?'Custo pago ÷ mensalidades de cada UF.':'Custo pago ÷ veículos-mês de cada UF (mensalidade de equilíbrio).')+' Barras em vermelho estão mais de 20% acima da média do recorte. Clique numa barra.';
+  sinKPIs();sinInsights();chartPeso();chartSMes();chartSUF();chartFUF();chartSReg();chartSPl();heatSin();
+}
+function buildSinKPIs(){
+  const labs=['Mensalidade de equilíbrio','Sinistralidade','Frequência','Severidade','Veículos expostos'];
+  $('#kpis2').innerHTML=labs.map((l,i)=>`<button type="button" class="kpi st rise" style="--d:${i}" data-ix="${i}" aria-pressed="false" aria-label="${l}: selecionar e abrir relatório"><span class="lab">${l}</span><span class="val" data-v></span><span class="row"><span class="delta" data-d hidden></span><span class="sub" data-s></span></span><span data-sp></span><span class="go">Ver relatório →</span></button>`).join('');
+  $('#kpis2').onclick=e=>{const c=e.target.closest('.kpi');if(!c)return;const i=+c.dataset.ix;$$('#kpis2 .kpi').forEach(x=>x.setAttribute('aria-pressed',x===c));if(SX)sinReport(i)};
+}
+function sinKPIs(){
+  const {ex}=SX,ok=ex.ok,bk=monthBuckets(rows),len=bk.length;
+  const MW=bk.map((ix,k)=>({n:ix.length,c:costOf(ix),e:ex.byM[F.from+k],r:ex.revM[F.from+k],ix}));
+  const sumW=(a,b)=>{const o={n:0,c:0,e:0,r:0};for(let k=a;k<=b;k++){const m=MW[k];o.n+=m.n;o.c+=m.c;o.e+=m.e;o.r+=m.r}return o};
+  const last=len>=6?sumW(len-3,len-1):null,prev=len>=6?sumW(len-6,len-4):null;
+  const all={n:SX.n,c:SX.cost,e:ex.tot,r:ex.rev};
+  const fS=o=>o.r?o.c/o.r:null,fC=o=>o.e?o.c/o.e:null,fF=o=>o.e?o.n/o.e*100:null;
+  const defs=[
+    {f:fC,fmt:brl,sub:'custo pago por veículo por mês',sp:m=>fC(m),dl:1},
+    {f:fS,fmt:pct,sub:ok?`custo pago ÷ ${brlC(ex.rev)} de mensalidades`:'Preencha as três mensalidades acima para calcular.',sp:m=>fS(m),dl:1},
+    {f:fF,fmt:v=>nf2.format(v),sub:'sinistros por 100 veículos/mês',sp:m=>fF(m),dl:1},
+    {f:()=>AT.ticket,fmt:brlC,sub:'ticket médio dos sinistros pagos',sp:m=>A(m.ix).ticket},
+    {f:()=>ex.tot/SX.mon,fmt:fmtInt,sub:`carteira estimada · ${fmtInt(ex.tot)} veículos-mês`,sp:m=>m.e}
+  ];
+  defs.forEach((d,i)=>{
+    const el=$(`#kpis2 .kpi[data-ix="${i}"]`),v=SX.n||i>=4?d.f(all):null;
+    animNum(el.querySelector('[data-v]'),v,d.fmt);
+    el.querySelector('[data-s]').textContent=d.sub;
+    const dEl=el.querySelector('[data-d]');let show=false;
+    if(d.dl&&last&&prev){const a=d.f(prev),b=d.f(last);if(a&&b!=null&&isFinite(a)&&isFinite(b)){const ch=(b-a)/Math.abs(a);dEl.textContent=(ch>=0?'▲ ':'▼ ')+nf1.format(Math.abs(ch)*100)+'%';dEl.className='delta'+(Math.abs(ch)<.03?'':(ch>0?' bad':' good'));show=true}}
+    dEl.hidden=!show;dEl.title='Últimos 3 meses do período contra os 3 anteriores';
+    el.querySelector('[data-sp]').innerHTML=spark(MW.map(m=>{const x=d.sp(m);return x==null||!isFinite(x)?null:x}));
+  });
+}
+function sinInsights(){
+  const {ex,n,cost}=SX,out=[];
+  if(!n||!ex.tot){paintIns($('#ins2'),[]);return}
+  const bk=monthBuckets(rows),len=bk.length,avg=cost/ex.tot;
+  if(len>=6){
+    const w=(a,b)=>{let nn=0,c=0,e=0;for(let k=a;k<=b;k++){nn+=bk[k].length;c+=costOf(bk[k]);e+=ex.byM[F.from+k]}return {n:nn,c,e}};
+    const l=w(len-3,len-1),p=w(len-6,len-4);
+    if(l.e&&p.e&&p.n){
+      const f1=l.n/l.e*100,f0=p.n/p.e*100,ch=(f1-f0)/f0,c1=l.c/l.e,c0=p.c/p.e,cc=c0?(c1-c0)/c0:null;
+      out.push({tag:ch>.15?'alerta':ch<-.1?'ok':'info',title:`Frequência ${ch>=0?'subiu':'caiu'} ${nf0.format(Math.abs(ch)*100)}% no último trimestre`,
+        text:`${nf2.format(f1)} sinistros por 100 veículos por mês entre ${mLabel(F.to-2)} e ${mLabel(F.to)}, contra ${nf2.format(f0)} nos 3 meses anteriores. O custo por veículo foi de ${brl(c0)} para ${brl(c1)}${cc!=null?` (${cc>=0?'+':'−'}${nf0.format(Math.abs(cc)*100)}%)`:''}.`,go:null,
+        rep:b=>{const rh=[];for(let k=Math.max(0,len-6);k<len;k++){const m=F.from+k,e=ex.byM[m];rh.push(`<tr><td>${mLabel(m)}</td><td class="n">${fmtInt(bk[k].length)}</td><td class="n">${fmtInt(e)}</td><td class="n">${e?nf2.format(bk[k].length/e*100):'—'}</td><td class="n">${e?brl(costOf(bk[k])/e):'—'}</td></tr>`)}
+          b.insertAdjacentHTML('beforeend','<div><h3>Últimos meses</h3>'+miniTable(['Mês','Sinistros','Veículos','Freq. /100','Custo/veículo'],rh.join(''))+'</div>')}});
+    }
+  }
+  const g=groupBy(rows,i=>UF[i]);
+  const arr=[...g].map(([k,ix])=>({k,c:costOf(ix),e:ex.byUF[k]})).filter(x=>x.e>0).map(x=>({...x,v:x.c/x.e})).sort((a,b)=>b.v-a.v);
+  if(arr.length>1){const t=arr[0],b=arr[arr.length-1];
+    out.push({tag:t.v>avg*1.3?'alerta':'atencao',title:`${D.ufs[t.k]} é a UF mais cara por veículo`,
+      text:`${brl(t.v)} por veículo por mês, ${nf1.format(t.v/avg)}× a média do recorte (${brl(avg)})${ex.ok&&ex.revUF[t.k]?`, sinistralidade de ${pct(t.c/ex.revUF[t.k])}`:''}. A mais barata é ${D.ufs[b.k]}, com ${brl(b.v)}.`,go:()=>entityModal('uf',t.k)});
+  }
+  const pl=D.planos.map((_,k)=>({k,c:costOf(rows.filter(i=>PLN[i]===k)),e:ex.byPL[k],r:ex.revPL[k]})).filter(x=>x.e>0);
+  if(pl.length){
+    if(ex.ok){const s=cost/ex.rev;
+      out.push({tag:s>=1?'alerta':'info',title:`Sinistralidade de ${pct(s)}`,
+        text:(s>=1?'Os sinistros pagos superam a arrecadação estimada. ':'')+'Por plano: '+pl.map(x=>`${planoName(x.k)} ${pct(x.c/x.r)}`).join(' · ')+'.',go:null,
+        rep:b=>b.insertAdjacentHTML('beforeend','<div><h3>Por plano</h3>'+miniTable(['Plano','Mensalidade','Custo/veículo/mês','Sinistralidade'],pl.map(x=>`<tr><td>${planoName(x.k)}</td><td class="n">${brl(MENS[x.k])}</td><td class="n">${brl(x.c/x.e)}</td><td class="n">${pct(x.c/x.r)}</td></tr>`).join(''))+'</div>')});
+    }else{
+      out.push({tag:'info',title:'Mensalidade mínima para empatar',
+        text:'Custo por veículo por mês em cada plano: '+pl.map(x=>`${planoName(x.k)} ${brl(x.c/x.e)}`).join(' · ')+'. Qualquer valor cobrado acima disso é o que sobra para despesas administrativas e reserva.',go:null,
+        rep:b=>b.insertAdjacentHTML('beforeend','<div><h3>Por plano</h3>'+miniTable(['Plano','Veículos (média)','Custo/veículo/mês'],pl.map(x=>`<tr><td>${planoName(x.k)}</td><td class="n">${fmtInt(x.e/SX.mon)}</td><td class="n">${brl(x.c/x.e)}</td></tr>`).join(''))+'</div>')});
+    }
+  }
+  if(AT.idx!=null&&AT.idx>1.3)out.push({tag:'atencao',title:`${tipoName(AT.idxT)} custa ${nf1.format(AT.idx)}× o que o volume sugere`,
+    text:`${pct(AT.idxN)} dos sinistros, mas ${pct(AT.idxC)} do custo pago.`,go:()=>entityModal('t',AT.idxT)});
+  paintIns($('#ins2'),out);
+}
+function chartPeso(){
+  const g=groupBy(rows,i=>T[i]),tn=rows.length||1,tc=AT.pago||1;
+  const arr=D.tipos.map((_,k)=>{const ix=g.get(k)||[];return {k,n:ix.length/tn*100,c:costOf(ix)/tc*100}}).sort((a,b)=>b.c-a.c),keys=arr.map(x=>x.k);
+  chart('c-peso',{kind:'bars',legend:true,cats:arr.map(x=>tipoName(x.k)),sel:selFn('t',keys),yfmt:v=>nf0.format(v)+'%',
+    series:[{name:'% dos sinistros',vals:arr.map(x=>x.n),color:'var(--accent)',op:.75,label:true,fmt:v=>nf1.format(v)+'%',tfmt:v=>nf1.format(v)+'%'},
+            {name:'% do custo pago',vals:arr.map(x=>x.c),color:'var(--warn)',label:true,fmt:v=>nf1.format(v)+'%',tfmt:v=>nf1.format(v)+'%'}],
+    extra:i=>arr[i].n?`Índice ${nf1.format(arr[i].c/arr[i].n)}×: ${arr[i].c>arr[i].n?'pesa mais no custo que no volume':'pesa menos no custo que no volume'}`:'',
+    click:(i,si,e)=>menuFor(e,'t',keys[i])});
+}
+function chartSMes(){
+  const {ex}=SX,ok=ex.ok,bk=monthBuckets(rows),keys=bk.map((_,k)=>F.from+k);
+  const fr=keys.map((m,k)=>frq(bk[k].length,ex.byM[m]));
+  const ln=keys.map((m,k)=>mVal(costOf(bk[k]),ex.byM[m],ex.revM[m]));
+  $('#q-smes').textContent=ok?'Barras: sinistros por 100 veículos. Linha: sinistralidade do mês (custo pago ÷ mensalidades).':'Barras: sinistros por 100 veículos. Linha: custo pago por veículo no mês (mensalidade de equilíbrio).';
+  chart('c-smes',{kind:'bars',cats:keys.map(mLabel),legend:true,lblStep:12,sel:selFn('m',keys),yfmt:v=>nf2.format(v),y2:{fmt:mAxis()},
+    series:[{name:'Frequência (por 100 veículos)',vals:fr,color:'var(--accent)',op:.55,tfmt:v=>nf2.format(v)},
+            {name:mName(),vals:ln,type:'line',axis:2,color:'var(--bad)',tfmt:mTip()}],
+    extra:i=>`${fmtInt(bk[i].length)} sinistros · ${fmtInt(ex.byM[keys[i]])} veículos expostos`,
+    click:(i,si,e)=>menuFor(e,'m',keys[i])});
+}
+function chartSUF(){
+  const {ex}=SX,g=groupBy(rows,i=>UF[i]),avg=mVal(SX.cost,ex.tot,ex.rev);
+  const arr=D.ufs.map((_,k)=>{const ix=g.get(k)||[];return {k,v:mVal(costOf(ix),ex.byUF[k],ex.revUF[k]),n:ix.length,e:ex.byUF[k]}}).filter(x=>x.v!=null).sort((a,b)=>b.v-a.v),keys=arr.map(x=>x.k);
+  chart('c-suf',{kind:'bars',horiz:true,cats:arr.map(x=>D.ufs[x.k]),sel:selFn('uf',keys),yfmt:mAxis(),grace:.2,
+    series:[{name:mName(),vals:arr.map(x=>x.v),colors:arr.map(x=>x.v>avg*1.2?'var(--bad)':'var(--accent)'),op:.85,label:true,fmt:mLbl(),tfmt:mTip()}],
+    extra:i=>`${fmtInt(arr[i].n)} sinistros · ${fmtInt(arr[i].e/SX.mon)} veículos em média`,click:(i,si,e)=>menuFor(e,'uf',keys[i])});
+}
+function chartFUF(){
+  const {ex}=SX,g=groupBy(rows,i=>UF[i]),avg=SX.freq||0;
+  const arr=D.ufs.map((_,k)=>{const ix=g.get(k)||[];return {k,v:frq(ix.length,ex.byUF[k]),n:ix.length}}).filter(x=>x.v!=null).sort((a,b)=>b.v-a.v),keys=arr.map(x=>x.k);
+  $('#q-fuf').textContent=`Sinistros por 100 veículos por mês. Média do recorte: ${nf2.format(avg)}. Em vermelho: mais de 20% acima dela.`;
+  chart('c-fuf',{kind:'bars',horiz:true,cats:arr.map(x=>D.ufs[x.k]),sel:selFn('uf',keys),yfmt:v=>nf2.format(v),grace:.2,
+    series:[{name:'Frequência',vals:arr.map(x=>x.v),colors:arr.map(x=>x.v>avg*1.2?'var(--bad)':'var(--muted)'),op:.85,label:true,fmt:v=>nf2.format(v),tfmt:v=>nf2.format(v)+' por 100 veículos/mês'}],
+    extra:i=>`${fmtInt(arr[i].n)} sinistros`,click:(i,si,e)=>menuFor(e,'uf',keys[i])});
+}
+function regionModal(r){
+  const {ex}=SX,g=groupBy(rows,i=>UF[i]);
+  showModal({title:'Região '+REGN[r],sub:'UFs da região · respeitando os filtros atuais',render(b){
+    const us=D.ufs.map((_,k)=>k).filter(k=>REGOF[k]===r&&ex.byUF[k]>0);
+    if(!us.length){b.innerHTML='<div class="note">Sem veículos expostos nesta região no recorte.</div>';return}
+    const body=us.map(k=>{const ix=g.get(k)||[],c=costOf(ix);return `<tr data-u="${k}"><td>${D.ufs[k]}</td><td class="n">${fmtInt(ex.byUF[k]/SX.mon)}</td><td class="n">${fmtInt(ix.length)}</td><td class="n">${nf2.format(frq(ix.length,ex.byUF[k]))}</td><td class="n">${brl(c/ex.byUF[k])}</td><td class="n">${ex.ok&&ex.revUF[k]?pct(c/ex.revUF[k]):'—'}</td></tr>`}).join('');
+    const w=document.createElement('div');w.innerHTML=miniTable(['UF','Veículos (média)','Sinistros','Freq. /100','Custo/veículo/mês','Sinistralidade'],body);
+    w.onclick=e=>{const tr=e.target.closest('tr[data-u]');if(tr)entityModal('uf',+tr.dataset.u)};b.appendChild(w);
+  }});
+}
+function chartSReg(){
+  const {ex}=SX,avgF=SX.freq||0;
+  const arr=REGN.map((nm,r)=>{const ix=rows.filter(i=>REGOF[UF[i]]===r);let e=0,rv=0;D.ufs.forEach((_,k)=>{if(REGOF[k]===r){e+=ex.byUF[k];rv+=ex.revUF[k]}});return {r,nm,v:mVal(costOf(ix),e,rv),f:frq(ix.length,e),n:ix.length,e}}).filter(x=>x.v!=null);
+  arr.sort((a,b)=>b.v-a.v);
+  $('#q-sreg').textContent=`Barras: ${SX.ex.ok?'sinistralidade':'custo por veículo/mês'}. Linha: sinistros por 100 veículos. Clique numa barra para ver as UFs.`;
+  chart('c-sreg',{kind:'bars',legend:true,cats:arr.map(x=>x.nm),yfmt:mAxis(),y2:{fmt:v=>nf2.format(v)},
+    series:[{name:mName(),vals:arr.map(x=>x.v),color:'var(--accent)',op:.75,label:true,inside:true,fmt:mLbl(),tfmt:mTip()},
+            {name:'Frequência (por 100 veículos)',vals:arr.map(x=>x.f),type:'line',axis:2,color:'var(--bad)',tfmt:v=>nf2.format(v)}],
+    extra:i=>`${fmtInt(arr[i].n)} sinistros · ${fmtInt(arr[i].e/SX.mon)} veículos em média`,
+    click:(i,si,e)=>showMenu(e,'Região '+arr[i].nm,[{label:'Ver UFs da região',fn:()=>regionModal(arr[i].r)}])});
+}
+function chartSPl(){
+  const {ex}=SX;
+  const arr=D.planos.map((_,k)=>{const ix=rows.filter(i=>PLN[i]===k);return {k,v:mVal(costOf(ix),ex.byPL[k],ex.revPL[k]),f:frq(ix.length,ex.byPL[k]),n:ix.length,e:ex.byPL[k]}}).filter(x=>x.v!=null),keys=arr.map(x=>x.k);
+  $('#q-spl').textContent=`Barras: ${SX.ex.ok?'sinistralidade':'custo por veículo/mês'}. Linha: sinistros por 100 veículos. Clique numa barra.`;
+  chart('c-spl',{kind:'bars',legend:true,cats:arr.map(x=>planoName(x.k)),sel:selFn('pl',keys),yfmt:mAxis(),y2:{fmt:v=>nf2.format(v)},
+    series:[{name:mName(),vals:arr.map(x=>x.v),color:'var(--accent)',op:.75,label:true,inside:true,fmt:mLbl(),tfmt:mTip()},
+            {name:'Frequência (por 100 veículos)',vals:arr.map(x=>x.f),type:'line',axis:2,color:'var(--bad)',tfmt:v=>nf2.format(v)}],
+    extra:i=>`${fmtInt(arr[i].n)} sinistros · ${fmtInt(arr[i].e/SX.mon)} veículos em média`,
+    click:(i,si,e)=>menuFor(e,'pl',keys[i])});
+}
+function heatSin(){
+  const {ex}=SX;
+  const qs=[];for(let q=Math.floor(F.from/3);q<=Math.floor(F.to/3);q++)qs.push(q);
+  const cnt=D.ufs.map(()=>qs.map(()=>0)),exq=D.ufs.map(()=>qs.map(()=>0));
+  for(const i of rows)cnt[UF[i]][Math.floor(MI[i]/3)-qs[0]]++;
+  D.ufs.forEach((_,u)=>{for(let m=F.from;m<=F.to;m++)exq[u][Math.floor(m/3)-qs[0]]+=ex.byUFM[u*NM+m]/3});
+  const ord=D.ufs.map((_,i)=>i).filter(u=>ex.byUF[u]>0).sort((a,b)=>frq(cnt[b].reduce((s,x)=>s+x,0),ex.byUF[b])-frq(cnt[a].reduce((s,x)=>s+x,0),ex.byUF[a]));
+  heat($('#heat-sin'),ord.map(u=>D.ufs[u]),qs.map(qLabel),ord.map(u=>qs.map((_,j)=>exq[u][j]?+(cnt[u][j]/exq[u][j]*100).toFixed(2):0)),'uf',ord,v=>nf2.format(v),
+    (k,c,e)=>menuFor(e,'uf',k,[{label:`${selTest.q(qs[c])?'Remover filtro':'Filtrar por'}: ${qLabel(qs[c])}`,fn:()=>filterBy('q',qs[c])}]));
+  const cu=D.ufs.map((_,i)=>i).filter(u=>ex.byUF[u]>0);
+  const mt=D.tipos.map(()=>cu.map(()=>0));for(const i of rows){const c=cu.indexOf(UF[i]);if(c>=0)mt[T[i]][c]++}
+  heat($('#heat-tuf'),D.tipos.map((t,i)=>`<span class="dot" style="--dot:var(--t${i})"></span>${TL[t]}`),cu.map(u=>D.ufs[u]),mt.map(r=>r.map((v,c)=>+(v/ex.byUF[cu[c]]*1000).toFixed(1))),'t',D.tipos.map((_,i)=>i),v=>nf1.format(v),
+    (k,c,e)=>menuFor(e,'uf',cu[c],[{label:`${selTest.t(k)?'Remover filtro':'Filtrar por'} tipo: ${tipoName(k)}`,fn:()=>filterBy('t',k)}]));
+}
+function demoNote(){
+  const n=$('#mn-demo'),on=MENS_DEMO||SCALE!==1;n.hidden=!on;
+  if(on)n.textContent=`Demonstração: a carteira estimada é a frota da base × ${nf0.format(SCALE)}${MENS_DEMO?' e as mensalidades são exemplos':''}. Com dados reais, use escala 1 e informe as mensalidades da associação.`;
+}
+function bindMens(){
+  const save=()=>{try{localStorage.setItem('sin-mens',JSON.stringify(MENS))}catch(e){}};
+  $('#mn-scale').value=SCALE;
+  $('#mn-scale').oninput=e=>{const v=parseFloat(String(e.target.value).replace(',','.'));if(v>=1){SCALE=v;try{localStorage.setItem('sin-scale',String(v))}catch(x){}if(v!==DEMO_SCALE)MENS_DEMO=false;if(AT)sinRender()}};
+  [0,1,2].forEach(i=>{const el=$('#mn-'+i);if(MENS[i])el.value=MENS[i];
+    el.oninput=()=>{const v=parseFloat(String(el.value).replace(',','.'));MENS[i]=v>0?v:null;MENS_DEMO=false;save();if(AT)sinRender()}});
+  $('#mn-clr').onclick=()=>{MENS=[null,null,null];MENS_DEMO=false;[0,1,2].forEach(i=>$('#mn-'+i).value='');save();sinRender()};
+  demoNote();
+}
+
+/* ---------- Relatório dos cartões de sinistralidade ---------- */
+const SREP=[
+ {lab:'Sinistralidade',fmt:pct,val:(c,n,e,r)=>r?c/r:null,
+  def:'Custo pago dividido pela arrecadação estimada: veículos-mês de cada plano multiplicados pela mensalidade informada no topo da aba.',
+  how:'Quanto menor, mais sobra da arrecadação para despesas administrativas e reserva. Acima de 100%, os sinistros pagos superam o que foi arrecadado.'},
+ {lab:'Mensalidade de equilíbrio',fmt:brl,val:(c,n,e)=>e?c/e:null,
+  def:'Custo pago dividido pelos veículos-mês: quanto cada veículo teria de pagar por mês só para cobrir os sinistros pagos.',
+  how:'É o piso da mensalidade. Qualquer valor cobrado acima dele é margem para despesas e reserva.'},
+ {lab:'Frequência',fmt:v=>nf2.format(v),val:(c,n,e)=>e?n/e*100:null,
+  def:'Sinistros do recorte divididos pelos veículos-mês, vezes 100. Lê-se como sinistros por 100 veículos por mês.',
+  how:'Mede quantas vezes os veículos se acidentam, sem olhar o valor. Subir indica mais ocorrências para a mesma base.'},
+ {lab:'Severidade',fmt:brlC,val:(c,n,e,r,ix)=>A(ix).ticket,
+  def:'Ticket médio: custo pago dividido pelos sinistros pagos com valor.',
+  how:'Mede o tamanho de cada sinistro. Roubo, furto e incêndio puxam a média para cima.'},
+ {lab:'Veículos expostos',fmt:fmtInt,avg:true,val:(c,n,e)=>e,
+  def:'Média mensal de veículos protegidos no recorte. Cada veículo conta a partir do mês de adesão do associado, proporcional aos dias.',
+  how:'É o denominador de frequência, custo por veículo e sinistralidade. Se a base cresce rápido, os totais sobem mesmo com risco estável.'}
+];
+[SREP[0],SREP[1]]=[SREP[1],SREP[0]];
+function sinReport(i){
+  const s=SREP[i],{ex}=SX,ok=ex.ok,mon=SX.mon;
+  showModal({title:s.lab,sub:'Relatório do indicador · respeitando os filtros atuais',
+   foot:[{label:'Copiar resumo',fn:e=>{try{navigator.clipboard.writeText('Relatório: '+s.lab+'\n\n'+$('#md-b').innerText);e.target.textContent='Copiado'}catch(x){e.target.textContent='Não foi possível copiar'}}}],
+   render(b){
+    b.innerHTML=`<div class="note"><b>Definição.</b> ${s.def}</div><div class="note"><b>Como ler.</b> ${s.how}</div>`;
+    if(!rows.length||!ex.tot){b.insertAdjacentHTML('beforeend','<div class="note">Sem dados neste recorte.</div>');return}
+    if(i===1&&!ok){
+      b.insertAdjacentHTML('beforeend','<div class="note"><b>Falta a mensalidade.</b> Preencha os três valores no topo da aba para calcular a sinistralidade. Enquanto isso, a mensalidade de equilíbrio por plano é:</div>');
+      b.insertAdjacentHTML('beforeend',miniTable(['Plano','Custo por veículo/mês'],D.planos.map((_,k)=>ex.byPL[k]?`<tr><td>${planoName(k)}</td><td class="n">${brl(costOf(rows.filter(x=>PLN[x]===k))/ex.byPL[k])}</td></tr>`:'').join('')));
+      return;
+    }
+    const bk=monthBuckets(rows),len=bk.length,div=s.avg?1:1;
+    const win=(a,c)=>{let ix=[],e=0,r=0;for(let k=a;k<=c;k++){ix=ix.concat(bk[k]);e+=ex.byM[F.from+k];r+=ex.revM[F.from+k]}const v=s.val(costOf(ix),ix.length,e,r,ix);return s.avg&&v!=null?v/(c-a+1):v};
+    const cur=s.avg?ex.tot/mon:s.val(SX.cost,SX.n,ex.tot,ex.rev,rows);
+    const mo=bk.map((ix,k)=>({m:F.from+k,v:s.val(costOf(ix),ix.length,ex.byM[F.from+k],ex.revM[F.from+k],ix)})).filter(x=>x.v!=null&&isFinite(x.v));
+    const pairs=[['Valor atual',cur!=null?s.fmt(cur):'—']];
+    if(len>=6){const l=win(len-3,len-1),p=win(len-6,len-4);pairs.push(['Últimos 3 meses',l!=null?s.fmt(l):'—'],['3 meses anteriores',p!=null?s.fmt(p):'—']);if(l!=null&&p){const ch=(l-p)/Math.abs(p);pairs.push(['Variação',(ch>=0?'▲ ':'▼ ')+nf1.format(Math.abs(ch)*100)+'%'])}}
+    if(mo.length>1){const lo=mo.reduce((a,c)=>c.v<a.v?c:a),hi=mo.reduce((a,c)=>c.v>a.v?c:a);pairs.push(['Mês mais baixo',`${s.fmt(lo.v)}<span class="mm">${mLabel(lo.m)}</span>`],['Mês mais alto',`${s.fmt(hi.v)}<span class="mm">${mLabel(hi.m)}</span>`])}
+    b.insertAdjacentHTML('beforeend',mk(pairs));
+    if(i<3&&AT.n&&AT.pagoN){
+      b.insertAdjacentHTML('beforeend',`<div><h3>Como o custo por veículo se forma</h3></div>`+mk([['Frequência',nf2.format(SX.freq)+' por 100'],['× Pagos com valor',pct(AT.pagoN/AT.n)],['× Ticket médio',brlC(AT.ticket)],['= Custo/veículo/mês',brl(SX.cvm)]]));
+      b.insertAdjacentHTML('beforeend',`<div class="note">Frequência × % pagos × ticket dá o custo por veículo por mês. ${ok?'Dividido pela mensalidade média, resulta na sinistralidade.':''}</div>`);
+    }
+    b.insertAdjacentHTML('beforeend','<div><h3>Evolução mensal</h3></div>');
+    const wrap=document.createElement('div');wrap.className='mchart';wrap.innerHTML='<div class="cx" id="m-chart" role="img" aria-label="Evolução mensal"></div>';b.appendChild(wrap);
+    chart('m-chart',{kind:'bars',cats:bk.map((_,k)=>mLabel(F.from+k)),grace:.12,top:14,yfmt:v=>s.fmt(v),series:[{name:s.lab,type:'line',area:true,color:'var(--accent)',vals:bk.map((ix,k)=>{const v=s.val(costOf(ix),ix.length,ex.byM[F.from+k],ex.revM[F.from+k],ix);return v!=null&&isFinite(v)?v:null}),tfmt:s.fmt}]});
+    const srt=(a)=>a.sort((x,y)=>(y.v??-1e18)-(x.v??-1e18));
+    const gU=groupBy(rows,x=>UF[x]);
+    const ru=srt(D.ufs.map((_,k)=>k).filter(k=>ex.byUF[k]>0).map(k=>{const ix=gU.get(k)||[];return {k,n:ix.length,e:ex.byUF[k]/mon,v:s.avg?ex.byUF[k]/mon:s.val(costOf(ix),ix.length,ex.byUF[k],ex.revUF[k],ix)}}));
+    const fv=v=>v==null?'—':s.fmt(v);
+    const w=document.createElement('div');w.innerHTML='<h3>Por UF</h3>'+miniTable(['UF',s.lab,'Sinistros','Veículos'],ru.map(r=>`<tr data-u="${r.k}"><td>${D.ufs[r.k]}</td><td class="n">${fv(r.v)}</td><td class="n">${fmtInt(r.n)}</td><td class="n">${fmtInt(r.e)}</td></tr>`).join(''));
+    w.onclick=e=>{const tr=e.target.closest('tr[data-u]');if(tr)entityModal('uf',+tr.dataset.u)};b.appendChild(w);
+    const rr=srt(REGN.map((nm,r)=>{let e=0,rv=0;D.ufs.forEach((_,k)=>{if(REGOF[k]===r){e+=ex.byUF[k];rv+=ex.revUF[k]}});const ix=rows.filter(x=>REGOF[UF[x]]===r);return {nm,n:ix.length,e:e/mon,v:e?(s.avg?e/mon:s.val(costOf(ix),ix.length,e,rv,ix)):null}}).filter(x=>x.v!=null));
+    b.insertAdjacentHTML('beforeend','<div><h3>Por região</h3>'+miniTable(['Região',s.lab,'Sinistros','Veículos'],rr.map(r=>`<tr><td>${r.nm}</td><td class="n">${fv(r.v)}</td><td class="n">${fmtInt(r.n)}</td><td class="n">${fmtInt(r.e)}</td></tr>`).join(''))+'</div>');
+    const rp=srt(D.planos.map((_,k)=>k).filter(k=>ex.byPL[k]>0).map(k=>{const ix=rows.filter(x=>PLN[x]===k);return {nm:planoName(k),n:ix.length,e:ex.byPL[k]/mon,v:s.avg?ex.byPL[k]/mon:s.val(costOf(ix),ix.length,ex.byPL[k],ex.revPL[k],ix)}}));
+    b.insertAdjacentHTML('beforeend','<div><h3>Por plano</h3>'+miniTable(['Plano',s.lab,'Sinistros','Veículos'],rp.map(r=>`<tr><td>${r.nm}</td><td class="n">${fv(r.v)}</td><td class="n">${fmtInt(r.n)}</td><td class="n">${fmtInt(r.e)}</td></tr>`).join(''))+'</div>');
+    let rt=[];
+    if(!s.avg){
+      const gT=groupBy(rows,x=>T[x]);
+      rt=srt([...gT].map(([k,ix])=>({k,n:ix.length,v:s.val(costOf(ix),ix.length,ex.tot,ex.rev,ix)})));
+      b.insertAdjacentHTML('beforeend','<div><h3>'+(i===3?'Por tipo':'Contribuição de cada tipo')+'</h3>'+miniTable(['Tipo',s.lab,'Sinistros'],rt.map(r=>`<tr><td>${tipoCell(r.k)}</td><td class="n">${fv(r.v)}</td><td class="n">${fmtInt(r.n)}</td></tr>`).join(''))+'</div>');
+    }
+    const rd=[];
+    if(ru.length>1&&ru[0].v!=null){const lo=ru[ru.length-1];rd.push(`${D.ufs[ru[0].k]} tem o maior valor entre as UFs (${fv(ru[0].v)}) e ${D.ufs[lo.k]} o menor (${fv(lo.v)}).`)}
+    if(rt.length&&rt[0].v!=null){
+      if(i<3){const tot=rt.reduce((a,x)=>a+(x.v||0),0);if(tot)rd.push(`${tipoName(rt[0].k)} é o maior componente: ${pct(rt[0].v/tot)} do total.`)}
+      else rd.push(`${tipoName(rt[0].k)} tem o maior ticket (${fv(rt[0].v)}).`)}
+    if(mo.length>1){const hi=mo.reduce((a,c)=>c.v>a.v?c:a);rd.push(`O ponto mais alto da série foi ${mLabel(hi.m)}.`)}
+    if(rd.length)b.insertAdjacentHTML('beforeend','<div><h3>Leitura automática</h3></div>'+rd.map(x=>`<div class="note">${x}</div>`).join(''));
+  }});
+}
+
+/* ---------- Ícones de título e subtítulos em popover ---------- */
+const ICO={
+ 'c-serie':'<path d="M3 3v18h18"/><path d="M7 15l4-4.500 3.500 3L20 7"/>',
+ 'c-status':'<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.500 4.500"/>',
+ 'c-pareto':'<path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/>',
+ 'c-trim':'<rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="16" y="3" width="4" height="17" rx="1"/>',
+ 'c-uf':'<path d="M12 21.500s-7-6-7-11.500a7 7 0 0114 0c0 5.500-7 11.500-7 11.500z"/><circle cx="12" cy="10" r="2.500"/>',
+ 'c-ufrf':'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+ 'heat-sazon':'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ 'heat-uf':'<rect x="3" y="3" width="7.500" height="7.500" rx="1.500"/><rect x="13.500" y="3" width="7.500" height="7.500" rx="1.500"/><rect x="3" y="13.500" width="7.500" height="7.500" rx="1.500"/><rect x="13.500" y="13.500" width="7.500" height="7.500" rx="1.500"/>',
+ 'c-prazo':'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>',
+ 'c-plano':'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+ 'c-marca':'<circle cx="8" cy="15" r="4"/><circle cx="16.500" cy="8" r="3"/><circle cx="17" cy="17" r="2"/>',
+ 'c-hist':'<path d="M4 20V13M9 20V6M14 20V10M19 20v-5"/>',
+ 'c-reinc':'<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 013-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 01-3 3H3"/>',
+ 'c-abe':'<path d="M6 9a6 6 0 0112 0c0 6 2.500 7.500 2.500 7.500h-17S6 15 6 9z"/><path d="M10 20a2 2 0 004 0"/>',
+ 'c-peso':'<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.200"/><circle cx="17" cy="17" r="2.200"/>',
+ 'c-sreg':'<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>',
+ mens:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>',
+ def:'<path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/>'
+};
+ICO['c-smes']=ICO['heat-sazon'];ICO['c-suf']=ICO['c-uf'];ICO['c-fuf']=ICO['c-ufrf'];ICO['c-spl']=ICO['c-plano'];ICO['heat-sin']=ICO['heat-uf'];ICO['heat-tuf']=ICO['heat-uf'];
+let ipB=null,ipPinned=false;
+function ipClose(){const p=$('#ipop');p.hidden=true;if(ipB)ipB.setAttribute('aria-expanded','false');ipB=null;ipPinned=false}
+function ipOpen(b,q){
+  if(ipB&&ipB!==b)ipB.setAttribute('aria-expanded','false');
+  const p=$('#ipop');ipB=b;b.setAttribute('aria-expanded','true');p.textContent=q.textContent.trim();p.hidden=false;
+  const r=b.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;
+  let x=Math.min(Math.max(8,r.left-12),innerWidth-w-8),y=r.bottom+8;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-8);
+  p.style.left=x+'px';p.style.top=y+'px';
+}
+function decorateCards(){
+  $$('.card').forEach(card=>{
+    const h=card.querySelector('h3');if(!h||h.closest('.ct'))return;
+    const q=card.querySelector('p.q'),cx=card.querySelector('.cx,.heat');
+    const id=cx?cx.id:(card.querySelector('#mn-0')?'mens':'');
+    const ct=document.createElement('div');ct.className='ct';h.parentNode.insertBefore(ct,h);
+    ct.insertAdjacentHTML('beforeend',`<span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24">${ICO[id]||ICO.def}</svg></span>`);
+    ct.appendChild(h);
+    if(q){q.classList.add('qh');
+      const b=document.createElement('button');b.type='button';b.className='info';b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Mais informações: '+h.textContent);
+      b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M12 11v5.500"/><circle cx="12" cy="7.800" r="1" fill="currentColor" stroke="none"/></svg>';
+      b.onmouseenter=()=>{if(!ipPinned)ipOpen(b,q)};b.onmouseleave=()=>{if(!ipPinned)ipClose()};
+      b.onfocus=()=>{if(!ipPinned)ipOpen(b,q)};b.onblur=()=>{if(!ipPinned)ipClose()};
+      b.onclick=e=>{e.stopPropagation();if(ipPinned&&ipB===b){ipClose();return}ipOpen(b,q);ipPinned=true};
+      ct.appendChild(b)}
+  });
+  document.addEventListener('click',()=>{if(ipB)ipClose()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ipB)ipClose()});
+  addEventListener('scroll',()=>{if(ipB)ipClose()},{passive:true});
+}
+
+/* ---------- Relatório rápido, Excel, CSV e PDF ---------- */
+function quickRep(kind,key,ix,p){
+  const nm=NAME[kind](key),tot=rows.length,s=[];
+  s.push(`${esc(nm)} reúne ${fmtInt(p.n)} sinistros (${pct(tot?p.n/tot:0)} do recorte) e ${brlC(p.pago)} em custo pago (${pct(AT.pago?p.pago/AT.pago:0)} do total).`);
+  if(p.ticket!=null)s.push(`O ticket médio é ${brlC(p.ticket)}${AT.ticket?`, ${nf1.format(p.ticket/AT.ticket)}× a média do recorte`:''}.`);
+  s.push(`A negação é de ${pct(p.negRate)}${p.prazo!=null?`, o prazo médio de encerramento é ${days(p.prazo)}`:''}${p.back?` e ${fmtInt(p.back)} sinistros seguem pendentes`:''}.`);
+  if(kind!=='t'&&p.pago){const g=[...groupBy(ix,i=>T[i])].map(([k,x])=>({k,c:costOf(x)})).sort((a,c)=>c.c-a.c)[0];if(g&&g.c)s.push(`O maior custo vem de ${tipoName(g.k).toLowerCase()} (${pct(g.c/p.pago)} do custo da seleção).`)}
+  const bk=monthBuckets(ix),len=bk.length;
+  if(len>=6){const sum=(a,c)=>{let n=0;for(let k=a;k<=c;k++)n+=bk[k].length;return n},l=sum(len-3,len-1),q=sum(len-6,len-4);
+    if(q)s.push(`Nos últimos 3 meses foram ${fmtInt(l)} sinistros, ${l>=q?'alta':'queda'} de ${nf0.format(Math.abs(l-q)/q*100)}% sobre os 3 meses anteriores.`)}
+  return `<div class="note"><b>Relatório rápido.</b> ${s.join(' ')}</div>`;
+}
+const enc8=new TextEncoder();
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+const catU8=a=>{let n=0;a.forEach(x=>n+=x.length);const o=new Uint8Array(n);let p=0;a.forEach(x=>{o.set(x,p);p+=x.length});return o};
+function zipStore(files){
+  const chunks=[],cd=[];let off=0;
+  for(const f of files){
+    const nm=enc8.encode(f.name),crc=crc32(f.data),sz=f.data.length;
+    const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(12,0x21,true);lh.setUint32(14,crc,true);lh.setUint32(18,sz,true);lh.setUint32(22,sz,true);lh.setUint16(26,nm.length,true);
+    chunks.push(new Uint8Array(lh.buffer),nm,f.data);
+    const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(14,0x21,true);ch.setUint32(16,crc,true);ch.setUint32(20,sz,true);ch.setUint32(24,sz,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+    cd.push(new Uint8Array(ch.buffer),nm);off+=30+nm.length+sz;
+  }
+  let cs=0;cd.forEach(c=>cs+=c.length);
+  const end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,cs,true);end.setUint32(16,off,true);
+  return catU8([...chunks,...cd,new Uint8Array(end.buffer)]);
+}
+const colL=n=>{let s='';n++;while(n){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
+const xe=s=>String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const STY={int:2,brl:3,pct:4,dec:5};
+function sheetXml(sh){
+  const nC=sh.head.length;
+  const w=sh.head.map((h,i)=>{let m=String(h).length;sh.data.slice(0,200).forEach(r=>{const v=r[i];m=Math.max(m,v==null?0:typeof v==='number'?13:String(v).length)});return Math.min(60,Math.max(9,m+2))});
+  let x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+w.map((v,i)=>`<col min="${i+1}" max="${i+1}" width="${v}" customWidth="1"/>`).join('')+'</cols><sheetData>';
+  x+='<row r="1">'+sh.head.map((h,i)=>`<c r="${colL(i)}1" s="1" t="inlineStr"><is><t>${xe(h)}</t></is></c>`).join('')+'</row>';
+  sh.data.forEach((r,ri)=>{x+=`<row r="${ri+2}">`+r.map((v,i)=>{if(v==null||(typeof v==='number'&&!isFinite(v)))return '';const ref=colL(i)+(ri+2);return typeof v==='number'?`<c r="${ref}" s="${STY[sh.types[i]]||0}"><v>${v}</v></c>`:`<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${xe(v)}</t></is></c>`}).join('')+'</row>'});
+  return x+'</sheetData>'+(sh.data.length&&!sh.noFilter?`<autoFilter ref="A1:${colL(nC-1)}${sh.data.length+1}"/>`:'')+'</worksheet>';
+}
+function makeXlsx(sheets){
+  const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',names=sheets.map((s,i)=>s.name.replace(/[\[\]:*?\/\\]/g,' ').slice(0,31)||'Planilha'+(i+1));
+  const NS='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"',RT='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const xf=(n,extra)=>`<xf numFmtId="${n}" fontId="0" fillId="0" borderId="0" xfId="0"${n?' applyNumberFormat="1"':''}${extra||''}/>`;
+  const files=[
+   ['[Content_Types].xml',H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')+'</Types>'],
+   ['_rels/.rels',H+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${RT}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+   ['xl/workbook.xml',H+`<workbook ${NS} xmlns:r="${RT}"><sheets>${names.map((n,i)=>`<sheet name="${xe(n)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`],
+   ['xl/_rels/workbook.xml.rels',H+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${RT}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="${RT}/styles" Target="styles.xml"/></Relationships>`],
+   ['xl/styles.xml',H+`<styleSheet ${NS}><numFmts count="3"><numFmt numFmtId="164" formatCode="&quot;R$&quot; #,##0.00"/><numFmt numFmtId="165" formatCode="0.0"/><numFmt numFmtId="166" formatCode="0.0%"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F5BFF"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="6">${xf(0)}<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>${xf(3)}${xf(164)}${xf(166)}${xf(165)}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+   ...sheets.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,sheetXml(s)])
+  ];
+  return zipStore(files.map(([name,s])=>({name,data:enc8.encode(s)})));
+}
+function colType(c){
+  if(!c.f)return 'txt';
+  if(c.f===fmtInt)return 'int';if(c.f===brlC||c.f===brl)return 'brl';if(c.f===pct)return 'pct';
+  const s=c.f.toString();
+  if(s.includes("'#'")||s.includes('nf0')||s.includes('fmtInt'))return 'int';if(s.includes("'%'"))return 'pct';if(s.includes('R$')||s.includes('brl'))return 'brl';return 'dec';
+}
+function tabExport(id){
+  const tb=TABS.find(x=>x.id===id),def=tb.build(),st=tSort[id]||{k:def.sort,d:-1};
+  const rs=[...def.rows].sort((a,b)=>{const x=a[st.k],y=b[st.k];if(x==null)return 1;if(y==null)return -1;return (typeof x==='string'?x.localeCompare(y,'pt-BR'):x-y)*st.d});
+  return {name:tb.label,head:def.cols.map(c=>c.l),types:def.cols.map(colType),data:rs.map(r=>def.cols.map(c=>{const v=r[c.k];return typeof v==='boolean'?(v?'Sim':'Não'):(v==null?null:v)}))};
+}
+function filtSheet(){return {name:'Filtros',head:['Item','Valor'],types:['txt','txt'],noFilter:true,data:[['Gerado em',new Date().toLocaleString('pt-BR')],['Período',mLabel(F.from)+' a '+mLabel(F.to)],['Filtros',$('#fsum').textContent.replace(/^Filtros:\s*/,'')],['Sinistros no recorte',fmtInt(rows.length)],['Fonte','fato_sinistros (dados fictícios)']]}}
+function csvOf(sh){
+  const n2=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2,useGrouping:false});
+  const cell=(v,ty)=>{if(v==null||(typeof v==='number'&&!isFinite(v)))return '';if(typeof v==='number')return n2.format(ty==='pct'?v*100:v);const s=String(v);return /[";\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+  return '﻿'+[sh.head.map((h,i)=>cell(sh.types[i]==='pct'?h+' (%)':h)),...sh.data.map(r=>r.map((v,i)=>cell(v,sh.types[i])))].map(r=>r.join(';')).join('\r\n');
+}
+let toastT=0;
+function toast(m){const e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,3500)}
+async function saveFile(name,data,mime){
+  let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){}
+  if(dl){
+    try{await dl.save({filename:name,data});toast('Arquivo salvo: '+name);return}
+    catch(e){const c=e&&e.code;if(c==='declined')return;if(c==='rate_limited'){toast('Aguarde um instante e tente de novo.');return}
+      if(!['unavailable','not_granted','capability_disabled','capability_removed'].includes(c)){toast('Não foi possível gerar o arquivo.');return}}
+  }
+  try{const u=URL.createObjectURL(new Blob([data],{type:mime}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Arquivo gerado: '+name)}
+  catch(e){toast('Não foi possível gerar o arquivo.')}
+}
+const stamp=()=>new Date().toISOString().slice(0,10);
+function bindExport(){
+  $('#xp-xlsx').onclick=()=>saveFile(`sinistros-${tab}-${stamp()}.xlsx`,makeXlsx([tabExport(tab),filtSheet()]),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  $('#xp-all').onclick=()=>saveFile(`sinistros-todas-as-abas-${stamp()}.xlsx`,makeXlsx([...TABS.map(x=>tabExport(x.id)),filtSheet()]),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  $('#xp-csv').onclick=()=>saveFile(`sinistros-${tab}-${stamp()}.csv`,csvOf(tabExport(tab)),'text/csv;charset=utf-8');
+}
+
+/* PDF escrito à mão (Helvetica, sem biblioteca) */
+const HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+const PMAP={'▲':'+','▼':'-','→':'->','−':'-','–':'-','—':'-','…':'...','’':"'",'“':'"','”':'"','≥':'>=','≤':'<='};
+const pdfStr=s=>{s=String(s).replace(/[▲▼→−–—…’“”≥≤]/g,c=>PMAP[c]);let o='';for(const ch of s){const c=ch.charCodeAt(0);o+=c>=32&&c<=255?ch:' '}return o};
+const pdfEsc=s=>s.replace(/[\\()]/g,'\\$&');
+function pdfBuild(doc){
+  const W=595,H=842,M=40,CW=W-2*M,TOP=104,TOP2=48,BOT=H-48;
+  const pages=[[]];let pi=0,y=TOP;const cur=()=>pages[pi];
+  const col=c=>c.map(v=>v.toFixed(3)).join(' '),INK=[.08,.12,.17],MUT=[.35,.4,.46],ACC=[.12,.36,1],BG=[.93,.95,.97];
+  const tw=(s,sz,b)=>{let w=0;for(const ch of s){const c=ch.charCodeAt(0);let u=c;if(!(c>=32&&c<=126)){const d=ch.normalize('NFD').charCodeAt(0);u=d>=32&&d<=126?d:63}w+=HW[u-32]}return w*sz/1000*(b?1.06:1)};
+  const txt=(x,yt,s,sz,b,c)=>cur().push(`BT /F${b?2:1} ${sz} Tf ${col(c||INK)} rg ${x.toFixed(1)} ${(H-yt-sz*.82).toFixed(1)} Td (${pdfEsc(pdfStr(s))}) Tj ET`);
+  const rect=(x,yt,w,h,c)=>cur().push(`${col(c)} rg ${x.toFixed(1)} ${(H-yt-h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`);
+  const ln=(x1,y1,x2,y2,c,wd)=>cur().push(`${wd||.5} w ${col(c)} RG ${x1.toFixed(1)} ${(H-y1).toFixed(1)} m ${x2.toFixed(1)} ${(H-y2).toFixed(1)} l S`);
+  const wrap=(s,sz,b,mw)=>{s=pdfStr(s);const out=[];let l='';for(const w of s.split(' ')){const t=l?l+' '+w:w;if(tw(t,sz,b)<=mw||!l)l=t;else{out.push(l);l=w}}out.push(l);return out};
+  const newPage=()=>{pages.push([]);pi++;y=TOP2};
+  const need=h=>{if(y+h>BOT)newPage()};
+  rect(0,0,W,8,ACC);
+  txt(M,32,'Painel de Sinistros',8,true,ACC);
+  wrap(doc.title,19,true,CW).slice(0,2).forEach((l,i)=>txt(M,48+i*23,l,19,true));
+  const sub=wrap(doc.sub||'',8.5,false,CW);sub.slice(0,3).forEach((l,i)=>txt(M,74+i*11,l,8.5,false,MUT));
+  y=TOP+Math.max(0,(Math.min(sub.length,3)-1)*11);ln(M,y-8,W-M,y-8,[.85,.88,.91],1);
+  for(const it of doc.items){
+    if(it.t==='h'){need(40);y+=6;txt(M,y,it.s,12,true);y+=22}
+    else if(it.t==='p'){const ls=wrap(it.s,9.5,false,CW-16),h=ls.length*13+12;need(h);rect(M,y,CW,h,BG);ls.forEach((l,i)=>txt(M+8,y+7+i*13,l,9.5));y+=h+8}
+    else if(it.t==='kv'){
+      const n=3,cw=(CW-(n-1)*8)/n;
+      for(let r=0;r<it.items.length;r+=n){
+        const row=it.items.slice(r,r+n).map(([l,v])=>({l,ls:wrap(v,11,true,cw-16)})),h=24+Math.max(...row.map(c=>c.ls.length))*13;
+        need(h);row.forEach((c,i)=>{const x=M+i*(cw+8);rect(x,y,cw,h,BG);txt(x+8,y+7,c.l.toUpperCase(),6.5,false,MUT);c.ls.forEach((l,k)=>txt(x+8,y+19+k*13,l,11,true))});y+=h+8}
+    }
+    else if(it.t==='table'){
+      const sz=8,head=it.head,rowsT=it.rows;need(56);
+      let ws=head.map((h,i)=>{let m=tw(pdfStr(h),7.5,true);rowsT.forEach(r=>{m=Math.max(m,tw(pdfStr(r[i]??''),sz,false))});return m+22});
+      const sum=ws.reduce((a,b)=>a+b,0);if(sum>CW)ws=ws.map(w=>w*CW/sum);const tot=ws.reduce((a,b)=>a+b,0);
+      const fit=(s,w,b)=>{s=pdfStr(s);if(tw(s,sz,b)<=w-10)return s;while(s.length>1&&tw(s+'...',sz,b)>w-10)s=s.slice(0,-1);return s+'...'};
+      const hd=()=>{rect(M,y,tot,16,[.9,.92,.95]);let x=M;head.forEach((h,i)=>{const s=fit(h,ws[i],true),w=tw(s,7.5,true);txt(it.num[i]?x+ws[i]-7-w:x+7,y+4.5,s,7.5,true,MUT);x+=ws[i]});y+=16};
+      hd();
+      rowsT.forEach(r=>{if(y+15>BOT){newPage();hd()}let x=M;r.forEach((v,i)=>{const s=fit(v??'',ws[i]),w=tw(s,sz,false);txt(it.num[i]?x+ws[i]-7-w:x+7,y+3.5,s,sz,false);x+=ws[i]});ln(M,y+15,M+tot,y+15,[.9,.92,.94],.4);y+=15});
+      y+=10;
+    }
+    else if(it.t==='chart'){
+      const sp=it.spec,s0=sp.series[0],vals=s0.vals,n=vals.length,bh=104;need(bh+34);
+      const px=M+46,pw=CW-52,py=y+6,mx=Math.max(1e-9,...vals.filter(v=>v!=null&&isFinite(v)))*1.1,Y=v=>py+bh-v/mx*bh;
+      const yf=sp.yfmt||(v=>nf1.format(v));
+      for(let g=0;g<=3;g++){const v=mx*g/3,yy=py+bh-bh*g/3;ln(px,yy,px+pw,yy,[.88,.9,.93],.4);let lb='';try{lb=yf(v)}catch(e){}txt(M,yy-3,lb,6.5,false,MUT)}
+      const bw=pw/n;
+      if(s0.type==='line'){let d='';vals.forEach((v,i)=>{if(v==null||!isFinite(v))return;d+=`${(px+bw*(i+.5)).toFixed(1)} ${(H-Y(v)).toFixed(1)} ${d?'l':'m'} `});cur().push(`1.6 w ${col(ACC)} RG ${d}S`)}
+      else vals.forEach((v,i)=>{if(v==null||!isFinite(v))return;rect(px+bw*i+bw*.15,Y(v),bw*.7,py+bh-Y(v),ACC)});
+      const step=Math.max(1,Math.ceil(n/9));sp.cats.forEach((c,i)=>{if(i%step)return;const w=tw(pdfStr(c),6.5,false);txt(px+bw*(i+.5)-w/2,py+bh+5,c,6.5,false,MUT)});
+      y+=bh+30;
+    }
+  }
+  const dt=new Date().toLocaleString('pt-BR');
+  pages.forEach((_,i)=>{pi=i;ln(M,H-38,W-M,H-38,[.85,.88,.91],.5);txt(M,H-32,`Painel de Sinistros · dados fictícios · gerado em ${dt}`,7,false,MUT);const s=`página ${i+1} de ${pages.length}`;txt(W-M-tw(pdfStr(s),7,false),H-32,s,7,false,MUT)});
+  const objs=['<< /Type /Catalog /Pages 2 0 R >>','','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'],kids=[];
+  pages.forEach(p=>{const c=p.join('\n'),pid=objs.length+1;objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${pid+1} 0 R >>`);objs.push(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`);kids.push(pid+' 0 R')});
+  objs[1]=`<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
+  let out='%PDF-1.4\n',offs=[];objs.forEach((o,i)=>{offs.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`});
+  const xr=out.length;out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+offs.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`;
+  const u=new Uint8Array(out.length);for(let i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;return u;
+}
+function modalDoc(){
+  const items=[],tx=e=>(e?e.innerText:'').replace(/\s*\n\s*/g,' ').trim();
+  const walk=n=>{for(const c of n.children){
+    if(c.matches('.note'))items.push({t:'p',s:tx(c)});
+    else if(c.matches('.mk'))items.push({t:'kv',items:[...c.children].map(d=>[tx(d.querySelector('small')),tx(d.querySelector('b'))])});
+    else if(c.matches('dl.kv'))items.push({t:'kv',items:[...c.children].map(d=>[tx(d.querySelector('dt')),tx(d.querySelector('dd'))])});
+    else if(c.tagName==='H3')items.push({t:'h',s:tx(c)});
+    else if(c.matches('.mchart')){const r=REG.get('m-chart');if(r&&r.spec&&r.spec.series&&r.spec.series[0])items.push({t:'chart',spec:r.spec})}
+    else if(c.matches('.tw')){const ths=[...c.querySelectorAll('thead th')];items.push({t:'table',head:ths.map(tx),num:ths.map(th=>th.classList.contains('n')),rows:[...c.querySelectorAll('tbody tr')].map(tr=>[...tr.children].map(tx))})}
+    else walk(c)}};
+  walk($('#md-b'));
+  const f=$('#fsum').textContent.trim();
+  return {title:$('#md-t').textContent,sub:[$('#md-s').textContent,f].filter(Boolean).join(' · '),items};
+}
+function exportPdf(){
+  try{const d=modalDoc(),slug=d.title.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'detalhe';
+    saveFile(`relatorio-${slug}-${stamp()}.pdf`,pdfBuild(d),'application/pdf')}
+  catch(e){toast('Não foi possível gerar o PDF.')}
+}
+
+/* ---------- Render ---------- */
+let pending=false;
+function render(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;doRender()})}
+function doRender(){
+  rows=[];for(let i=0;i<N;i++)if(passes(i))rows.push(i);
+  AT=A(rows,true);
+  $('#cnt').textContent=fmtInt(rows.length);
+  const active=(F.t.size?1:0)+(F.s.size?1:0)+(F.uf!==''?1:0)+(F.pl!==''?1:0)+(F.ma!==''?1:0)+(F.of!=='all'?1:0)+(F.bin>=0?1:0)+((F.from>0||F.to<maxM)?1:0);
+  $('#cnt2').textContent=`de ${fmtInt(N)} sinistros · ${active} filtro${active===1?'':'s'}`;
+  const parts=[];
+  if(F.from>0||F.to<maxM)parts.push(mLabel(F.from)+' a '+mLabel(F.to));
+  if(F.t.size)parts.push([...F.t].map(tipoName).join(', '));
+  if(F.s.size)parts.push([...F.s].map(statusName).join(', '));
+  if(F.bin>=0)parts.push('orçado '+BINL[F.bin]);
+  if(F.uf!=='')parts.push(D.ufs[+F.uf]);if(F.pl!=='')parts.push('plano '+planoName(+F.pl));if(F.ma!=='')parts.push(D.marcas[+F.ma]);
+  if(F.of!=='all')parts.push({cred:'oficinas credenciadas',nocred:'oficinas não credenciadas',none:'sem oficina'}[F.of]||OFI.get(+F.of.slice(1)).n);
+  $('#fsum').innerHTML=parts.length?'<b>Filtros:</b> '+esc(parts.join(' · ')):'Nenhum filtro aplicado';
+  $('#empty').classList.toggle('on',!rows.length);
+  updateKPIs();updateResult();renderInsights();
+  chartSerie();chartStatus();chartPareto();chartTrim();chartUF();chartUFRF();chartPrazo();chartPlano();chartMarca();chartHist();chartReinc();chartAbe();
+  sinRender();heats();renderTable();
+}
+
+/* ---------- Tema ---------- */
+function applyTheme(m){
+  const r=document.documentElement;if(m==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',m);
+  $$('#seg-theme button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===m));
+  try{localStorage.setItem('sin-theme',m)}catch(e){}
+  try{heats()}catch(e){}
+}
+function initTheme(){let m='auto';try{m=localStorage.getItem('sin-theme')||'auto'}catch(e){}
+  if(!['auto','light','dark'].includes(m))m='auto';
+  applyTheme(m);
+  $('#seg-theme').onclick=e=>{const b=e.target.closest('button');if(b)applyTheme(b.dataset.t)};
+  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{});
+}
+
+/* ---------- Abas laterais ---------- */
+const PANELS=['visao','evolucao','geografia','operacao','sinist','tabelas'];
+function showPanel(id,init){
+  PANELS.forEach(p=>{const on=p===id;$('#p-'+p).hidden=!on;const b=$('#rail [data-p="'+p+'"]');b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+  if(!init)window.scrollTo({top:0});
+  requestAnimationFrame(()=>replayPanel(id));
+  try{history.replaceState(null,'','#'+id)}catch(e){}
+}
+function bindRail(){
+  const rail=$('#rail');
+  rail.onclick=e=>{const b=e.target.closest('.rb');if(b)showPanel(b.dataset.p)};
+  rail.onkeydown=e=>{
+    const k=e.key;if(!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Home','End'].includes(k))return;
+    e.preventDefault();const cur=PANELS.indexOf(document.activeElement.dataset.p);
+    let n=k==='Home'?0:k==='End'?PANELS.length-1:(cur+(k==='ArrowDown'||k==='ArrowRight'?1:-1)+PANELS.length)%PANELS.length;
+    showPanel(PANELS[n]);$('#rail [data-p="'+PANELS[n]+'"]').focus();
+  };
+}
+
+/* ---------- Início ---------- */
+buildFilters();syncUI();bindFilters();buildKPIs();buildSinKPIs();bindMens();decorateCards();bindExport();renderTabs();bindTable();bindModal();initTheme();
+$('#btn-gloss').onclick=glossModal;
+{const ba=$('#btn-anim'),sync=()=>{document.documentElement.classList.toggle('noanim',RM);ba.setAttribute('aria-checked',!RM)};sync();
+ ba.onclick=()=>{RM=!RM;try{localStorage.setItem('sin-anim',RM?'0':'1')}catch(e){}sync();if(!RM){$$('.kpi [data-v]').forEach(e=>{e._v=null});doRender()}}}
+$('#btn-vals').onclick=()=>{showVals=!showVals;$('#btn-vals').setAttribute('aria-checked',showVals);redrawAll(false)};
+{const pb=$('#btn-pref'),pm=$('#pref-menu');
+ const close=(f)=>{pm.hidden=true;pb.setAttribute('aria-expanded','false');if(f)pb.focus()};
+ pb.onclick=e=>{e.stopPropagation();const o=pm.hidden;pm.hidden=!o;pb.setAttribute('aria-expanded',o);if(o)pm.querySelector('button').focus()};
+ pm.onclick=e=>{e.stopPropagation();if(e.target.closest('#btn-gloss'))close()};
+ document.addEventListener('click',()=>{if(!pm.hidden)close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pm.hidden)close(true)});
+ pm.addEventListener('focusout',e=>{if(!pm.hidden&&e.relatedTarget&&!pm.contains(e.relatedTarget)&&e.relatedTarget!==pb)close()})}
+$('#seg-marca').onclick=e=>{const b=e.target.closest('button');if(!b)return;marcaMode=b.dataset.m;$$('#seg-marca button').forEach(x=>x.setAttribute('aria-pressed',x===b));chartMarca()};
+$('#seg-serie').onclick=e=>{const b=e.target.closest('button');if(!b)return;serieMode=b.dataset.m;$$('#seg-serie button').forEach(x=>x.setAttribute('aria-pressed',x===b));chartSerie()};
+(function(){
+  const bar=$('#filters'),btn=$('#f-toggle');let user=false;
+  const set=c=>{bar.classList.toggle('collapsed',c);btn.textContent=c?'Editar filtros':'Recolher filtros';btn.setAttribute('aria-expanded',!c)};
+  btn.onclick=()=>{user=true;set(!bar.classList.contains('collapsed'))};
+  const small=()=>matchMedia('(max-width:900px)').matches;if(small())set(true);
+  addEventListener('scroll',()=>{if(small())return;const y=scrollY;if(y<120){user=false;if(bar.classList.contains('collapsed'))set(false)}else if(!user&&y>420&&!bar.classList.contains('collapsed'))set(true)},{passive:true});
+})();
+bindMenu();doRender();bindRail();
+{const h=(location.hash||'').slice(1);showPanel(PANELS.includes(h)?h:'visao',true)}
+window.__painel={F,render,get rows(){return rows},A};
+})();
+</script>

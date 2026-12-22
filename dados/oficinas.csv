@@ -1,0 +1,41 @@
+﻿id_oficina;nome;cidade;uf;credenciada
+1;Centro Automotivo Express 01;Florianópolis;SC;True
+2;Auto Center Líder 02;Niterói;RJ;True
+3;Mecânica Líder 03;Brasília;DF;False
+4;Auto Repar Central 04;Florianópolis;SC;True
+5;Centro Automotivo Norte 05;Recife;PE;True
+6;Mecânica Líder 06;Vitória;ES;True
+7;Auto Repar Express 07;Campinas;SP;True
+8;Auto Repar Ouro 08;Porto Alegre;RS;True
+9;Auto Repar Express 09;São Paulo;SP;True
+10;Auto Repar Master 10;Rio de Janeiro;RJ;True
+11;Auto Center Sul 11;São Paulo;SP;True
+12;Mecânica Norte 12;Belo Horizonte;MG;True
+13;Car Service Express 13;Campinas;SP;True
+14;Auto Repar Norte 14;Vitória;ES;True
+15;Funilaria Sul 15;Uberlândia;MG;True
+16;Car Service Ouro 16;Porto Alegre;RS;True
+17;Auto Center Líder 17;Campinas;SP;True
+18;Mecânica Norte 18;Uberlândia;MG;True
+19;Auto Repar Ouro 19;São Paulo;SP;True
+20;Auto Repar Norte 20;Porto Alegre;RS;True
+21;Funilaria Brasil 21;Goiânia;GO;False
+22;Car Service Líder 22;Salvador;BA;True
+23;Auto Center Premium 23;Campinas;SP;True
+24;Auto Repar Ouro 24;Vitória;ES;True
+25;Funilaria Ouro 25;Goiânia;GO;True
+26;Funilaria Líder 26;Curitiba;PR;True
+27;Car Service Central 27;Belo Horizonte;MG;True
+28;Funilaria Líder 28;Rio de Janeiro;RJ;True
+29;Centro Automotivo Central 29;Florianópolis;SC;True
+30;Auto Repar Líder 30;Uberlândia;MG;True
+31;Funilaria Ouro 31;Uberlândia;MG;True
+32;Funilaria Central 32;Niterói;RJ;True
+33;Auto Center Express 33;Curitiba;PR;True
+34;Auto Repar Pro 34;Fortaleza;CE;False
+35;Auto Center Master 35;Curitiba;PR;True
+36;Mecânica Brasil 36;Belo Horizonte;MG;True
+37;Mecânica Pro 37;Vitória;ES;True
+38;Car Service Líder 38;Goiânia;GO;True
+39;Auto Center Ouro 39;Belo Horizonte;MG;False
+40;Funilaria Express 40;Goiânia;GO;True

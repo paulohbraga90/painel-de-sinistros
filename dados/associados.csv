@@ -1,0 +1,1501 @@
+﻿id_associado;nome;cidade;uf;data_adesao;plano
+1;Bruno Martins Barbosa;Fortaleza;CE;2025-05-21;intermediario
+2;Rafael Teixeira Martins;Belo Horizonte;MG;2025-10-31;intermediario
+3;Ursula Mendes Nunes;Brasília;DF;2021-06-08;basico
+4;Rodrigo Lima Teixeira;Salvador;BA;2023-06-15;completo
+5;Yasmin Rocha Silva;São Paulo;SP;2022-04-27;intermediario
+6;Sabrina Freitas Nunes;Vitória;ES;2022-08-28;basico
+7;Ana Ribeiro Rocha;Recife;PE;2023-12-25;completo
+8;Renato Martins Freitas;Fortaleza;CE;2023-01-24;intermediario
+9;Patrícia Costa Pereira;São Paulo;SP;2022-06-18;basico
+10;Rodrigo Rocha Freitas;Belo Horizonte;MG;2024-11-01;basico
+11;Fernanda Gomes Souza;Niterói;RJ;2024-12-31;intermediario
+12;Rodrigo Rocha Santos;Florianópolis;SC;2025-03-24;completo
+13;Sabrina Silva Ribeiro;Porto Alegre;RS;2026-02-13;intermediario
+14;Mariana Martins Rocha;Goiânia;GO;2022-07-20;basico
+15;Simone Almeida Cardoso;Belo Horizonte;MG;2021-09-26;intermediario
+16;Fernanda Cardoso Costa;Campinas;SP;2021-11-06;intermediario
+17;Xavier Ribeiro Martins;Curitiba;PR;2021-01-19;basico
+18;Wanessa Ribeiro Silva;São Paulo;SP;2022-09-01;completo
+19;Simone Cardoso Santos;Goiânia;GO;2025-04-20;basico
+20;Nelson Costa Ramos;Porto Alegre;RS;2022-08-28;completo
+21;Fernanda Moreira Martins;Recife;PE;2026-04-28;completo
+22;Bruno Costa Oliveira;Rio de Janeiro;RJ;2025-11-08;basico
+23;Patrícia Oliveira Nunes;Vitória;ES;2024-04-29;intermediario
+24;Gustavo Ribeiro Moreira;Brasília;DF;2021-10-03;completo
+25;Tatiane Gomes Martins;Fortaleza;CE;2023-09-20;intermediario
+26;  Henrique Gomes Freitas ;Campinas;SP;2023-04-05;intermediario
+27;Xavier Lima Barbosa;Belo Horizonte;MG;2024-02-25;basico
+28;Yasmin Souza Teixeira;São Paulo;SP;2025-08-01;basico
+29;Henrique Ribeiro Gomes;São Paulo;SP;2026-03-17;intermediario
+30;  Rafael Machado Lima ;Salvador;BA;2024-01-31;basico
+31;Isabela Carvalho Freitas;Recife;PE;2026-04-05;basico
+32;Gustavo Martins Moreira;Vitória;ES;2023-07-23;intermediario
+33;Fernanda Freitas Moreira;Rio de Janeiro;RJ;2022-08-23;basico
+34;Sabrina Ramos Lima;Niterói;RJ;2022-04-28;completo
+35;Mariana Moreira Silva;Belo Horizonte;MG;2022-02-24;completo
+36;Rafael Freitas Pereira;Campinas;SP;2022-05-15;completo
+37;Renato Gomes Freitas;São Paulo;SP;2022-09-01;basico
+38;Wanessa Santos Cardoso;Uberlândia;MG;2024-01-22;intermediario
+39;Bruno Costa Machado;Campinas;SP;2023-01-29;completo
+40;Tatiane Souza Carvalho;Salvador;BA;2023-12-31;intermediario
+41;Diego Costa Ramos;Belo Horizonte;MG;2021-01-09;intermediario
+42;Gabriela Nunes Mendes;Goiânia;GO;2021-08-07;intermediario
+43;Tatiane Almeida Moreira;Salvador;BA;2025-11-23;intermediario
+44;Quésia Oliveira Lima;Rio de Janeiro;RJ;2025-04-20;basico
+45;Marcos Moreira Barbosa;Goiânia;GO;2021-02-09;intermediario
+46;Patrícia Moreira Almeida;Fortaleza;CE;2023-04-16;basico
+47;Karen Lopes Ramos;Belo Horizonte;MG;2022-02-15;completo
+48;Bruno Teixeira Santos;Rio de Janeiro;RJ;2022-07-22;intermediario
+49;Tatiane Rocha Moreira;Salvador;BA;2022-04-06;basico
+50;Yasmin Dias Costa;São Paulo;SP;2022-02-22;intermediario
+51;Renato Barbosa Barbosa;Campinas;SP;2023-03-31;intermediario
+52;  Lucas Silva Barbosa ;SÃO PAULO;SP;2022-12-25;basico
+53;Mariana Nunes Carvalho;Fortaleza;CE;2022-02-20;completo
+54;Larissa Moreira Martins;Salvador;BA;2024-04-20;intermediario
+55;Yasmin Nunes Dias;Salvador;BA;2023-03-22;intermediario
+56;Ursula Lopes Ribeiro;Fortaleza;CE;2022-08-20;completo
+57;Pedro Costa Rocha;Belo Horizonte;MG;2022-08-27;intermediario
+58;Larissa Dias Lima;Londrina;PR;2022-03-08;intermediario
+59;Fernanda Teixeira Martins;São Paulo;SP;2025-05-06;basico
+60;Felipe Gomes Mendes;São Paulo;SP;2026-01-17;basico
+61;  Ursula Pereira Santos ;salvador;BA;2024-12-28;intermediario
+62;Gustavo Martins Moreira;Belo Horizonte;MG;2026-03-06;intermediario
+63;Mariana Oliveira Gomes;Londrina;PR;2022-12-17;intermediario
+64;Yasmin Almeida Dias;Fortaleza;CE;2024-05-07;intermediario
+65;Pedro Almeida Costa;Porto Alegre;RS;2021-02-24;intermediario
+66;João Costa Moreira;Curitiba;PR;2024-01-19;completo
+67;Lucas Cardoso Ribeiro;Curitiba ;PR;2023-05-04;completo
+68;Lucas Lopes Freitas;Rio de Janeiro;RJ;2021-03-30;intermediario
+69;Olívia Costa Moreira;São Paulo;SP;2022-11-15;completo
+70;  Carla Martins Rocha ;Belo Horizonte;MG;2026-01-26;completo
+71;Xavier Oliveira Silva;Campinas;SP;2021-12-20;basico
+72;João Oliveira Araújo;Belo Horizonte;MG;2025-01-25;intermediario
+73;Fernanda Ribeiro Martins;Brasília;DF;2022-01-02;basico
+74;Henrique Souza Moreira;Campinas;SP;2025-05-22;intermediario
+75;Isabela Barbosa Moreira;São Paulo;SP;2023-05-29;intermediario
+76;Simone Pereira Rocha;Rio de Janeiro;RJ;2022-04-27;intermediario
+77;Rodrigo Araújo Souza;Rio de Janeiro;RJ;2025-11-25;completo
+78;João Teixeira Teixeira;Salvador;BA;2022-01-13;intermediario
+79;Lucas Pereira Ribeiro;Curitiba;PR;2023-05-31;intermediario
+80;Isabela Cardoso Freitas;Fortaleza;CE;2024-10-19;completo
+81;Bruno Cardoso Cardoso;Salvador;BA;2021-06-07;completo
+82;Vitor Freitas Silva;Belo Horizonte;MG;2021-03-03;completo
+83;Yasmin Santos Machado;Goiânia;GO;2023-08-07;basico
+84;Rafael Oliveira Cardoso;São Paulo;SP;2022-12-14;basico
+85;Marcos Martins Ribeiro;São Paulo;SP;2022-04-06;basico
+86;Ana Machado Pereira;São Paulo;SP;2022-09-05;intermediario
+87;Simone Rocha Moreira;Recife;PE;2021-02-18;basico
+88;Yasmin Freitas Silva;Belo Horizonte;MG;2021-12-10;completo
+89;Larissa Souza Ramos;São Paulo;SP;2022-03-30;intermediario
+90;João Freitas Oliveira;Uberlândia;MG;2023-05-13;intermediario
+91;Quésia Barbosa Lopes;São Paulo;SP;2022-11-16;basico
+92;Eduarda Silva Nunes;Salvador;BA;2023-09-13;intermediario
+93;Bruno Teixeira Silva;Belo Horizonte;MG;2024-01-23;intermediario
+94;Gustavo Barbosa Lopes;Niterói;RJ;2025-05-04;intermediario
+95;Eduarda Costa Martins;Rio de Janeiro;RJ;2021-06-30;basico
+96;Bruno Oliveira Almeida;Porto Alegre;RS;2022-11-18;completo
+97;Zeca Moreira Oliveira;Niterói;RJ;2021-09-09;basico
+98;Carla Nunes Almeida;São Paulo;SP;2022-03-27;basico
+99;Patrícia Ribeiro Carvalho;São Paulo;SP;2024-04-28;completo
+100;Henrique Costa Moreira;Vitória;ES;2023-11-09;basico
+101;Quésia Nunes Souza;Brasília;DF;2024-01-14;basico
+102;Sabrina Martins Machado;Salvador;BA;2021-01-23;intermediario
+103;Olívia Oliveira Moreira;Rio de Janeiro;RJ;2021-02-14;intermediario
+104;Felipe Machado Carvalho;Vitória;ES;2023-02-07;basico
+105;Patrícia Nunes Martins;Fortaleza;CE;2022-12-16;basico
+106;Ursula Pereira Souza;Recife;PE;2025-07-03;basico
+107;Marcos Lopes Freitas;Belo Horizonte;MG;2022-02-04;intermediario
+108;Karen Almeida Almeida;Rio de Janeiro;RJ;2021-05-30;basico
+109;Yasmin Dias Teixeira;São Paulo;SP;2024-08-29;completo
+110;Gustavo Carvalho Nunes;Brasília;DF;2022-12-29;completo
+111;Rafael Lopes Almeida;Belo Horizonte;MG;2022-11-25;basico
+112;Gabriela Carvalho Dias;Campinas;SP;2021-03-21;intermediario
+113;Gustavo Mendes Silva;Rio de Janeiro;RJ;2025-10-28;basico
+114;Rafael Santos Carvalho;Londrina;PR;2021-07-19;basico
+115;Gustavo Ramos Santos;São Paulo;SP;2021-10-28;basico
+116;Eduarda Moreira Gomes;Brasília;DF;2026-01-05;completo
+117;Pedro Freitas Lopes;Recife;PE;2022-01-30;intermediario
+118;Rodrigo Teixeira Ramos;Recife;PE;2021-06-23;intermediario
+119;Zeca Machado Barbosa;Belo Horizonte;MG;2021-04-25;intermediario
+120;Bruno Mendes Lopes;Porto Alegre;RS;2024-06-01;completo
+121;Karen Gomes Rocha;Londrina;PR;2023-02-25;intermediario
+122;Wanessa Nunes Carvalho;Porto Alegre;RS;2023-02-20;basico
+123;Simone Mendes Lopes;São Paulo;SP;2022-06-23;completo
+124;Ursula Souza Freitas;belo horizonte;MG;2022-05-31;intermediario
+125;Carla Pereira Ribeiro;São Paulo;SP;2021-09-28;intermediario
+126;Gabriela Cardoso Martins;Uberlândia;MG;2023-12-25;intermediario
+127;Henrique Silva Lima;Rio de Janeiro;RJ;2024-08-02;intermediario
+128;Yasmin Teixeira Ribeiro;São Paulo;SP;2023-03-24;basico
+129;Carla Barbosa Teixeira;São Paulo;SP;2023-12-15;basico
+130;Carla Teixeira Pereira;Londrina;PR;2022-12-27;intermediario
+131;João Dias Souza;São Paulo;SP;2023-11-18;intermediario
+132;Karen Santos Lima;Florianópolis;SC;2025-11-27;completo
+133;Patrícia Lima Souza;Londrina;PR;2022-07-19;intermediario
+134;Henrique Oliveira Dias;Rio de Janeiro;RJ;2021-07-06;completo
+135;Larissa Pereira Cardoso;Londrina;PR;2025-02-23;completo
+136;Mariana Souza Moreira;SÃO PAULO;SP;2024-04-24;intermediario
+137;  Henrique Araújo Araújo ;Vitória;ES;2024-11-13;basico
+138;Ursula Santos Costa;Uberlândia;MG;2025-03-20;intermediario
+139;Zeca Lopes Silva;Fortaleza;CE;2023-02-16;intermediario
+140;Olívia Machado Ribeiro;São Paulo;SP;2022-02-12;intermediario
+141;  Pedro Machado Ramos ;Uberlândia;MG;2024-02-23;basico
+142;Wanessa Moreira Dias;Uberlândia;MG;2025-01-08;intermediario
+143;João Machado Silva;Florianópolis;SC;2021-08-27;intermediario
+144;Carla Dias Mendes;Londrina;PR;2022-12-24;intermediario
+145;Renato Nunes Carvalho;Belo Horizonte;MG;2023-12-09;completo
+146;Mariana Gomes Costa;Rio de Janeiro;RJ;2024-06-02;intermediario
+147;Olívia Oliveira Ribeiro;Rio de Janeiro;RJ;2023-12-30;intermediario
+148;Fernanda Moreira Santos;Curitiba;PR;2023-11-12;intermediario
+149;Karen Costa Ribeiro;Belo Horizonte ;MG;2025-09-09;intermediario
+150;Yasmin Machado Moreira;São Paulo;SP;2023-05-15;basico
+151;Rafael Pereira Santos;Goiânia;GO;2021-01-20;intermediario
+152;Renato Nunes Araújo;Brasília;DF;2021-05-17;intermediario
+153;Ursula Freitas Mendes;São Paulo;SP;2023-11-29;intermediario
+154;Diego Carvalho Souza;Curitiba;PR;2023-05-15;basico
+155;Nelson Dias Lima;SÃO PAULO;SP;2022-07-24;completo
+156;  Felipe Araújo Barbosa ;Salvador;BA;2024-07-06;completo
+157;Yasmin Silva Costa;Rio de Janeiro;RJ;2021-11-18;intermediario
+158;Patrícia Moreira Machado;Salvador;BA;2021-11-24;intermediario
+159;Renato Mendes Araújo;Recife;PE;2023-11-07;intermediario
+160;Gustavo Gomes Machado;Fortaleza;CE;2023-02-07;intermediario
+161;Nelson Martins Moreira;São Paulo;SP;2024-12-22;intermediario
+162;Nelson Santos Machado;Florianópolis;SC;2021-10-04;intermediario
+163;Pedro Lopes Carvalho;Campinas;SP;2023-09-12;completo
+164;Larissa Dias Teixeira;São Paulo;SP;2023-09-18;intermediario
+165;Marcos Lima Mendes;Curitiba;PR;2023-03-28;intermediario
+166;Gustavo Nunes Lopes;Niterói;RJ;2021-07-29;intermediario
+167;Simone Nunes Martins;Goiânia;GO;2023-05-03;intermediario
+168;Tatiane Pereira Rocha;Fortaleza;CE;2022-10-22;intermediario
+169;Renato Lopes Costa;Rio de Janeiro;RJ;2021-12-11;completo
+170;Diego Almeida Freitas;Vitória;ES;2022-12-30;basico
+171;Sabrina Souza Oliveira;Rio de Janeiro;RJ;2021-09-22;basico
+172;Lucas Almeida Santos;Curitiba;PR;2024-12-08;basico
+173;Rafael Martins Pereira;Rio de Janeiro;RJ;2022-05-02;completo
+174;Isabela Nunes Lopes;Florianópolis;SC;2023-03-08;intermediario
+175;Larissa Barbosa Silva;São Paulo;SP;2022-04-10;intermediario
+176;Rodrigo Lopes Costa;São Paulo;SP;2021-10-05;intermediario
+177;Olívia Silva Mendes;Belo Horizonte;MG;2025-05-12;intermediario
+178;Patrícia Silva Moreira;Manaus;AM;2023-09-13;completo
+179;Olívia Barbosa Lima;Brasília;DF;2023-08-09;completo
+180;Renato Gomes Freitas;Recife;PE;2022-05-29;completo
+181;Felipe Rocha Ribeiro;Brasília;DF;2022-02-18;completo
+182;Gustavo Barbosa Moreira;Brasília;DF;2022-12-26;basico
+183;Diego Nunes Oliveira;Curitiba;PR;2022-01-22;basico
+184;Mariana Lima Silva;Rio de Janeiro;RJ;2022-04-10;intermediario
+185;Ursula Costa Araújo;Fortaleza;CE;2024-11-05;intermediario
+186;Marcos Pereira Moreira;Salvador;BA;2021-11-21;basico
+187;Karen Almeida Rocha;Niterói;RJ;2025-07-01;intermediario
+188;Vitor Nunes Pereira;São Paulo;SP;2022-01-09;basico
+189;Ursula Costa Costa;Recife;PE;2021-06-24;basico
+190;Gustavo Oliveira Gomes;Rio de Janeiro;RJ;2021-05-09;intermediario
+191;Pedro Costa Teixeira;Florianópolis;SC;2021-05-13;completo
+192;Rafael Moreira Carvalho;Rio de Janeiro;RJ;2021-07-21;intermediario
+193;Rodrigo Cardoso Almeida;São Paulo;SP;2024-02-23;intermediario
+194;  Gustavo Freitas Rocha ;Goiânia;GO;2026-07-12;completo
+195;Ana Rocha Moreira;São Paulo;SP;2022-12-11;completo
+196;Mariana Santos Rocha;Campinas;SP;2023-07-31;intermediario
+197;  Renato Ribeiro Martins ;Porto Alegre;RS;2023-12-03;completo
+198;Ana Moreira Freitas;Brasília;DF;2021-12-05;basico
+199;Patrícia Gomes Souza;Campinas;SP;2023-08-08;intermediario
+200;Rafael Lopes Oliveira;Rio de Janeiro;RJ;2023-02-15;basico
+201;Henrique Mendes Rocha;Fortaleza;CE;2023-12-16;intermediario
+202;Felipe Silva Gomes;VITÓRIA;ES;2023-07-08;intermediario
+203;Ursula Freitas Machado;Uberlândia;MG;2023-01-28;basico
+204;Quésia Gomes Lopes;São Paulo;SP;2022-03-04;intermediario
+205;Patrícia Lima Moreira;São Paulo;SP;2023-11-30;intermediario
+206;Zeca Lima Ramos;Campinas;SP;2024-04-24;intermediario
+207;Karen Barbosa Araújo;São Paulo;SP;2021-08-02;basico
+208;Yasmin Machado Carvalho;Salvador;BA;2022-09-17;basico
+209;Nelson Cardoso Lopes;São Paulo;SP;2021-06-01;intermediario
+210;Rodrigo Cardoso Moreira;Curitiba;PR;2024-08-31;completo
+211;Marcos Lopes Silva;Salvador;BA;2024-03-20;completo
+212;Ursula Silva Rocha;Londrina;PR;2024-12-01;intermediario
+213;Nelson Ribeiro Machado;Campinas;SP;2026-06-18;intermediario
+214;Yasmin Rocha Machado;Fortaleza;CE;2024-06-22;intermediario
+215;Diego Nunes Santos;Recife;PE;2024-04-14;completo
+216;Isabela Pereira Barbosa;Recife;PE;2024-10-27;basico
+217;Wanessa Cardoso Martins;São Paulo;SP;2022-05-20;intermediario
+218;Fernanda Carvalho Santos;são paulo;SP;2021-06-24;intermediario
+219;Bruno Santos Martins;florianópolis;SC;2025-07-12;intermediario
+220;Olívia Freitas Santos;Belo Horizonte;MG;2021-11-10;basico
+221;João Ramos Silva;Rio de Janeiro;RJ;2022-04-27;basico
+222;Olívia Pereira Barbosa;Uberlândia;MG;2023-08-21;intermediario
+223;Larissa Lima Carvalho;Salvador;BA;2021-03-28;intermediario
+224;Pedro Teixeira Ramos;vitória;ES;2021-02-25;intermediario
+225;Diego Araújo Cardoso;Rio de Janeiro;RJ;2021-10-05;basico
+226;Ana Mendes Costa;Florianópolis;SC;2022-05-31;completo
+227;Sabrina Ramos Dias;São Paulo;SP;2022-10-20;intermediario
+228;Larissa Dias Lima;Curitiba;PR;2024-10-01;completo
+229;Yasmin Dias Ribeiro;Porto Alegre;RS;2024-10-23;basico
+230;Carla Nunes Rocha;São Paulo;SP;2021-02-15;completo
+231;Patrícia Santos Barbosa;São Paulo;SP;2021-10-31;completo
+232;Renato Machado Lopes;Belo Horizonte;MG;2021-01-24;completo
+233;Henrique Pereira Rocha;Vitória;ES;2023-05-30;completo
+234;Quésia Lima Oliveira;Porto Alegre;RS;2021-12-12;intermediario
+235;Felipe Almeida Cardoso;Florianópolis;SC;2024-03-19;intermediario
+236;Carla Oliveira Costa;Fortaleza;CE;2024-05-22;intermediario
+237;Tatiane Ramos Martins;Belo Horizonte;MG;2021-07-21;intermediario
+238;Bruno Silva Freitas;Fortaleza;CE;2022-02-13;completo
+239;Pedro Souza Mendes;São Paulo;SP;2022-02-03;basico
+240;Sabrina Almeida Martins;São Paulo;SP;2021-12-16;intermediario
+241;Henrique Lopes Teixeira;Goiânia;GO;2021-08-18;completo
+242;Gabriela Cardoso Pereira;Fortaleza;CE;2023-12-05;basico
+243;Pedro Cardoso Silva;Campinas;SP;2022-02-12;basico
+244;Zeca Lima Moreira;Curitiba;PR;2022-04-29;intermediario
+245;Rafael Silva Teixeira;Porto Alegre;RS;2025-01-25;completo
+246;João Lopes Mendes;Brasília;DF;2022-08-03;completo
+247;  Gabriela Dias Carvalho ;PORTO ALEGRE;RS;2023-08-31;basico
+248;Vitor Barbosa Ribeiro;Belo Horizonte;MG;2022-03-28;intermediario
+249;Wanessa Costa Machado;Niterói;RJ;2022-10-04;intermediario
+250;Gustavo Pereira Cardoso;Belo Horizonte;MG;2023-02-15;intermediario
+251;  Fernanda Santos Cardoso ;Porto Alegre;RS;2023-10-04;intermediario
+252;Fernanda Lima Rocha;Brasília;DF;2022-12-17;completo
+253;Patrícia Almeida Lima;Belo Horizonte;MG;2023-03-27;intermediario
+254;Nelson Almeida Cardoso;Rio de Janeiro;RJ;2025-01-22;basico
+255;Mariana Carvalho Lopes;Campinas;SP;2023-05-28;intermediario
+256;Ursula Lopes Moreira;Recife;PE;2022-09-19;intermediario
+257;Tatiane Pereira Lopes;Goiânia;GO;2023-03-11;intermediario
+258;Gustavo Souza Almeida;São Paulo;SP;2025-04-12;basico
+259;Olívia Gomes Teixeira;São Paulo;SP;2023-05-29;basico
+260;Yasmin Lima Dias;Porto Alegre;RS;2023-10-16;completo
+261;Larissa Martins Lopes;São Paulo;SP;2024-04-07;basico
+262;Wanessa Lopes Machado;Goiânia;GO;2023-08-13;intermediario
+263;Ana Mendes Pereira;Rio de Janeiro;RJ;2024-10-25;completo
+264;Renato Mendes Costa;São Paulo;SP;2024-11-10;basico
+265;Carla Gomes Ribeiro;Florianópolis;SC;2026-01-02;basico
+266;Thiago Oliveira Souza;São Paulo;SP;2022-01-27;intermediario
+267;Pedro Teixeira Ribeiro;Rio de Janeiro;RJ;2024-11-15;intermediario
+268;Lucas Pereira Ribeiro;São Paulo;SP;2025-11-19;intermediario
+269;Karen Costa Almeida;São Paulo;SP;2023-04-28;intermediario
+270;João Moreira Almeida;São Paulo;SP;2023-11-13;basico
+271;Marcos Dias Nunes;São Paulo;SP;2024-12-29;basico
+272;Ursula Lopes Costa;São Paulo;SP;2023-11-11;basico
+273;Larissa Lima Santos;São Paulo;SP;2022-09-27;intermediario
+274;Renato Machado Oliveira;Londrina;PR;2024-03-23;intermediario
+275;Ursula Araújo Lima;Salvador;BA;2024-10-10;completo
+276;Sabrina Moreira Rocha;Belo Horizonte;MG;2021-12-06;basico
+277;  Sabrina Machado Lima ;Rio de Janeiro;RJ;2023-02-22;intermediario
+278;Vitor Ribeiro Ramos;Uberlândia;MG;2024-09-13;intermediario
+279;Isabela Freitas Dias;Brasília;DF;2024-11-03;intermediario
+280;Henrique Cardoso Costa;Goiânia;GO;2024-09-27;intermediario
+281;João Almeida Moreira;São Paulo;SP;2021-09-30;basico
+282;Nelson Rocha Barbosa;Campinas;SP;2025-09-01;intermediario
+283;Gabriela Lima Ribeiro;Campinas;SP;2023-09-21;intermediario
+284;Henrique Machado Carvalho;Rio de Janeiro;RJ;2024-12-10;completo
+285;Olívia Nunes Teixeira;Londrina;PR;2021-12-02;basico
+286;Yasmin Barbosa Ramos;Belo Horizonte;MG;2024-11-25;intermediario
+287;Rodrigo Lima Pereira;São Paulo;SP;2022-07-08;intermediario
+288;Nelson Mendes Ramos;Niterói;RJ;2022-01-25;intermediario
+289;Yasmin Moreira Lima;Curitiba;PR;2021-06-05;basico
+290;  Ursula Pereira Barbosa ;São Paulo;SP;2022-08-31;intermediario
+291;Gabriela Souza Ramos;Goiânia;GO;2021-09-19;intermediario
+292;Rodrigo Moreira Dias;São Paulo;SP;2024-03-18;intermediario
+293;Isabela Rocha Cardoso;Florianópolis;SC;2023-09-28;intermediario
+294;Sabrina Ribeiro Carvalho;São Paulo;SP;2021-07-31;basico
+295;Simone Costa Ramos;Goiânia;GO;2023-06-26;basico
+296;Marcos Machado Araújo;Brasília;DF;2023-06-03;completo
+297;Henrique Silva Barbosa;Vitória;ES;2023-10-22;intermediario
+298;Nelson Oliveira Lopes;Fortaleza;CE;2023-09-24;intermediario
+299;Gustavo Carvalho Nunes;Fortaleza;CE;2022-02-17;intermediario
+300;Olívia Araújo Dias;Porto Alegre;RS;2024-04-06;intermediario
+301;Olívia Mendes Pereira;Fortaleza;CE;2023-05-02;intermediario
+302;Xavier Ramos Freitas;São Paulo;SP;2024-11-03;intermediario
+303;Bruno Oliveira Dias;Curitiba;PR;2022-06-14;intermediario
+304;Fernanda Freitas Machado;Curitiba;PR;2021-09-18;basico
+305;Felipe Araújo Cardoso;Brasília;DF;2024-12-01;completo
+306;Vitor Teixeira Lima;Belo Horizonte;MG;2024-07-24;completo
+307;Pedro Martins Lopes;Niterói;RJ;2022-11-29;intermediario
+308;  Henrique Almeida Silva ;Porto Alegre;RS;2022-10-19;completo
+309;Felipe Ramos Freitas;Rio de Janeiro;RJ;2023-01-15;completo
+310;João Moreira Rocha;São Paulo;SP;2021-12-03;intermediario
+311;Rodrigo Ribeiro Ramos;Uberlândia;MG;2026-02-04;intermediario
+312;Mariana Moreira Carvalho;Belo Horizonte;MG;2025-02-18;intermediario
+313;Xavier Almeida Freitas;Campinas;SP;2024-08-31;basico
+314;Wanessa Ribeiro Ramos;Niterói;RJ;2025-01-08;basico
+315;Yasmin Gomes Santos;Niterói;RJ;2022-10-29;intermediario
+316;Larissa Cardoso Nunes;Rio de Janeiro;RJ;2021-03-05;completo
+317;  Simone Dias Lima ;Niterói;RJ;2021-06-21;intermediario
+318;Isabela Souza Souza;Salvador;BA;2023-08-08;completo
+319;Zeca Freitas Pereira;Rio de Janeiro;RJ;2021-07-21;intermediario
+320;Ursula Santos Gomes;Florianópolis;SC;2023-11-25;intermediario
+321;Patrícia Mendes Lopes;Florianópolis;SC;2021-09-15;basico
+322;Karen Lopes Teixeira;Uberlândia;MG;2023-06-12;intermediario
+323;Lucas Almeida Oliveira;Rio de Janeiro;RJ;2022-09-24;basico
+324;Fernanda Lima Costa;Curitiba;PR;2022-01-11;basico
+325;Olívia Santos Mendes;Goiânia;GO;2023-09-07;basico
+326;Yasmin Santos Pereira;Porto Alegre;RS;2025-07-11;basico
+327;Ana Lopes Gomes;Fortaleza;CE;2025-12-13;basico
+328;Wanessa Santos Lima;Curitiba;PR;2021-09-07;intermediario
+329;Sabrina Lima Dias;Porto Alegre;RS;2023-02-02;intermediario
+330;Fernanda Ribeiro Dias;Rio de Janeiro;RJ;2023-05-11;basico
+331;Fernanda Machado Silva;Recife;PE;2024-12-30;completo
+332;Diego Ramos Lopes;Campinas;SP;2021-10-18;intermediario
+333;Lucas Barbosa Rocha;Salvador;BA;2024-10-15;completo
+334;Xavier Cardoso Carvalho;Brasília;DF;2021-12-25;intermediario
+335;Rodrigo Souza Silva;São Paulo;SP;2023-06-24;basico
+336;Gustavo Pereira Ramos;Porto Alegre;RS;2023-10-21;completo
+337;Karen Carvalho Silva;São Paulo;SP;2022-05-06;completo
+338;Gustavo Almeida Pereira;RECIFE;PE;2023-01-24;intermediario
+339;Quésia Santos Teixeira;São Paulo;SP;2022-04-03;intermediario
+340;Carla Araújo Carvalho;Florianópolis;SC;2024-08-05;intermediario
+341;Bruno Souza Araújo;São Paulo;SP;2021-11-25;intermediario
+342;Nelson Santos Santos;Vitória;ES;2021-03-27;completo
+343;Renato Cardoso Dias;Fortaleza;CE;2024-10-29;intermediario
+344;Simone Souza Moreira;Londrina;PR;2022-12-24;basico
+345;Marcos Lima Barbosa;Fortaleza;CE;2022-03-09;basico
+346;Marcos Dias Costa;Fortaleza;CE;2023-03-21;basico
+347;Xavier Cardoso Silva;Florianópolis ;SC;2023-07-01;basico
+348;Thiago Araújo Carvalho;Rio de Janeiro;RJ;2022-05-30;intermediario
+349;Bruno Oliveira Cardoso;Londrina;PR;2023-11-18;completo
+350;Renato Gomes Lopes;São Paulo;SP;2022-08-04;basico
+351;Fernanda Nunes Rocha;Porto Alegre;RS;2021-10-01;intermediario
+352;Gustavo Dias Lopes;São Paulo;SP;2023-04-14;basico
+353;Larissa Pereira Nunes;Londrina;PR;2022-05-07;intermediario
+354;Zeca Mendes Almeida;Londrina;PR;2021-01-06;intermediario
+355;Tatiane Araújo Carvalho;Belo Horizonte;MG;2024-05-03;intermediario
+356;Felipe Almeida Ramos;Curitiba;PR;2024-05-17;completo
+357;  Zeca Cardoso Machado ;Fortaleza;CE;2024-01-22;completo
+358;João Nunes Carvalho;Fortaleza;CE;2022-02-15;completo
+359;Simone Gomes Freitas;Uberlândia;MG;2023-02-25;completo
+360;Marcos Teixeira Lopes;Porto Alegre;RS;2021-07-27;intermediario
+361;Patrícia Almeida Barbosa;Florianópolis;SC;2022-08-16;intermediario
+362;Quésia Souza Rocha;São Paulo;SP;2022-09-11;intermediario
+363;Pedro Carvalho Oliveira;São Paulo;SP;2024-08-04;completo
+364;Rafael Rocha Oliveira;São Paulo;SP;2021-01-20;basico
+365;Wanessa Pereira Santos;Salvador;BA;2025-03-14;basico
+366;  Olívia Carvalho Machado ;Belo Horizonte;MG;2023-08-17;basico
+367;Carla Almeida Cardoso;Fortaleza;CE;2023-01-14;intermediario
+368;Isabela Ramos Cardoso;Salvador;BA;2024-07-14;intermediario
+369;Gustavo Lopes Oliveira;Rio de Janeiro;RJ;2024-06-07;basico
+370;Quésia Cardoso Silva;Brasília;DF;2022-06-26;intermediario
+371;Pedro Moreira Teixeira;Fortaleza;CE;2024-10-29;intermediario
+372;Olívia Freitas Nunes;Rio de Janeiro;RJ;2023-05-19;completo
+373;Bruno Costa Lopes;Niterói;RJ;2023-04-24;basico
+374;Ana Oliveira Almeida;Rio de Janeiro;RJ;2026-01-12;basico
+375;Larissa Moreira Santos;São Paulo ;SP;2025-09-23;intermediario
+376;Nelson Lopes Lima;São Paulo;SP;2025-11-29;intermediario
+377;Ursula Martins Teixeira;Florianópolis;SC;2021-11-17;completo
+378;Marcos Mendes Oliveira;Belo Horizonte;MG;2024-08-09;intermediario
+379;  Pedro Moreira Gomes ;Niterói;RJ;2024-02-17;completo
+380;Xavier Dias Carvalho;Recife;PE;2023-02-03;intermediario
+381;Diego Ramos Mendes;Curitiba;PR;2022-03-11;intermediario
+382;Rodrigo Ribeiro Ribeiro;Florianópolis;SC;2023-01-08;completo
+383;Lucas Silva Pereira;fortaleza;CE;2023-03-16;basico
+384;Karen Ramos Lima;Uberlândia;MG;2023-03-14;completo
+385;Rafael Barbosa Almeida;Niterói;RJ;2023-09-08;basico
+386;Fernanda Oliveira Freitas;Manaus;AM;2022-04-15;intermediario
+387;Marcos Ribeiro Teixeira;Recife;PE;2025-10-03;basico
+388;Pedro Ramos Silva;Vitória;ES;2024-09-12;intermediario
+389;Bruno Barbosa Lopes;São Paulo;SP;2022-12-01;completo
+390;Carla Teixeira Lopes;Goiânia;GO;2023-05-01;basico
+391;Rafael Freitas Cardoso;Porto Alegre;RS;2022-10-25;basico
+392;Henrique Freitas Moreira;São Paulo;SP;2021-12-15;intermediario
+393;Ana Rocha Nunes;Londrina;PR;2025-03-27;basico
+394;Renato Teixeira Martins;Salvador;BA;2021-02-14;intermediario
+395;Karen Pereira Oliveira;São Paulo;SP;2022-02-25;completo
+396;Wanessa Lopes Oliveira;Belo Horizonte;MG;2025-04-06;basico
+397;Yasmin Rocha Pereira;Goiânia;GO;2025-03-09;intermediario
+398;Henrique Ribeiro Moreira;Rio de Janeiro;RJ;2022-10-28;intermediario
+399;Karen Mendes Carvalho;Belo Horizonte;MG;2024-08-26;basico
+400;Diego Oliveira Gomes;Belo Horizonte;MG;2024-06-22;basico
+401;Olívia Cardoso Martins;Rio de Janeiro;RJ;2024-06-28;intermediario
+402;Felipe Lima Rocha;Florianópolis;SC;2023-11-19;intermediario
+403;Lucas Nunes Lopes;Fortaleza;CE;2024-05-18;completo
+404;Mariana Barbosa Mendes;São Paulo;SP;2021-07-22;intermediario
+405;Henrique Araújo Ribeiro;Manaus;AM;2023-05-13;intermediario
+406;Vitor Cardoso Santos;Brasília;DF;2023-05-23;completo
+407;Gabriela Silva Silva;Rio de Janeiro;RJ;2022-12-23;completo
+408;Bruno Moreira Machado;Goiânia;GO;2021-05-20;completo
+409;Olívia Machado Cardoso;São Paulo;SP;2022-11-17;basico
+410;Renato Cardoso Pereira;Manaus;AM;2023-03-11;completo
+411;Sabrina Barbosa Nunes;Salvador;BA;2022-11-06;completo
+412;Patrícia Oliveira Nunes;Porto Alegre;RS;2022-02-11;completo
+413;Simone Oliveira Gomes;São Paulo;SP;2022-05-29;intermediario
+414;Rodrigo Silva Pereira;Brasília;DF;2021-11-30;completo
+415;Renato Pereira Moreira;São Paulo;SP;2023-09-27;intermediario
+416;Rodrigo Araújo Araújo;Rio de Janeiro;RJ;2023-12-04;intermediario
+417;Pedro Carvalho Carvalho;São Paulo;SP;2024-02-01;intermediario
+418;Thiago Machado Ramos;Fortaleza;CE;2021-03-16;intermediario
+419;Tatiane Oliveira Ribeiro;Campinas;SP;2025-08-31;completo
+420;Marcos Barbosa Almeida;Brasília;DF;2025-08-26;basico
+421;Karen Oliveira Almeida;Salvador;BA;2024-01-16;intermediario
+422;Olívia Gomes Barbosa;São Paulo;SP;2023-07-11;intermediario
+423;João Lima Machado;São Paulo;SP;2024-10-03;intermediario
+424;Olívia Costa Dias;São Paulo;SP;2021-11-13;intermediario
+425;Sabrina Rocha Lima;Porto Alegre;RS;2024-12-13;completo
+426;Zeca Pereira Mendes;Fortaleza;CE;2024-05-14;completo
+427;Olívia Gomes Carvalho;Rio de Janeiro;RJ;2024-07-18;intermediario
+428;Olívia Nunes Araújo;Goiânia;GO;2022-09-17;basico
+429;Eduarda Rocha Costa;São Paulo;SP;2024-05-18;intermediario
+430;Diego Mendes Ribeiro;Fortaleza;CE;2021-04-26;completo
+431;Ursula Pereira Almeida;Florianópolis;SC;2024-12-17;intermediario
+432;Nelson Santos Ramos;Fortaleza;CE;2021-03-02;completo
+433;Karen Rocha Rocha;Salvador ;BA;2023-09-30;completo
+434;Pedro Rocha Rocha;Goiânia;GO;2025-07-17;intermediario
+435;Carla Nunes Oliveira;São Paulo;SP;2021-12-01;intermediario
+436;Pedro Carvalho Martins;Campinas;SP;2025-06-14;intermediario
+437;Carla Moreira Gomes;São Paulo;SP;2023-07-22;intermediario
+438;Carla Silva Barbosa;Uberlândia;MG;2024-01-24;basico
+439;Xavier Barbosa Cardoso;Recife;PE;2025-05-11;basico
+440;Marcos Freitas Ramos;Porto Alegre;RS;2021-04-18;basico
+441;Tatiane Teixeira Gomes;Goiânia;GO;2023-10-28;intermediario
+442;Rafael Dias Pereira;São Paulo;SP;2022-05-28;basico
+443;Xavier Rocha Barbosa;Recife;PE;2024-03-30;intermediario
+444;Simone Moreira Lopes;Campinas;SP;2021-02-13;intermediario
+445;Larissa Mendes Ribeiro;Rio de Janeiro;RJ;2022-12-14;intermediario
+446;Gabriela Ribeiro Moreira;Salvador;BA;2023-05-25;completo
+447;Tatiane Machado Moreira;Manaus;AM;2021-09-21;intermediario
+448;Xavier Lopes Moreira;Porto Alegre;RS;2023-04-24;basico
+449;Eduarda Araújo Almeida;São Paulo;SP;2023-01-02;completo
+450;Wanessa Dias Ribeiro;Porto Alegre;RS;2023-11-22;completo
+451;Karen Oliveira Ribeiro;São Paulo;SP;2024-09-04;intermediario
+452;Renato Nunes Lopes;Brasília;DF;2023-12-05;completo
+453;Fernanda Freitas Pereira;Salvador;BA;2025-02-06;basico
+454;Lucas Souza Oliveira;São Paulo;SP;2024-08-05;completo
+455;Isabela Ribeiro Silva;São Paulo;SP;2023-12-02;basico
+456;Simone Barbosa Nunes;Campinas;SP;2023-08-26;intermediario
+457;Wanessa Ramos Santos;Vitória;ES;2023-09-07;basico
+458;Lucas Ribeiro Barbosa;Belo Horizonte;MG;2022-06-03;completo
+459;Sabrina Teixeira Rocha;Fortaleza;CE;2021-03-08;basico
+460;Isabela Rocha Ramos;Porto Alegre;RS;2024-07-04;basico
+461;Ursula Rocha Pereira;Londrina;PR;2024-09-11;basico
+462;Ana Lima Silva;São Paulo;SP;2024-10-29;intermediario
+463;Pedro Machado Martins;Florianópolis;SC;2025-09-28;basico
+464;Wanessa Freitas Teixeira;Rio de Janeiro;RJ;2022-12-12;intermediario
+465;Wanessa Teixeira Ribeiro;Londrina;PR;2023-11-09;intermediario
+466;Olívia Carvalho Teixeira;Salvador;BA;2023-12-20;completo
+467;Olívia Lopes Pereira;Porto Alegre;RS;2021-06-07;basico
+468;Gabriela Moreira Teixeira;Florianópolis;SC;2025-03-27;completo
+469;Xavier Ribeiro Silva;São Paulo;SP;2022-01-30;intermediario
+470;Lucas Martins Gomes;Curitiba;PR;2023-03-05;basico
+471;Fernanda Freitas Teixeira;Belo Horizonte;MG;2021-12-14;basico
+472;Ana Santos Gomes;Belo Horizonte;MG;2021-10-19;basico
+473;Vitor Moreira Ribeiro;São Paulo;SP;2021-10-14;intermediario
+474;Diego Almeida Teixeira;São Paulo;SP;2024-05-09;basico
+475;Larissa Lopes Rocha;Rio de Janeiro;RJ;2024-08-03;completo
+476;Diego Ramos Santos;Rio de Janeiro;RJ;2025-10-18;intermediario
+477;João Ramos Araújo;Belo Horizonte;MG;2024-11-28;basico
+478;Gabriela Araújo Souza;Porto Alegre;RS;2023-04-04;intermediario
+479;Lucas Lopes Ribeiro;Porto Alegre;RS;2022-05-02;basico
+480;Rodrigo Barbosa Nunes;Belo Horizonte;MG;2022-03-19;basico
+481;Yasmin Barbosa Silva;Belo Horizonte;MG;2024-07-19;intermediario
+482;Fernanda Martins Nunes;Campinas;SP;2022-08-12;basico
+483;Thiago Nunes Almeida;Londrina;PR;2025-03-21;basico
+484;Simone Lima Nunes;Rio de Janeiro;RJ;2025-01-13;completo
+485;Ursula Araújo Silva;São Paulo;SP;2024-10-10;intermediario
+486;Nelson Souza Araújo;Belo Horizonte;MG;2023-12-15;completo
+487;Yasmin Barbosa Cardoso;Belo Horizonte;MG;2023-11-05;basico
+488;Mariana Ribeiro Martins;Campinas;SP;2025-03-06;completo
+489;Isabela Mendes Mendes;Londrina;PR;2022-08-17;intermediario
+490;Olívia Teixeira Silva;Londrina;PR;2026-03-15;basico
+491;Felipe Ribeiro Carvalho;Salvador;BA;2025-11-28;completo
+492;Isabela Araújo Teixeira;Porto Alegre;RS;2021-01-13;basico
+493;Pedro Martins Souza;Porto Alegre;RS;2021-11-20;intermediario
+494;João Mendes Mendes;Rio de Janeiro;RJ;2023-07-26;completo
+495;Diego Silva Mendes;Fortaleza;CE;2025-01-06;intermediario
+496;Gabriela Rocha Mendes;Curitiba;PR;2021-11-10;intermediario
+497;Patrícia Barbosa Carvalho;Belo Horizonte;MG;2024-09-24;intermediario
+498;Patrícia Moreira Mendes;Porto Alegre;RS;2022-05-09;basico
+499;Rafael Lopes Teixeira;Niterói;RJ;2023-09-08;completo
+500;Carla Ribeiro Teixeira;Curitiba;PR;2023-05-30;basico
+501;Eduarda Moreira Almeida;Recife;PE;2022-02-09;basico
+502;Henrique Barbosa Lopes;Brasília;DF;2023-10-29;basico
+503;Rodrigo Gomes Silva;Florianópolis;SC;2022-07-12;completo
+504;Rodrigo Machado Dias;Uberlândia;MG;2021-10-11;completo
+505;Vitor Barbosa Silva;Curitiba;PR;2021-02-19;intermediario
+506;Felipe Santos Machado;Fortaleza;CE;2024-04-11;completo
+507;Bruno Barbosa Carvalho;Rio de Janeiro;RJ;2023-07-06;basico
+508;Ana Machado Silva;Goiânia;GO;2023-09-04;completo
+509;Simone Teixeira Teixeira;Uberlândia;MG;2021-10-21;basico
+510;Felipe Machado Rocha;Sao Paulo;SP;2022-12-22;intermediario
+511;Olívia Moreira Almeida;São Paulo;SP;2023-07-22;basico
+512;João Ribeiro Rocha;Goiânia;GO;2022-06-07;completo
+513;Vitor Costa Costa;São Paulo;SP;2025-08-21;completo
+514;Gustavo Araújo Freitas;Rio de Janeiro;RJ;2024-02-09;intermediario
+515;Lucas Ribeiro Ribeiro;Rio de Janeiro;RJ;2023-02-19;basico
+516;Sabrina Teixeira Araújo;São Paulo;SP;2023-10-15;basico
+517;Karen Ramos Rocha;Rio de Janeiro;RJ;2025-04-18;intermediario
+518;Nelson Silva Rocha;Recife;PE;2025-05-16;intermediario
+519;Vitor Lopes Lima;São Paulo;SP;2025-02-17;basico
+520;Felipe Ramos Barbosa;Goiânia;GO;2021-09-09;intermediario
+521;Ana Oliveira Martins;Brasília;DF;2021-12-26;intermediario
+522;Vitor Costa Carvalho;Niterói;RJ;2021-08-27;completo
+523;Zeca Ramos Araújo;São Paulo ;SP;2024-02-05;intermediario
+524;Olívia Carvalho Santos;Porto Alegre;RS;2024-12-09;intermediario
+525;Bruno Mendes Silva;São Paulo;SP;2022-08-17;intermediario
+526;Renato Costa Moreira;Niterói;RJ;2022-08-11;basico
+527;Gustavo Cardoso Cardoso;Vitória;ES;2022-07-09;intermediario
+528;João Rocha Nunes;Manaus;AM;2021-09-27;completo
+529;Olívia Silva Machado;Fortaleza;CE;2026-01-03;basico
+530;Gabriela Ramos Lopes;Rio de Janeiro;RJ;2022-11-24;intermediario
+531;Ana Cardoso Dias;Salvador;BA;2024-11-13;completo
+532;Isabela Mendes Oliveira;Salvador;BA;2026-01-15;intermediario
+533;Isabela Lopes Cardoso;Belo Horizonte;MG;2025-08-23;intermediario
+534;Diego Santos Costa;Porto Alegre;RS;2021-08-03;intermediario
+535;Carla Pereira Rocha;São Paulo;SP;2023-01-18;intermediario
+536;Ana Ribeiro Ribeiro;Campinas;SP;2023-10-13;basico
+537;Gustavo Ramos Freitas;Curitiba;PR;2025-03-25;completo
+538;Lucas Barbosa Araújo;São Paulo;SP;2023-06-08;completo
+539;Tatiane Cardoso Machado;São Paulo;SP;2021-12-02;basico
+540;Thiago Machado Cardoso;Goiânia;GO;2022-11-24;basico
+541;Zeca Nunes Almeida;Manaus;AM;2021-01-16;intermediario
+542;Vitor Almeida Nunes;Curitiba;PR;2023-12-13;intermediario
+543;Isabela Teixeira Rocha;Goiânia;GO;2024-07-11;intermediario
+544;Yasmin Lima Teixeira;Manaus;AM;2023-02-25;intermediario
+545;Renato Santos Almeida;São Paulo;SP;2024-11-21;intermediario
+546;Xavier Freitas Cardoso;Belo Horizonte;MG;2022-01-23;intermediario
+547;Quésia Ribeiro Machado;Belo Horizonte;MG;2024-09-18;basico
+548;Tatiane Machado Ribeiro;São Paulo;SP;2022-10-17;basico
+549;Pedro Costa Lopes;Recife;PE;2022-05-25;intermediario
+550;Tatiane Pereira Costa;Belo Horizonte;MG;2022-04-17;completo
+551;Thiago Gomes Martins;Belo Horizonte;MG;2024-06-29;intermediario
+552;Mariana Nunes Machado;São Paulo;SP;2023-07-11;intermediario
+553;Fernanda Martins Mendes;Campinas;SP;2023-03-16;completo
+554;Yasmin Pereira Teixeira;Brasília;DF;2024-03-12;intermediario
+555;Mariana Dias Cardoso;São Paulo;SP;2022-11-15;intermediario
+556;  Gustavo Lopes Mendes ;Campinas;SP;2023-03-26;basico
+557;Rafael Gomes Martins;Rio de Janeiro;RJ;2025-06-02;intermediario
+558;Gustavo Lima Barbosa;Uberlândia;MG;2021-10-24;intermediario
+559;Xavier Silva Dias;Londrina;PR;2022-01-19;completo
+560;João Ribeiro Dias;Uberlândia;MG;2025-05-27;intermediario
+561;Ana Santos Martins;São Paulo;SP;2024-10-18;intermediario
+562;Ursula Oliveira Carvalho;Rio de Janeiro;RJ;2022-08-30;basico
+563;Karen Barbosa Ribeiro;Goiânia;GO;2022-05-14;completo
+564;Ana Barbosa Freitas;Porto Alegre;RS;2022-05-08;basico
+565;Ursula Carvalho Araújo;Porto Alegre;RS;2024-11-23;intermediario
+566;Eduarda Lima Gomes;Salvador;BA;2022-10-02;intermediario
+567;Ursula Araújo Ramos;Fortaleza;CE;2022-01-26;basico
+568;Wanessa Silva Barbosa;São Paulo;SP;2024-12-18;intermediario
+569;Ursula Souza Carvalho;Niterói;RJ;2021-09-11;basico
+570;Tatiane Almeida Martins;Curitiba;PR;2022-12-25;intermediario
+571;Henrique Souza Ribeiro;Rio de Janeiro;RJ;2025-05-03;completo
+572;Patrícia Ramos Nunes;Goiânia;GO;2024-02-24;intermediario
+573;Simone Nunes Nunes;Uberlândia;MG;2026-07-13;completo
+574;Olívia Souza Gomes;Fortaleza;CE;2023-01-15;basico
+575;Tatiane Barbosa Teixeira;Brasília;DF;2023-02-04;intermediario
+576;Bruno Lima Ribeiro;Uberlândia;MG;2022-09-20;completo
+577;Mariana Ramos Martins;Brasília;DF;2024-01-19;completo
+578;Xavier Nunes Gomes;Londrina;PR;2023-07-22;intermediario
+579;Gustavo Lima Silva;Goiânia;GO;2024-01-21;intermediario
+580;Marcos Nunes Costa;Rio de Janeiro;RJ;2022-01-26;completo
+581;Tatiane Pereira Costa;Uberlândia;MG;2024-04-16;completo
+582;Felipe Pereira Cardoso;Curitiba;PR;2024-10-03;intermediario
+583;Yasmin Nunes Freitas;São Paulo;SP;2023-07-20;basico
+584;Carla Dias Oliveira;Belo Horizonte;MG;2022-05-11;basico
+585;Gustavo Dias Cardoso;Florianópolis;SC;2025-08-27;intermediario
+586;Thiago Carvalho Moreira;Porto Alegre;RS;2024-12-04;intermediario
+587;Simone Pereira Freitas;São Paulo;SP;2024-05-01;basico
+588;Zeca Oliveira Lopes;Rio de Janeiro;RJ;2021-07-11;basico
+589;Gabriela Dias Santos;Campinas;SP;2023-08-27;intermediario
+590;Gabriela Nunes Nunes;São Paulo;SP;2024-04-22;intermediario
+591;Yasmin Almeida Mendes;Florianópolis;SC;2022-05-28;intermediario
+592;Bruno Freitas Ribeiro;Belo Horizonte;MG;2022-05-28;intermediario
+593;Vitor Machado Costa;Rio de Janeiro;RJ;2024-08-22;basico
+594;Olívia Mendes Freitas;Porto Alegre;RS;2023-07-20;completo
+595;Isabela Araújo Almeida;São Paulo;SP;2022-03-04;intermediario
+596;Sabrina Carvalho Silva;Rio de Janeiro;RJ;2022-12-30;basico
+597;Fernanda Dias Martins;Salvador;BA;2021-07-25;intermediario
+598;Diego Souza Martins;Porto Alegre;RS;2023-08-20;intermediario
+599;Wanessa Costa Cardoso;Manaus;AM;2026-04-27;intermediario
+600;Nelson Silva Barbosa;Porto Alegre;RS;2023-09-18;intermediario
+601;Gabriela Silva Santos;Uberlândia;MG;2024-02-29;intermediario
+602;  João Araújo Ramos ;Recife;PE;2023-03-11;intermediario
+603;Henrique Souza Pereira;Brasília;DF;2021-11-18;basico
+604;Lucas Lima Almeida;Recife;PE;2023-02-08;intermediario
+605;Gustavo Carvalho Dias;Vitória;ES;2023-01-14;basico
+606;Xavier Santos Costa;Fortaleza;CE;2025-03-19;intermediario
+607;Olívia Martins Silva;Brasília;DF;2022-05-31;intermediario
+608;Wanessa Ribeiro Almeida;São Paulo;SP;2024-10-27;intermediario
+609;Vitor Lopes Freitas;Recife;PE;2022-04-20;basico
+610;Larissa Gomes Oliveira;Belo Horizonte;MG;2024-04-09;intermediario
+611;Henrique Almeida Ribeiro;Curitiba;PR;2021-08-22;intermediario
+612;Henrique Santos Pereira;Salvador;BA;2024-03-19;intermediario
+613;Xavier Araújo Silva;Vitória;ES;2022-06-04;intermediario
+614;  Thiago Freitas Gomes ;Manaus;AM;2021-04-21;basico
+615;Lucas Costa Carvalho;Rio de Janeiro;RJ;2022-02-02;intermediario
+616;João Lopes Ramos;Recife;PE;2023-10-31;intermediario
+617;Mariana Lopes Freitas;Recife;PE;2023-10-05;intermediario
+618;Carla Araújo Nunes;Rio de Janeiro;RJ;2021-05-09;basico
+619;Olívia Martins Araújo;São Paulo;SP;2024-01-02;completo
+620;Yasmin Ribeiro Rocha;São Paulo;SP;2023-01-05;completo
+621;Isabela Machado Oliveira;Fortaleza;CE;2022-02-25;completo
+622;Carla Silva Almeida;Uberlândia;MG;2022-05-14;basico
+623;Vitor Ramos Martins;Manaus;AM;2023-11-15;intermediario
+624;Gabriela Carvalho Santos;Belo Horizonte;MG;2023-01-08;basico
+625;Quésia Cardoso Silva;Vitória;ES;2022-03-23;completo
+626;Patrícia Lima Nunes;Belo Horizonte;MG;2022-08-13;intermediario
+627;Renato Teixeira Nunes;Fortaleza;CE;2022-02-05;basico
+628;Yasmin Pereira Santos;São Paulo;SP;2022-07-05;intermediario
+629;Nelson Dias Dias;Curitiba;PR;2021-06-10;completo
+630;Patrícia Ribeiro Freitas;Fortaleza;CE;2021-05-13;completo
+631;Pedro Costa Cardoso;Florianópolis;SC;2022-03-21;intermediario
+632;  Eduarda Gomes Teixeira ;Goiânia;GO;2024-06-28;intermediario
+633;Marcos Costa Pereira;São Paulo;SP;2023-03-22;completo
+634;Bruno Oliveira Mendes;Niterói;RJ;2023-12-02;completo
+635;Patrícia Araújo Rocha;São Paulo;SP;2023-02-08;completo
+636;Lucas Pereira Silva;São Paulo;SP;2023-09-27;intermediario
+637;Xavier Silva Oliveira;Salvador;BA;2022-03-15;intermediario
+638;Patrícia Rocha Araújo;Recife;PE;2022-03-12;completo
+639;Henrique Santos Martins;Fortaleza;CE;2023-02-14;basico
+640;Mariana Barbosa Pereira;Brasília;DF;2025-11-09;intermediario
+641;Isabela Oliveira Gomes;Recife;PE;2021-11-30;basico
+642;João Lima Barbosa;Fortaleza;CE;2022-06-07;intermediario
+643;Rafael Lima Moreira;São Paulo;SP;2022-07-09;completo
+644;Mariana Almeida Martins;Campinas;SP;2025-12-29;basico
+645;Eduarda Gomes Rocha;Porto Alegre;RS;2023-05-18;intermediario
+646;Eduarda Rocha Silva;Brasília;DF;2023-03-23;basico
+647;Vitor Silva Pereira;São Paulo;SP;2022-06-28;completo
+648;Mariana Dias Moreira;Curitiba;PR;2024-05-06;completo
+649;Quésia Santos Carvalho;Salvador;BA;2023-04-11;intermediario
+650;Patrícia Oliveira Moreira;São Paulo;SP;2025-05-10;intermediario
+651;Nelson Silva Moreira;Belo Horizonte;MG;2023-07-24;basico
+652;Ana Carvalho Pereira;Brasília;DF;2023-03-04;completo
+653;Ursula Souza Oliveira;Salvador;BA;2022-02-19;intermediario
+654;Sabrina Ramos Silva;Rio de Janeiro;RJ;2025-01-29;basico
+655;Quésia Mendes Ribeiro;Brasília;DF;2025-10-18;completo
+656;Rafael Mendes Cardoso;Rio de Janeiro;RJ;2023-04-16;basico
+657;Karen Cardoso Nunes;Brasília;DF;2025-06-10;intermediario
+658;Rafael Martins Lopes;Rio de Janeiro;RJ;2026-05-31;basico
+659;Tatiane Ramos Nunes;Londrina;PR;2025-09-09;intermediario
+660;Mariana Oliveira Santos;Belo Horizonte;MG;2021-09-06;basico
+661;Gustavo Carvalho Oliveira;Rio de Janeiro;RJ;2025-07-11;basico
+662;Henrique Silva Barbosa;Brasília;DF;2021-06-09;intermediario
+663;Ursula Carvalho Cardoso;Campinas;SP;2021-08-17;completo
+664;Quésia Lopes Teixeira;São Paulo;SP;2024-12-12;basico
+665;Carla Costa Cardoso;Rio de Janeiro;RJ;2022-04-05;intermediario
+666;Sabrina Cardoso Almeida;Recife;PE;2022-02-10;intermediario
+667;Bruno Teixeira Teixeira;Fortaleza;CE;2025-03-09;completo
+668;Wanessa Gomes Silva;Manaus;AM;2021-07-27;basico
+669;Zeca Nunes Nunes;Rio de Janeiro;RJ;2025-06-10;intermediario
+670;Felipe Cardoso Cardoso;Belo Horizonte;MG;2024-05-09;completo
+671;Tatiane Rocha Cardoso;São Paulo;SP;2026-02-18;intermediario
+672;Olívia Moreira Moreira;Londrina;PR;2025-07-27;intermediario
+673;Patrícia Freitas Silva;Manaus;AM;2024-09-30;completo
+674;Patrícia Teixeira Barbosa;Salvador;BA;2023-10-24;intermediario
+675;Sabrina Cardoso Martins;Porto Alegre;RS;2022-04-14;intermediario
+676;Olívia Mendes Teixeira;Belo Horizonte;MG;2023-08-17;intermediario
+677;Henrique Mendes Almeida;Florianópolis;SC;2026-03-20;completo
+678;  Eduarda Freitas Lima ;Uberlândia;MG;2024-08-14;completo
+679;Henrique Costa Araújo;São Paulo;SP;2025-08-19;intermediario
+680;Felipe Santos Carvalho;Niterói;RJ;2024-06-23;intermediario
+681;Henrique Pereira Machado;São Paulo;SP;2023-02-09;intermediario
+682;Ursula Silva Oliveira;Campinas;SP;2022-09-20;basico
+683;Renato Costa Santos;São Paulo;SP;2023-04-24;basico
+684;Xavier Mendes Carvalho;Belo Horizonte;MG;2022-08-19;basico
+685;Marcos Gomes Oliveira;Porto Alegre;RS;2024-11-16;basico
+686;  Patrícia Machado Ramos ;Rio de Janeiro;RJ;2021-02-02;intermediario
+687;Diego Rocha Dias;Belo Horizonte;MG;2024-03-23;basico
+688;Carla Lopes Oliveira;Vitória;ES;2023-03-19;basico
+689;João Ramos Barbosa;Recife;PE;2025-11-27;intermediario
+690;Xavier Araújo Cardoso;Curitiba;PR;2023-05-06;basico
+691;Carla Nunes Souza;Rio de Janeiro;RJ;2024-08-30;basico
+692;Gabriela Araújo Martins;Brasília;DF;2024-01-21;basico
+693;Felipe Teixeira Ribeiro;Campinas;SP;2023-07-15;basico
+694;Tatiane Silva Lima;Rio de Janeiro;RJ;2023-08-08;intermediario
+695;Karen Rocha Gomes;Brasília;DF;2022-01-07;completo
+696;Felipe Rocha Lopes;Curitiba;PR;2021-10-12;completo
+697;Eduarda Costa Martins;Recife;PE;2023-06-30;completo
+698;Zeca Santos Lima;Londrina;PR;2022-12-28;intermediario
+699;Isabela Dias Oliveira;Porto Alegre;RS;2023-05-05;completo
+700;Xavier Gomes Almeida;Rio de Janeiro;RJ;2023-05-06;intermediario
+701;Tatiane Mendes Mendes;Rio de Janeiro;RJ;2025-03-15;intermediario
+702;Tatiane Lima Freitas;Rio de Janeiro;RJ;2024-04-23;intermediario
+703;Gabriela Almeida Barbosa;São Paulo;SP;2021-07-05;intermediario
+704;Marcos Rocha Barbosa;Brasília;DF;2022-05-26;intermediario
+705;Nelson Rocha Martins;Rio de Janeiro;RJ;2024-05-19;basico
+706;Quésia Rocha Dias;Curitiba;PR;2023-06-04;completo
+707;Lucas Santos Ribeiro;Fortaleza;CE;2021-02-12;basico
+708;Olívia Pereira Pereira;Fortaleza;CE;2023-07-19;intermediario
+709;Gustavo Ribeiro Cardoso;Belo Horizonte;MG;2024-01-12;completo
+710;Eduarda Ramos Lima;Uberlândia;MG;2024-09-29;intermediario
+711;Nelson Teixeira Lima;Manaus;AM;2024-10-28;basico
+712;Thiago Teixeira Silva;Salvador;BA;2024-03-05;intermediario
+713;Ana Teixeira Costa;Goiânia;GO;2021-01-17;intermediario
+714;Rodrigo Lopes Machado;Brasília;DF;2025-04-07;completo
+715;Larissa Mendes Carvalho;Fortaleza;CE;2021-06-03;intermediario
+716;Larissa Almeida Rocha;Campinas;SP;2021-08-03;intermediario
+717;Ana Ramos Rocha;Curitiba;PR;2024-10-29;intermediario
+718;Gustavo Almeida Ribeiro;São Paulo;SP;2024-07-03;intermediario
+719;Sabrina Freitas Barbosa;porto alegre;RS;2021-04-11;intermediario
+720;Patrícia Lima Teixeira;Vitória;ES;2022-12-24;basico
+721;Zeca Machado Souza;Curitiba;PR;2024-09-11;basico
+722;Nelson Oliveira Gomes;Belo Horizonte;MG;2024-01-22;basico
+723;Marcos Nunes Cardoso;São Paulo;SP;2023-10-18;intermediario
+724;  Zeca Ramos Freitas ;Vitória;ES;2022-01-23;completo
+725;Ursula Freitas Souza;São Paulo;SP;2024-05-22;intermediario
+726;Zeca Barbosa Lopes;São Paulo;SP;2024-04-25;intermediario
+727;Rafael Pereira Cardoso;Rio de Janeiro;RJ;2026-01-10;completo
+728;Gustavo Silva Souza;São Paulo;SP;2021-10-20;basico
+729;Xavier Barbosa Barbosa;Belo Horizonte;MG;2023-01-17;basico
+730;Diego Rocha Rocha;Curitiba;PR;2023-09-26;completo
+731;Simone Carvalho Almeida;Rio de Janeiro;RJ;2023-06-16;completo
+732;Carla Rocha Nunes;São Paulo;SP;2025-04-02;intermediario
+733;João Cardoso Lopes;São Paulo;SP;2022-12-18;basico
+734;Gabriela Rocha Moreira;Niterói;RJ;2023-04-09;completo
+735;Ana Pereira Carvalho;São Paulo;SP;2022-07-12;completo
+736;Eduarda Almeida Santos;Salvador;BA;2025-09-28;intermediario
+737;Rodrigo Rocha Almeida;Campinas;SP;2023-08-08;basico
+738;Patrícia Silva Rocha;Rio de Janeiro;RJ;2022-01-02;intermediario
+739;Xavier Mendes Lima;Belo Horizonte;MG;2023-11-05;completo
+740;Ursula Teixeira Teixeira;Belo Horizonte;MG;2021-09-14;completo
+741;Gabriela Ramos Costa;São Paulo;SP;2024-07-22;intermediario
+742;Nelson Pereira Santos;São Paulo;SP;2023-10-26;intermediario
+743;Isabela Santos Cardoso;Brasília;DF;2024-05-18;intermediario
+744;Ursula Carvalho Barbosa;São Paulo;SP;2022-01-25;intermediario
+745;Vitor Pereira Ribeiro;Curitiba;PR;2023-01-12;intermediario
+746;Tatiane Silva Lopes;Uberlândia;MG;2024-05-21;basico
+747;Gustavo Costa Almeida;Rio de Janeiro;RJ;2021-10-31;basico
+748;Henrique Rocha Lima;Belo Horizonte;MG;2022-10-06;completo
+749;Patrícia Carvalho Ramos;Fortaleza;CE;2021-08-07;basico
+750;Simone Gomes Rocha;Goiânia;GO;2023-12-21;basico
+751;Ana Souza Araújo;Rio de Janeiro;RJ;2024-08-08;completo
+752;Quésia Carvalho Oliveira;Rio de Janeiro;RJ;2021-02-21;intermediario
+753;Simone Gomes Martins;Rio de Janeiro;RJ;2023-08-04;basico
+754;Olívia Araújo Nunes;Uberlândia;MG;2021-08-11;intermediario
+755;Marcos Barbosa Pereira;Salvador;BA;2024-07-30;completo
+756;Tatiane Ribeiro Silva;Campinas;SP;2021-04-25;intermediario
+757;Bruno Teixeira Carvalho;Rio de Janeiro;RJ;2022-12-12;intermediario
+758;Ana Mendes Ribeiro;Florianópolis;SC;2024-11-17;intermediario
+759;Larissa Freitas Souza;São Paulo;SP;2023-08-24;basico
+760;Yasmin Dias Pereira;Belo Horizonte;MG;2022-07-08;intermediario
+761;Mariana Araújo Santos;Salvador;BA;2021-06-20;basico
+762;Zeca Costa Lopes;São Paulo;SP;2022-12-05;intermediario
+763;Renato Dias Oliveira;São Paulo;SP;2023-09-22;basico
+764;Ana Santos Araújo;São Paulo;SP;2023-03-24;basico
+765;Patrícia Santos Moreira;Florianópolis;SC;2022-02-07;basico
+766;Bruno Costa Rocha;São Paulo;SP;2022-09-01;completo
+767;Renato Teixeira Barbosa;Campinas;SP;2022-06-07;basico
+768;Bruno Ribeiro Teixeira;São Paulo;SP;2022-08-13;basico
+769;Carla Moreira Moreira;São Paulo;SP;2022-05-23;basico
+770;Marcos Lima Costa;Porto Alegre;RS;2021-04-23;intermediario
+771;Gabriela Carvalho Barbosa;Rio de Janeiro;RJ;2025-04-01;intermediario
+772;Eduarda Rocha Lima;Londrina;PR;2022-11-12;completo
+773;Thiago Ribeiro Lopes;Londrina;PR;2022-02-28;intermediario
+774;Lucas Freitas Pereira;Goiânia;GO;2022-10-03;intermediario
+775;Carla Pereira Gomes;São Paulo;SP;2022-05-14;intermediario
+776;Rodrigo Pereira Teixeira;Brasília;DF;2021-07-25;basico
+777;Yasmin Almeida Almeida;Porto Alegre;RS;2021-07-06;completo
+778;Gustavo Moreira Lima;São Paulo;SP;2021-08-11;completo
+779;  Rodrigo Gomes Souza ;Fortaleza;CE;2022-06-06;basico
+780;Renato Freitas Martins;Brasília;DF;2022-12-18;intermediario
+781;Yasmin Lima Freitas;Rio de Janeiro;RJ;2023-10-21;basico
+782;Mariana Costa Araújo;Florianópolis;SC;2022-10-29;intermediario
+783;João Dias Cardoso;Belo Horizonte;MG;2022-05-01;completo
+784;Olívia Teixeira Gomes;Porto Alegre;RS;2022-06-01;completo
+785;Gustavo Costa Moreira;Manaus;AM;2022-11-15;intermediario
+786;Sabrina Lopes Lima;Niterói;RJ;2022-02-16;intermediario
+787;Gabriela Freitas Machado;Goiânia;GO;2022-09-16;intermediario
+788;Marcos Martins Gomes;Rio de Janeiro;RJ;2024-08-08;basico
+789;Xavier Cardoso Costa;Fortaleza;CE;2023-08-05;intermediario
+790;Ana Souza Almeida;Porto Alegre;RS;2023-07-09;intermediario
+791;Xavier Martins Dias;Campinas;SP;2022-04-02;completo
+792;Quésia Costa Cardoso;Belo Horizonte;MG;2023-09-02;completo
+793;Zeca Ramos Mendes;Rio de Janeiro;RJ;2024-12-18;basico
+794;Nelson Moreira Almeida;São Paulo;SP;2025-08-05;basico
+795;Tatiane Dias Mendes;São Paulo;SP;2024-01-14;basico
+796;João Silva Santos;Rio de Janeiro;RJ;2022-02-07;basico
+797;Sabrina Ramos Dias;São Paulo;SP;2023-10-02;intermediario
+798;Renato Martins Lopes;São Paulo;SP;2023-01-30;completo
+799;Fernanda Lima Freitas;Recife;PE;2026-03-07;intermediario
+800;Ana Rocha Gomes;Salvador;BA;2023-09-16;intermediario
+801;  Karen Lopes Nunes ;Recife;PE;2021-11-14;intermediario
+802;Eduarda Santos Oliveira;Rio de Janeiro;RJ;2025-03-19;intermediario
+803;Karen Souza Costa;Brasília;DF;2024-01-06;completo
+804;Marcos Freitas Teixeira;Londrina;PR;2022-12-03;intermediario
+805;Rafael Moreira Lopes;São Paulo;SP;2022-07-03;intermediario
+806;Bruno Machado Cardoso;São Paulo;SP;2021-08-30;completo
+807;Nelson Martins Gomes;Salvador;BA;2023-09-03;intermediario
+808;Felipe Lima Ribeiro;São Paulo;SP;2024-08-02;basico
+809;Ana Araújo Martins;Curitiba;PR;2023-04-27;intermediario
+810;Lucas Pereira Ramos;Manaus;AM;2025-06-10;intermediario
+811;Xavier Martins Cardoso;São Paulo;SP;2023-10-13;intermediario
+812;Nelson Lima Nunes;São Paulo;SP;2024-12-27;completo
+813;Marcos Nunes Rocha;Manaus;AM;2021-10-25;intermediario
+814;Ana Dias Dias;Londrina;PR;2022-07-17;intermediario
+815;Olívia Costa Ramos;São Paulo;SP;2023-10-07;completo
+816;Nelson Costa Moreira;Brasília;DF;2022-01-29;intermediario
+817;Quésia Barbosa Nunes;Brasília;DF;2023-05-03;intermediario
+818;Mariana Santos Pereira;Curitiba;PR;2021-07-26;basico
+819;Fernanda Araújo Gomes;Porto Alegre;RS;2024-05-12;intermediario
+820;Lucas Cardoso Machado;Rio de Janeiro;RJ;2021-05-13;intermediario
+821;Marcos Barbosa Martins;São Paulo;SP;2024-02-12;basico
+822;Tatiane Freitas Carvalho;Porto Alegre;RS;2021-08-12;intermediario
+823;Gustavo Mendes Freitas;Rio de Janeiro;RJ;2022-04-22;basico
+824;Bruno Santos Ribeiro;Salvador;BA;2023-10-19;basico
+825;  Marcos Souza Oliveira ;Goiânia;GO;2025-09-26;intermediario
+826;Bruno Pereira Machado;São Paulo;SP;2023-05-13;basico
+827;Zeca Moreira Ribeiro;Porto Alegre;RS;2022-01-14;intermediario
+828;Vitor Teixeira Barbosa;Campinas;SP;2024-07-29;intermediario
+829;Simone Rocha Almeida;Brasília;DF;2024-02-26;intermediario
+830;Wanessa Lopes Mendes;Rio de Janeiro;RJ;2021-10-15;basico
+831;Rafael Rocha Ramos;Porto Alegre;RS;2022-05-24;intermediario
+832;Marcos Araújo Ribeiro;Curitiba;PR;2023-04-26;basico
+833;Rodrigo Ramos Souza;Belo Horizonte;MG;2024-06-20;intermediario
+834;Bruno Oliveira Carvalho;Salvador;BA;2021-05-25;intermediario
+835;Felipe Machado Machado;Recife;PE;2025-03-18;intermediario
+836;Gabriela Mendes Santos;Londrina;PR;2021-08-14;intermediario
+837;Patrícia Carvalho Souza;Recife;PE;2025-01-03;completo
+838;Olívia Mendes Lopes;Manaus;AM;2024-10-25;basico
+839;Eduarda Mendes Ribeiro;Belo Horizonte;MG;2025-02-27;completo
+840;Quésia Oliveira Ramos;Curitiba;PR;2021-04-18;completo
+841;Patrícia Nunes Cardoso;São Paulo;SP;2023-01-19;intermediario
+842;Tatiane Santos Costa;Fortaleza;CE;2021-06-20;basico
+843;Bruno Araújo Araújo;Curitiba;PR;2024-08-07;basico
+844;Bruno Nunes Silva;Belo Horizonte;MG;2022-01-19;completo
+845;Patrícia Moreira Mendes;São Paulo;SP;2023-10-06;basico
+846;Eduarda Freitas Barbosa;Brasília;DF;2025-05-05;completo
+847;Tatiane Moreira Nunes;Belo Horizonte;MG;2021-09-24;intermediario
+848;Bruno Moreira Martins;Salvador;BA;2023-08-20;intermediario
+849;Simone Moreira Souza;São Paulo;SP;2024-09-03;intermediario
+850;Rodrigo Souza Ribeiro;Vitória;ES;2023-06-15;basico
+851;Henrique Ramos Santos;Campinas;SP;2022-08-09;intermediario
+852;Simone Lima Nunes;Campinas;SP;2024-01-16;completo
+853;Diego Carvalho Dias;Brasília;DF;2025-05-26;basico
+854;Yasmin Freitas Mendes;Florianópolis;SC;2023-03-27;completo
+855;Sabrina Ribeiro Costa;Campinas;SP;2022-07-27;completo
+856;Larissa Dias Machado;Belo Horizonte;MG;2022-06-24;basico
+857;Pedro Araújo Mendes;Recife;PE;2023-09-25;intermediario
+858;Zeca Lima Barbosa;Brasília;DF;2023-01-21;basico
+859;Henrique Teixeira Silva;Niterói;RJ;2024-11-09;intermediario
+860;Renato Lopes Silva;Curitiba;PR;2024-09-06;completo
+861;Wanessa Souza Carvalho;Recife;PE;2024-07-04;completo
+862;Lucas Araújo Machado;Recife;PE;2024-11-05;completo
+863;Quésia Carvalho Oliveira;Fortaleza;CE;2024-06-03;basico
+864;Rodrigo Ribeiro Martins;Londrina;PR;2023-01-14;intermediario
+865;Diego Ribeiro Barbosa;São Paulo;SP;2022-03-10;basico
+866;Rodrigo Almeida Rocha;Brasília;DF;2022-06-29;completo
+867;Tatiane Carvalho Ribeiro;Brasília;DF;2023-12-25;basico
+868;Bruno Machado Oliveira;Fortaleza;CE;2022-01-10;basico
+869;Henrique Santos Moreira;São Paulo;SP;2024-05-20;basico
+870;Mariana Moreira Dias;Campinas;SP;2021-07-31;basico
+871;Ana Ribeiro Silva;Recife;PE;2024-03-27;basico
+872;Carla Martins Costa;São Paulo;SP;2023-08-17;basico
+873;Diego Gomes Martins;Vitória;ES;2022-02-09;completo
+874;Larissa Nunes Carvalho;Niterói;RJ;2021-09-10;completo
+875;Quésia Oliveira Carvalho;Recife;PE;2021-06-26;basico
+876;Ursula Silva Machado;Brasília;DF;2023-03-30;completo
+877;Sabrina Teixeira Costa;Belo Horizonte;MG;2023-03-31;intermediario
+878;Simone Carvalho Lopes;Rio de Janeiro;RJ;2021-12-19;completo
+879;Sabrina Dias Lima;Porto Alegre;RS;2021-02-04;intermediario
+880;Larissa Pereira Silva;Londrina;PR;2025-03-27;intermediario
+881;Pedro Mendes Lopes;Belo Horizonte;MG;2023-07-13;intermediario
+882;Simone Barbosa Machado;Porto Alegre;RS;2024-09-27;basico
+883;Rafael Martins Pereira;Florianópolis;SC;2025-10-17;intermediario
+884;Patrícia Ribeiro Pereira;Belo Horizonte;MG;2022-10-27;completo
+885;Mariana Dias Costa;Campinas;SP;2024-07-13;completo
+886;Mariana Almeida Rocha;Niterói;RJ;2022-10-18;intermediario
+887;Yasmin Nunes Santos;Belo Horizonte;MG;2022-10-06;intermediario
+888;Mariana Nunes Lima;São Paulo;SP;2025-12-03;completo
+889;Carla Almeida Nunes;São Paulo;SP;2022-10-14;basico
+890;Xavier Santos Nunes;Salvador;BA;2024-02-13;basico
+891;Gabriela Cardoso Rocha;Rio de Janeiro;RJ;2022-12-10;intermediario
+892;Eduarda Almeida Mendes;Vitória;ES;2021-11-12;basico
+893;Pedro Moreira Cardoso;Rio de Janeiro;RJ;2025-04-27;intermediario
+894;Bruno Lopes Almeida;São Paulo;SP;2025-05-30;basico
+895;Patrícia Martins Rocha;Recife;PE;2022-11-10;intermediario
+896;Mariana Freitas Oliveira;Brasília;DF;2022-10-26;intermediario
+897;Rodrigo Lima Machado;Rio de Janeiro;RJ;2024-06-22;completo
+898;Ana Silva Oliveira;Campinas;SP;2024-08-26;intermediario
+899;Thiago Costa Rocha;Campinas;SP;2022-12-23;intermediario
+900;Renato Silva Barbosa;Curitiba;PR;2024-04-10;completo
+901;Zeca Gomes Lopes;Belo Horizonte;MG;2022-02-21;intermediario
+902;Xavier Silva Barbosa;Rio de Janeiro;RJ;2023-05-22;intermediario
+903;Nelson Santos Lopes;São Paulo;SP;2023-08-02;basico
+904;Henrique Oliveira Lima;Uberlândia;MG;2021-12-22;intermediario
+905;Renato Rocha Mendes;Vitória;ES;2022-03-03;intermediario
+906;Quésia Oliveira Carvalho;Porto Alegre;RS;2022-08-12;intermediario
+907;  Gabriela Barbosa Costa ;Uberlândia;MG;2025-01-14;completo
+908;Gustavo Carvalho Ribeiro;São Paulo;SP;2024-12-29;completo
+909;Larissa Barbosa Pereira;Rio de Janeiro;RJ;2024-12-25;completo
+910;Quésia Costa Moreira;Rio de Janeiro;RJ;2024-11-18;intermediario
+911;Ursula Cardoso Lopes;Fortaleza;CE;2022-06-06;completo
+912;Zeca Almeida Lima;Brasília;DF;2025-10-29;completo
+913;Sabrina Martins Ribeiro;Brasília;DF;2021-01-30;basico
+914;Renato Machado Carvalho;Manaus;AM;2024-09-08;intermediario
+915;Xavier Ramos Silva;Manaus;AM;2023-07-18;basico
+916;Mariana Cardoso Araújo;Vitória;ES;2021-06-09;basico
+917;Patrícia Martins Souza;São Paulo;SP;2022-10-12;basico
+918;Pedro Gomes Freitas;São Paulo;SP;2023-07-25;intermediario
+919;Felipe Santos Santos;Rio de Janeiro;RJ;2021-08-09;basico
+920;Thiago Ramos Dias;Curitiba;PR;2023-01-15;basico
+921;Renato Freitas Dias;São Paulo;SP;2021-11-03;basico
+922;Vitor Costa Ramos;Goiânia;GO;2024-03-03;intermediario
+923;Patrícia Freitas Ramos;Porto Alegre;RS;2024-04-03;completo
+924;Mariana Santos Freitas;Curitiba;PR;2021-05-01;completo
+925;Quésia Lopes Moreira;São Paulo;SP;2023-06-29;intermediario
+926;João Almeida Dias;Rio de Janeiro;RJ;2024-01-14;basico
+927;Nelson Ribeiro Lima;São Paulo;SP;2023-05-07;completo
+928;Wanessa Silva Oliveira;Brasília;DF;2023-03-21;basico
+929;Bruno Cardoso Silva;Londrina;PR;2021-02-04;completo
+930;Olívia Santos Rocha;Recife;PE;2022-08-06;intermediario
+931;Bruno Silva Gomes;Rio de Janeiro;RJ;2023-11-15;intermediario
+932;Yasmin Oliveira Araújo;Niterói;RJ;2024-02-15;basico
+933;Renato Dias Cardoso;Belo Horizonte;MG;2022-08-14;basico
+934;Lucas Lopes Santos;Recife;PE;2021-11-23;intermediario
+935;Vitor Gomes Silva;Fortaleza;CE;2023-09-17;intermediario
+936;Gustavo Moreira Lima;Campinas;SP;2021-04-16;completo
+937;Bruno Nunes Barbosa;Florianópolis;SC;2025-02-20;intermediario
+938;Bruno Ramos Moreira;São Paulo;SP;2021-03-29;intermediario
+939;Quésia Lima Costa;Brasília;DF;2025-01-19;basico
+940;Pedro Souza Carvalho;São Paulo;SP;2022-03-27;intermediario
+941;Henrique Oliveira Santos;Rio de Janeiro;RJ;2024-10-28;basico
+942;Mariana Carvalho Almeida;Goiânia;GO;2021-09-29;intermediario
+943;  Yasmin Barbosa Pereira ;Campinas;SP;2021-07-15;intermediario
+944;Larissa Cardoso Martins;Belo Horizonte;MG;2023-07-04;completo
+945;Bruno Machado Cardoso;Belo Horizonte;MG;2024-05-07;intermediario
+946;Quésia Pereira Oliveira;Rio de Janeiro;RJ;2024-12-26;basico
+947;Karen Lima Lima;Salvador;BA;2023-01-06;completo
+948;Olívia Souza Almeida;Goiânia;GO;2022-04-13;intermediario
+949;Tatiane Freitas Silva;Brasília;DF;2021-09-01;intermediario
+950;Xavier Ramos Rocha;Rio de Janeiro;RJ;2022-07-05;intermediario
+951;Nelson Araújo Lima;Curitiba;PR;2021-02-02;completo
+952;Nelson Lopes Dias;Rio de Janeiro;RJ;2022-04-29;basico
+953;Pedro Santos Machado;Rio de Janeiro;RJ;2024-11-02;intermediario
+954;Felipe Cardoso Ribeiro;São Paulo;SP;2023-06-06;completo
+955;João Pereira Carvalho;Florianópolis;SC;2023-10-01;basico
+956;Xavier Gomes Silva;Brasília;DF;2023-06-18;completo
+957;João Pereira Gomes;Fortaleza;CE;2023-07-06;intermediario
+958;Rodrigo Ramos Ramos;Curitiba;PR;2021-06-29;basico
+959;Diego Araújo Souza;Uberlândia;MG;2022-08-28;basico
+960;Rafael Rocha Teixeira;Curitiba;PR;2024-05-25;completo
+961;Lucas Silva Martins;Curitiba;PR;2022-12-03;completo
+962;Olívia Dias Oliveira;Belo Horizonte;MG;2021-08-18;basico
+963;Vitor Gomes Cardoso;São Paulo;SP;2023-08-02;basico
+964;Larissa Lima Cardoso;São Paulo;SP;2024-06-14;basico
+965;Eduarda Ramos Araújo;Vitória;ES;2024-09-22;basico
+966;Marcos Teixeira Dias;Uberlândia;MG;2025-03-17;intermediario
+967;Nelson Cardoso Martins;Vitória;ES;2022-08-31;basico
+968;  Xavier Dias Martins ;São Paulo;SP;2023-03-07;basico
+969;Eduarda Ribeiro Lopes;Curitiba;PR;2021-10-18;basico
+970;Sabrina Dias Costa;Campinas;SP;2023-03-02;intermediario
+971;Yasmin Araújo Lima;Rio de Janeiro;RJ;2026-01-21;intermediario
+972;Felipe Carvalho Rocha;São Paulo;SP;2024-08-31;intermediario
+973;João Costa Costa;São Paulo;SP;2025-08-29;intermediario
+974;Karen Cardoso Araújo;Florianópolis;SC;2021-06-26;completo
+975;Quésia Pereira Barbosa;Rio de Janeiro;RJ;2021-09-10;intermediario
+976;Gustavo Cardoso Martins;Porto Alegre;RS;2024-05-08;completo
+977;Karen Almeida Silva;Belo Horizonte;MG;2024-08-12;intermediario
+978;Bruno Teixeira Freitas;Belo Horizonte;MG;2024-12-24;basico
+979;Gustavo Dias Lopes;Curitiba;PR;2026-01-11;completo
+980;Olívia Costa Costa;Campinas;SP;2022-08-22;intermediario
+981;Isabela Cardoso Silva;Manaus;AM;2022-03-05;intermediario
+982;Gustavo Teixeira Carvalho;Goiânia;GO;2022-07-23;basico
+983;Yasmin Santos Gomes;Recife;PE;2026-02-27;intermediario
+984;Diego Oliveira Silva;Belo Horizonte;MG;2024-12-17;completo
+985;Patrícia Cardoso Machado;São Paulo;SP;2025-01-02;basico
+986;Larissa Ramos Ramos;Florianópolis;SC;2023-06-15;basico
+987;  Ana Teixeira Cardoso ;Rio de Janeiro;RJ;2022-09-25;basico
+988;Felipe Santos Ramos;São Paulo;SP;2023-11-09;intermediario
+989;Tatiane Almeida Souza;Rio de Janeiro;RJ;2022-05-31;completo
+990;Lucas Silva Moreira;Fortaleza;CE;2024-10-04;intermediario
+991;Nelson Souza Ramos;Porto Alegre;RS;2023-08-22;completo
+992;Renato Machado Ramos;Recife;PE;2022-07-10;intermediario
+993;Ana Teixeira Teixeira;Fortaleza;CE;2026-01-02;intermediario
+994;Patrícia Costa Carvalho;Campinas;SP;2023-02-15;basico
+995;Fernanda Souza Nunes;Florianópolis;SC;2024-12-12;basico
+996;Patrícia Teixeira Rocha;Belo Horizonte;MG;2024-10-03;intermediario
+997;Marcos Machado Teixeira;Porto Alegre;RS;2021-10-05;basico
+998;Eduarda Costa Ribeiro;São Paulo;SP;2022-05-21;basico
+999;Mariana Carvalho Lima;Manaus;AM;2025-09-24;completo
+1000;Xavier Oliveira Teixeira;Rio de Janeiro;RJ;2022-08-11;intermediario
+1001;Xavier Ramos Silva;São Paulo;SP;2023-07-20;basico
+1002;Karen Machado Araújo;Belo Horizonte;MG;2022-04-10;intermediario
+1003;Thiago Silva Teixeira;São Paulo;SP;2024-02-16;intermediario
+1004;Isabela Ramos Carvalho;São Paulo;SP;2022-04-17;completo
+1005;Gabriela Rocha Martins;Porto Alegre;RS;2024-11-16;intermediario
+1006;Quésia Lopes Carvalho;Belo Horizonte;MG;2023-11-01;basico
+1007;Nelson Dias Pereira;Florianópolis;SC;2024-02-09;basico
+1008;Simone Lima Costa;Rio de Janeiro;RJ;2024-10-09;basico
+1009;Ana Almeida Rocha;Recife;PE;2023-07-24;intermediario
+1010;Yasmin Machado Teixeira;Belo Horizonte;MG;2022-10-06;intermediario
+1011;Lucas Mendes Pereira;Salvador;BA;2021-07-29;intermediario
+1012;Henrique Almeida Barbosa;Porto Alegre;RS;2024-10-25;intermediario
+1013;Henrique Machado Costa;Belo Horizonte;MG;2024-12-03;intermediario
+1014;Nelson Dias Gomes;Florianópolis;SC;2026-01-05;basico
+1015;Olívia Ramos Gomes;Rio de Janeiro;RJ;2024-02-29;basico
+1016;Diego Cardoso Moreira;São Paulo;SP;2021-11-07;intermediario
+1017;Henrique Freitas Carvalho;Salvador;BA;2025-06-18;intermediario
+1018;Felipe Pereira Moreira;Goiânia;GO;2022-08-23;completo
+1019;Henrique Martins Cardoso;São Paulo;SP;2022-06-26;basico
+1020;Simone Araújo Machado;Belo Horizonte;MG;2024-02-01;intermediario
+1021;Karen Freitas Costa;Brasília;DF;2022-03-26;basico
+1022;Carla Cardoso Cardoso;Recife;PE;2024-03-03;intermediario
+1023;Fernanda Lopes Oliveira;Manaus;AM;2022-09-21;basico
+1024;Vitor Moreira Dias;Curitiba;PR;2025-03-02;intermediario
+1025;Ana Souza Nunes;Salvador;BA;2024-05-07;basico
+1026;Simone Pereira Souza;Rio de Janeiro;RJ;2021-09-10;basico
+1027;Olívia Ribeiro Ramos;Florianópolis;SC;2024-09-07;intermediario
+1028;Fernanda Barbosa Lopes;Niterói;RJ;2022-10-28;intermediario
+1029;Isabela Ramos Martins;Recife;PE;2026-04-08;intermediario
+1030;Quésia Souza Pereira;Belo Horizonte;MG;2022-10-16;intermediario
+1031;Gabriela Araújo Pereira;Curitiba;PR;2024-03-30;completo
+1032;Diego Dias Freitas;Recife;PE;2023-01-05;basico
+1033;Carla Rocha Ramos;Curitiba;PR;2022-09-13;intermediario
+1034;Olívia Pereira Souza;Brasília;DF;2022-12-24;completo
+1035;Fernanda Gomes Oliveira;Belo Horizonte;MG;2025-06-05;intermediario
+1036;Tatiane Mendes Moreira;Porto Alegre;RS;2022-11-14;intermediario
+1037;Carla Oliveira Lima;Rio de Janeiro;RJ;2022-02-04;intermediario
+1038;Felipe Barbosa Carvalho;Belo Horizonte;MG;2024-06-30;basico
+1039;Marcos Oliveira Cardoso;Belo Horizonte;MG;2022-06-14;intermediario
+1040;Fernanda Santos Nunes;São Paulo;SP;2025-03-08;intermediario
+1041;Rafael Oliveira Ribeiro;São Paulo;SP;2024-03-25;completo
+1042;Patrícia Freitas Carvalho;Salvador;BA;2024-01-06;completo
+1043;Diego Costa Freitas;Salvador;BA;2024-05-12;basico
+1044;Thiago Gomes Silva;Salvador;BA;2025-05-27;basico
+1045;Patrícia Martins Barbosa;São Paulo;SP;2023-10-26;intermediario
+1046;Simone Rocha Lopes;Rio de Janeiro;RJ;2022-09-01;intermediario
+1047;Thiago Almeida Lopes;Campinas;SP;2025-03-31;intermediario
+1048;Wanessa Teixeira Lima;Fortaleza;CE;2024-04-20;intermediario
+1049;Xavier Rocha Oliveira;Brasília;DF;2023-11-29;intermediario
+1050;Isabela Machado Rocha;Rio de Janeiro;RJ;2021-05-29;completo
+1051;Patrícia Pereira Lima;Salvador;BA;2024-05-04;intermediario
+1052;Fernanda Gomes Machado;São Paulo;SP;2023-02-09;basico
+1053;Renato Almeida Lopes;Rio de Janeiro;RJ;2021-02-13;intermediario
+1054;Patrícia Santos Oliveira;São Paulo;SP;2021-01-11;intermediario
+1055;Eduarda Cardoso Santos;Rio de Janeiro;RJ;2022-05-20;basico
+1056;João Gomes Santos;Salvador;BA;2021-02-16;basico
+1057;Lucas Nunes Ramos;Brasília;DF;2023-06-11;intermediario
+1058;Quésia Cardoso Barbosa;Campinas;SP;2021-05-22;intermediario
+1059;Quésia Barbosa Lopes;Curitiba;PR;2022-09-12;completo
+1060;Carla Araújo Souza;Salvador;BA;2022-12-01;intermediario
+1061;Tatiane Dias Souza;Vitória;ES;2021-12-04;basico
+1062;Vitor Gomes Souza;Porto Alegre;RS;2022-10-07;intermediario
+1063;Larissa Carvalho Silva;Rio de Janeiro;RJ;2022-09-03;intermediario
+1064;Vitor Carvalho Nunes;Porto Alegre;RS;2024-09-23;completo
+1065;Felipe Mendes Gomes;Rio de Janeiro;RJ;2025-07-01;intermediario
+1066;Olívia Mendes Barbosa;Vitória;ES;2025-01-20;intermediario
+1067;Ana Rocha Nunes;Belo Horizonte;MG;2021-09-24;completo
+1068;Karen Pereira Souza;Salvador;BA;2024-11-07;intermediario
+1069;Simone Silva Rocha;São Paulo;SP;2025-01-28;basico
+1070;Simone Almeida Lima;Belo Horizonte;MG;2021-03-30;intermediario
+1071;Zeca Dias Silva;Brasília;DF;2022-08-14;intermediario
+1072;Ursula Silva Carvalho;Porto Alegre;RS;2024-07-06;intermediario
+1073;Karen Mendes Ramos;Belo Horizonte;MG;2022-06-03;completo
+1074;Yasmin Cardoso Silva;Florianópolis;SC;2024-09-11;basico
+1075;Carla Teixeira Gomes;Brasília;DF;2023-12-03;intermediario
+1076;Rafael Moreira Almeida;Rio de Janeiro;RJ;2024-04-19;basico
+1077;Xavier Cardoso Costa;Curitiba;PR;2025-12-12;basico
+1078;Yasmin Pereira Ribeiro;Uberlândia;MG;2024-11-16;intermediario
+1079;Patrícia Ramos Souza;Porto Alegre;RS;2021-09-05;completo
+1080;Wanessa Rocha Dias;Rio de Janeiro;RJ;2022-03-26;intermediario
+1081;Patrícia Souza Cardoso;Rio de Janeiro;RJ;2023-12-08;intermediario
+1082;  João Santos Martins ;Florianópolis;SC;2022-02-04;basico
+1083;Ana Dias Rocha;Florianópolis;SC;2023-10-28;intermediario
+1084;Rafael Silva Teixeira;Goiânia;GO;2023-10-18;intermediario
+1085;Bruno Costa Carvalho;Vitória;ES;2021-09-02;completo
+1086;Yasmin Gomes Mendes;Recife;PE;2023-06-02;intermediario
+1087;Fernanda Teixeira Silva;Fortaleza;CE;2022-03-18;completo
+1088;Marcos Lima Machado;Fortaleza;CE;2022-09-07;completo
+1089;Larissa Oliveira Oliveira;Uberlândia;MG;2023-08-28;intermediario
+1090;Yasmin Santos Ramos;Belo Horizonte;MG;2025-03-17;intermediario
+1091;Sabrina Rocha Freitas;Rio de Janeiro;RJ;2021-10-01;intermediario
+1092;Henrique Barbosa Ramos;Porto Alegre;RS;2024-08-28;completo
+1093;Ana Pereira Santos;Rio de Janeiro;RJ;2023-10-31;intermediario
+1094;Lucas Santos Pereira;Rio de Janeiro;RJ;2023-07-02;intermediario
+1095;Simone Martins Almeida;Londrina;PR;2022-09-19;intermediario
+1096;Olívia Ramos Araújo;Belo Horizonte;MG;2023-10-07;intermediario
+1097;Quésia Lopes Silva;Campinas;SP;2021-11-03;completo
+1098;Quésia Cardoso Araújo;Goiânia;GO;2022-08-20;completo
+1099;Tatiane Machado Almeida;Brasília;DF;2024-06-21;basico
+1100;Renato Costa Lima;São Paulo;SP;2023-11-16;basico
+1101;Larissa Silva Almeida;São Paulo;SP;2024-02-21;completo
+1102;Wanessa Gomes Freitas;Rio de Janeiro;RJ;2026-05-06;intermediario
+1103;Isabela Barbosa Santos;Fortaleza;CE;2022-07-20;completo
+1104;Henrique Pereira Cardoso;Goiânia;GO;2024-03-27;intermediario
+1105;Henrique Nunes Almeida;São Paulo;SP;2021-12-08;completo
+1106;Thiago Freitas Freitas;Fortaleza;CE;2025-12-14;intermediario
+1107;Ana Teixeira Lopes;São Paulo;SP;2022-11-27;basico
+1108;Xavier Pereira Nunes;Belo Horizonte;MG;2023-03-30;basico
+1109;Wanessa Nunes Gomes;Manaus;AM;2021-04-01;intermediario
+1110;Sabrina Nunes Martins;Campinas;SP;2023-10-31;basico
+1111;Patrícia Moreira Ribeiro;São Paulo;SP;2021-09-14;completo
+1112;Vitor Cardoso Araújo;Belo Horizonte;MG;2025-11-16;intermediario
+1113;  Zeca Santos Carvalho ;Porto Alegre;RS;2022-12-17;intermediario
+1114;Yasmin Machado Nunes;Florianópolis;SC;2021-12-29;basico
+1115;Xavier Almeida Moreira;Manaus;AM;2023-05-04;completo
+1116;Mariana Souza Costa;São Paulo;SP;2022-05-23;intermediario
+1117;Vitor Ramos Araújo;São Paulo;SP;2022-11-03;completo
+1118;Tatiane Teixeira Rocha;Fortaleza;CE;2024-11-04;completo
+1119;Renato Gomes Martins;Rio de Janeiro;RJ;2023-04-30;intermediario
+1120;Zeca Dias Barbosa;Brasília;DF;2022-09-18;completo
+1121;Pedro Ramos Souza;Salvador;BA;2025-09-12;intermediario
+1122;Bruno Martins Silva;São Paulo;SP;2023-01-24;intermediario
+1123;Lucas Rocha Gomes;Goiânia;GO;2024-08-15;basico
+1124;Henrique Ribeiro Dias;São Paulo;SP;2021-06-17;basico
+1125;Gustavo Teixeira Barbosa;Belo Horizonte;MG;2021-11-21;intermediario
+1126;Eduarda Costa Martins;Curitiba;PR;2021-07-08;intermediario
+1127;Isabela Moreira Carvalho;Uberlândia;MG;2023-12-08;intermediario
+1128;Simone Costa Araújo;Salvador;BA;2025-03-07;completo
+1129;Zeca Lima Teixeira;Porto Alegre;RS;2023-11-07;intermediario
+1130;Ursula Nunes Martins;Manaus;AM;2026-04-10;basico
+1131;Fernanda Teixeira Pereira;Manaus;AM;2023-04-28;intermediario
+1132;Thiago Machado Costa;Curitiba;PR;2025-02-22;basico
+1133;Sabrina Cardoso Costa;São Paulo;SP;2022-07-15;completo
+1134;Sabrina Barbosa Pereira;Recife;PE;2022-09-25;intermediario
+1135;Gabriela Rocha Pereira;Vitória;ES;2022-05-22;intermediario
+1136;Gustavo Barbosa Moreira;Rio de Janeiro;RJ;2022-01-30;intermediario
+1137;Nelson Ribeiro Araújo;Belo Horizonte;MG;2025-06-21;intermediario
+1138;Yasmin Carvalho Ribeiro;Belo Horizonte;MG;2021-06-24;intermediario
+1139;Felipe Barbosa Nunes;São Paulo;SP;2021-11-21;basico
+1140;Sabrina Costa Costa;Salvador;BA;2025-12-11;intermediario
+1141;Nelson Almeida Lima;Rio de Janeiro;RJ;2025-02-12;completo
+1142;Fernanda Almeida Costa;Fortaleza;CE;2022-08-09;basico
+1143;Vitor Mendes Martins;Goiânia;GO;2023-12-16;intermediario
+1144;Xavier Oliveira Barbosa;Goiânia;GO;2022-11-17;basico
+1145;Carla Santos Rocha;Belo Horizonte;MG;2024-10-31;intermediario
+1146;Henrique Silva Pereira;Rio de Janeiro;RJ;2022-03-22;basico
+1147;Patrícia Rocha Carvalho;Recife;PE;2021-12-09;completo
+1148;Larissa Carvalho Freitas;Fortaleza;CE;2022-09-22;basico
+1149;Mariana Silva Oliveira;Uberlândia;MG;2025-06-29;intermediario
+1150;João Pereira Santos;Brasília;DF;2021-07-13;basico
+1151;Nelson Ramos Lima;São Paulo;SP;2024-09-26;intermediario
+1152;Isabela Ramos Lima;Brasília;DF;2022-12-25;basico
+1153;Simone Dias Lopes;São Paulo;SP;2022-04-16;intermediario
+1154;Thiago Rocha Lima;São Paulo;SP;2025-06-08;completo
+1155;Ursula Nunes Ramos;Curitiba;PR;2021-11-17;basico
+1156;Diego Santos Silva;São Paulo;SP;2024-05-29;completo
+1157;Patrícia Oliveira Machado;São Paulo;SP;2025-08-24;intermediario
+1158;Mariana Ribeiro Ramos;São Paulo;SP;2023-11-14;intermediario
+1159;Zeca Barbosa Machado;Belo Horizonte;MG;2026-05-06;intermediario
+1160;Marcos Dias Almeida;Fortaleza;CE;2021-09-17;basico
+1161;Larissa Moreira Lopes;São Paulo;SP;2022-01-29;intermediario
+1162;Gustavo Barbosa Almeida;Porto Alegre;RS;2024-03-09;basico
+1163;Gustavo Ramos Santos;Goiânia;GO;2025-02-07;intermediario
+1164;Wanessa Dias Cardoso;São Paulo;SP;2025-10-06;intermediario
+1165;Larissa Costa Ramos;São Paulo;SP;2025-12-07;completo
+1166;Wanessa Oliveira Araújo;BRASÍLIA;DF;2024-03-25;basico
+1167;Eduarda Lopes Teixeira;Goiânia;GO;2025-04-02;completo
+1168;Rodrigo Dias Carvalho;Curitiba;PR;2021-05-21;basico
+1169;Olívia Lopes Santos;Goiânia;GO;2021-12-29;intermediario
+1170;Tatiane Gomes Rocha;São Paulo;SP;2021-07-03;intermediario
+1171;Xavier Oliveira Santos;Belo Horizonte;MG;2023-07-10;basico
+1172;Felipe Teixeira Souza;Recife;PE;2023-11-05;basico
+1173;Vitor Oliveira Teixeira;Rio de Janeiro;RJ;2021-10-07;intermediario
+1174;Larissa Gomes Lima;Recife;PE;2024-03-23;basico
+1175;Pedro Moreira Cardoso;Uberlândia;MG;2022-12-14;intermediario
+1176;Wanessa Rocha Dias;Recife;PE;2023-04-03;completo
+1177;Henrique Lima Lopes;Belo Horizonte;MG;2024-01-20;intermediario
+1178;Ursula Freitas Dias;Niterói;RJ;2023-05-19;basico
+1179;Pedro Rocha Moreira;Campinas;SP;2023-03-24;basico
+1180;Gabriela Martins Cardoso;Campinas ;SP;2021-06-02;basico
+1181;Diego Souza Pereira;Recife;PE;2021-08-30;intermediario
+1182;Ursula Lima Gomes;São Paulo;SP;2021-05-16;intermediario
+1183;Eduarda Costa Silva;São Paulo;SP;2022-02-02;basico
+1184;Renato Martins Pereira;São Paulo;SP;2025-02-01;basico
+1185;Sabrina Lopes Mendes;São Paulo;SP;2022-03-07;intermediario
+1186;Tatiane Gomes Carvalho;Goiânia;GO;2022-10-01;intermediario
+1187;Lucas Ribeiro Machado;Belo Horizonte;MG;2023-11-30;intermediario
+1188;Eduarda Freitas Machado;Manaus;AM;2023-03-06;completo
+1189;Simone Dias Freitas;São Paulo;SP;2022-05-31;basico
+1190;Bruno Mendes Araújo;Salvador;BA;2023-11-04;intermediario
+1191;Gustavo Oliveira Lopes;Belo Horizonte;MG;2023-09-27;completo
+1192;Ursula Oliveira Araújo;Belo Horizonte;MG;2024-08-13;intermediario
+1193;Bruno Oliveira Barbosa;Brasília;DF;2022-05-26;completo
+1194;Renato Oliveira Costa;Vitória;ES;2022-12-23;completo
+1195;Nelson Barbosa Silva;brasília;DF;2022-12-18;intermediario
+1196;Wanessa Araújo Ramos;Campinas;SP;2022-02-16;intermediario
+1197;Karen Araújo Oliveira;Campinas;SP;2021-02-26;intermediario
+1198;Fernanda Mendes Almeida;Salvador;BA;2022-01-05;intermediario
+1199;Quésia Freitas Ribeiro;Rio de Janeiro;RJ;2024-05-20;intermediario
+1200;Isabela Costa Moreira;Recife;PE;2021-06-25;intermediario
+1201;Henrique Oliveira Pereira;Londrina;PR;2023-10-09;completo
+1202;Larissa Freitas Lopes;Curitiba;PR;2023-02-05;basico
+1203;João Martins Araújo;Goiânia;GO;2025-03-28;basico
+1204;Sabrina Silva Rocha;Salvador;BA;2022-08-03;intermediario
+1205;Bruno Costa Ribeiro;São Paulo;SP;2022-05-13;basico
+1206;Xavier Machado Moreira;São Paulo;SP;2021-09-23;intermediario
+1207;Pedro Barbosa Araújo;Porto Alegre;RS;2023-08-27;basico
+1208;Felipe Lopes Machado;Uberlândia;MG;2023-12-27;intermediario
+1209;Isabela Oliveira Pereira;Rio de Janeiro;RJ;2023-02-13;intermediario
+1210;Wanessa Silva Oliveira;Belo Horizonte;MG;2023-09-04;basico
+1211;Wanessa Santos Souza;Recife;PE;2024-02-01;basico
+1212;Ana Moreira Carvalho;Goiânia;GO;2023-02-26;intermediario
+1213;João Dias Pereira;Curitiba;PR;2023-04-07;intermediario
+1214;Sabrina Araújo Nunes;Niterói;RJ;2024-03-12;intermediario
+1215;  Vitor Nunes Lima ;Rio de Janeiro;RJ;2023-05-13;basico
+1216;Eduarda Barbosa Souza;Curitiba;PR;2026-05-02;basico
+1217;Pedro Dias Mendes;Rio de Janeiro;RJ;2025-07-31;basico
+1218;Wanessa Ramos Barbosa;Curitiba;PR;2023-07-15;basico
+1219;Pedro Costa Nunes;Salvador;BA;2021-05-18;completo
+1220;Renato Almeida Souza;São Paulo;SP;2023-08-11;basico
+1221;Ana Dias Nunes;São Paulo;SP;2024-08-02;basico
+1222;  Eduarda Silva Nunes ;Campinas;SP;2021-10-14;completo
+1223;Nelson Gomes Costa;Brasília;DF;2023-12-09;intermediario
+1224;Zeca Cardoso Souza;Porto Alegre;RS;2023-02-03;intermediario
+1225;Diego Barbosa Dias;São Paulo;SP;2023-04-04;intermediario
+1226;Felipe Santos Moreira;Brasília;DF;2023-03-17;completo
+1227;Pedro Oliveira Dias;Belo Horizonte;MG;2022-03-05;basico
+1228;Carla Lima Moreira;Uberlândia;MG;2022-10-24;basico
+1229;Henrique Souza Lopes;Florianópolis;SC;2023-08-02;completo
+1230;Henrique Araújo Mendes;São Paulo;SP;2024-08-31;completo
+1231;Larissa Mendes Almeida;Campinas;SP;2025-06-13;completo
+1232;Simone Silva Almeida;Londrina;PR;2024-08-19;intermediario
+1233;Gabriela Barbosa Machado;Campinas;SP;2023-01-30;completo
+1234;Patrícia Ramos Santos;Salvador;BA;2021-11-06;intermediario
+1235;  Marcos Cardoso Martins ;Campinas;SP;2022-10-14;intermediario
+1236;Diego Oliveira Machado;São Paulo;SP;2022-02-08;completo
+1237;Karen Dias Lopes;Campinas;SP;2023-12-22;basico
+1238;Rafael Lima Araújo;Belo Horizonte;MG;2021-04-04;basico
+1239;Isabela Pereira Mendes;São Paulo;SP;2022-09-14;intermediario
+1240;Mariana Moreira Cardoso;São Paulo;SP;2022-03-23;completo
+1241;Thiago Barbosa Pereira;Brasília;DF;2024-02-24;basico
+1242;Sabrina Cardoso Pereira;Rio de Janeiro;RJ;2025-08-31;completo
+1243;Isabela Moreira Ramos;Niterói;RJ;2023-06-17;intermediario
+1244;  Nelson Mendes Pereira ;São Paulo;SP;2022-08-31;intermediario
+1245;Thiago Lopes Martins;Niterói;RJ;2025-08-04;intermediario
+1246;Rafael Santos Barbosa;Rio de Janeiro;RJ;2023-03-13;completo
+1247;Ursula Ramos Lima;Porto Alegre;RS;2022-01-16;basico
+1248;Mariana Nunes Lopes;Campinas;SP;2021-07-22;intermediario
+1249;  Isabela Moreira Freitas ;Brasília;DF;2023-06-16;basico
+1250;Wanessa Gomes Lima;Florianópolis;SC;2022-08-27;completo
+1251;Karen Souza Santos;São Paulo;SP;2025-01-13;completo
+1252;  Pedro Santos Silva ;São Paulo;SP;2026-01-17;basico
+1253;Yasmin Souza Santos;São Paulo;SP;2021-11-07;basico
+1254;Ursula Lopes Cardoso;Porto Alegre;RS;2021-03-24;intermediario
+1255;Bruno Pereira Cardoso;São Paulo;SP;2022-09-04;intermediario
+1256;Zeca Carvalho Lopes;Brasília;DF;2023-07-26;completo
+1257;Rodrigo Cardoso Cardoso;Recife;PE;2021-11-29;intermediario
+1258;Patrícia Santos Moreira;Goiânia;GO;2022-08-17;intermediario
+1259;Fernanda Lima Silva;Curitiba;PR;2022-09-01;intermediario
+1260;Mariana Costa Lopes;Manaus;AM;2025-01-14;intermediario
+1261;Pedro Nunes Ramos;São Paulo;SP;2021-07-14;basico
+1262;Patrícia Cardoso Ramos;Belo Horizonte;MG;2022-02-23;basico
+1263;Yasmin Lima Cardoso;Rio de Janeiro;RJ;2023-03-10;intermediario
+1264;Lucas Almeida Nunes;Florianópolis;SC;2023-08-22;intermediario
+1265;Lucas Silva Ramos;Londrina;PR;2025-01-21;basico
+1266;Thiago Nunes Mendes;Fortaleza;CE;2022-12-16;intermediario
+1267;Wanessa Dias Teixeira;São Paulo;SP;2022-08-16;basico
+1268;Karen Mendes Cardoso;Vitória;ES;2021-07-04;intermediario
+1269;Gabriela Santos Freitas;Uberlândia;MG;2023-04-26;basico
+1270;Rodrigo Ramos Oliveira;Uberlândia;MG;2022-06-23;intermediario
+1271;Rodrigo Freitas Teixeira;Vitória;ES;2021-12-08;basico
+1272;Rafael Araújo Gomes;Niterói;RJ;2022-05-20;intermediario
+1273;Bruno Araújo Lima;Belo Horizonte;MG;2021-12-28;basico
+1274;Henrique Souza Martins;Londrina;PR;2021-12-04;intermediario
+1275;Bruno Freitas Machado;São Paulo;SP;2022-03-25;completo
+1276;Renato Ribeiro Pereira;Rio de Janeiro;RJ;2022-07-18;basico
+1277;Rafael Nunes Silva;Campinas;SP;2022-03-11;intermediario
+1278;Simone Gomes Mendes;São Paulo;SP;2024-08-31;intermediario
+1279;Carla Gomes Martins;Brasília;DF;2023-05-01;intermediario
+1280;Bruno Moreira Lopes;Londrina;PR;2021-07-23;intermediario
+1281;Sabrina Carvalho Dias;Niterói;RJ;2021-11-03;intermediario
+1282;Mariana Almeida Cardoso;Belo Horizonte;MG;2021-12-04;intermediario
+1283;Ursula Costa Gomes;Belo Horizonte;MG;2026-08-19;completo
+1284;Simone Barbosa Souza;Porto Alegre;RS;2022-08-26;completo
+1285;Simone Cardoso Costa;Florianópolis;SC;2023-04-16;basico
+1286;Gustavo Lopes Ramos;Florianópolis;SC;2021-03-17;intermediario
+1287;Nelson Lopes Mendes;Belo Horizonte;MG;2022-07-18;basico
+1288;Tatiane Barbosa Costa;Rio de Janeiro;RJ;2025-09-06;intermediario
+1289;Henrique Ramos Araújo;Belo Horizonte;MG;2022-03-15;basico
+1290;Fernanda Barbosa Barbosa;Londrina;PR;2025-03-02;basico
+1291;Carla Gomes Barbosa;Belo Horizonte;MG;2021-12-15;intermediario
+1292;Diego Pereira Rocha;Salvador;BA;2023-03-19;completo
+1293;Isabela Moreira Martins;Curitiba;PR;2023-11-08;basico
+1294;Olívia Oliveira Gomes;Rio de Janeiro;RJ;2022-04-06;intermediario
+1295;Sabrina Rocha Costa;Rio de Janeiro;RJ;2023-01-29;intermediario
+1296;Ana Lopes Lopes;Niterói;RJ;2024-10-23;completo
+1297;Rodrigo Ribeiro Dias;São Paulo;SP;2025-06-28;intermediario
+1298;Eduarda Machado Silva;São Paulo;SP;2025-07-02;basico
+1299;Quésia Freitas Cardoso;Recife;PE;2022-10-12;basico
+1300;Tatiane Araújo Oliveira;Belo Horizonte;MG;2024-10-05;intermediario
+1301;Ana Santos Souza;Campinas;SP;2022-06-15;basico
+1302;Pedro Souza Pereira;Curitiba;PR;2024-04-16;completo
+1303;Olívia Cardoso Nunes;Recife;PE;2021-11-05;completo
+1304;Carla Machado Barbosa;Rio de Janeiro;RJ;2022-11-02;completo
+1305;Mariana Carvalho Freitas;Goiânia;GO;2025-02-05;basico
+1306;Quésia Costa Gomes;FLORIANÓPOLIS;SC;2023-09-19;intermediario
+1307;Carla Santos Ribeiro;Porto Alegre;RS;2024-04-11;intermediario
+1308;Henrique Almeida Souza;Salvador;BA;2023-03-26;basico
+1309;Vitor Oliveira Lima;São Paulo;SP;2023-08-24;basico
+1310;Larissa Silva Costa;Florianópolis;SC;2023-11-23;basico
+1311;Rafael Ribeiro Almeida;Belo Horizonte;MG;2022-04-19;intermediario
+1312;Eduarda Gomes Cardoso;Florianópolis;SC;2025-10-21;completo
+1313;Ursula Lopes Moreira;Londrina;PR;2024-10-22;completo
+1314;Patrícia Gomes Dias;São Paulo;SP;2023-10-20;basico
+1315;Ursula Mendes Araújo;SÃO PAULO;SP;2023-10-06;intermediario
+1316;Olívia Souza Freitas;Salvador;BA;2021-07-14;basico
+1317;Pedro Teixeira Nunes;Curitiba;PR;2022-06-19;basico
+1318;Ana Nunes Araújo;São Paulo;SP;2023-10-04;basico
+1319;Isabela Costa Dias;Recife;PE;2023-08-30;intermediario
+1320;Diego Dias Freitas;Brasília;DF;2024-04-06;intermediario
+1321;Diego Silva Souza;Uberlândia;MG;2023-08-02;completo
+1322;Zeca Freitas Ramos;Belo Horizonte;MG;2025-04-09;completo
+1323;Bruno Araújo Souza;São Paulo;SP;2022-12-10;basico
+1324;Mariana Ribeiro Dias;Fortaleza;CE;2023-12-14;intermediario
+1325;Rodrigo Mendes Souza;Rio de Janeiro;RJ;2022-06-20;basico
+1326;Isabela Costa Costa;Brasília;DF;2024-06-10;intermediario
+1327;Mariana Dias Cardoso;Niterói;RJ;2023-02-14;intermediario
+1328;Fernanda Moreira Ribeiro;Londrina;PR;2023-01-05;basico
+1329;Gabriela Carvalho Teixeira;Rio de Janeiro;RJ;2021-08-03;basico
+1330;Larissa Carvalho Pereira;São Paulo;SP;2024-08-01;basico
+1331;Ana Souza Dias;Fortaleza;CE;2021-07-23;basico
+1332;Ursula Nunes Silva;Uberlândia;MG;2023-09-19;completo
+1333;Pedro Pereira Almeida;Curitiba;PR;2023-05-27;basico
+1334;Vitor Costa Nunes;Vitória;ES;2022-05-21;intermediario
+1335;Karen Araújo Martins;Vitória;ES;2022-06-18;completo
+1336;Nelson Santos Rocha;Brasília;DF;2023-05-15;intermediario
+1337;Larissa Nunes Cardoso;Campinas;SP;2024-11-03;intermediario
+1338;Renato Silva Teixeira;Porto Alegre;RS;2024-11-19;completo
+1339;Isabela Nunes Ramos;Brasília;DF;2025-05-14;basico
+1340;Rodrigo Gomes Mendes;Niterói;RJ;2024-01-30;basico
+1341;Vitor Santos Lima;São Paulo;SP;2022-06-06;intermediario
+1342;  Gustavo Machado Machado ;Fortaleza;CE;2023-03-31;intermediario
+1343;Nelson Almeida Mendes;Uberlândia;MG;2022-09-14;completo
+1344;Ana Machado Dias;Londrina;PR;2025-12-26;basico
+1345;Wanessa Gomes Ramos;Manaus;AM;2023-04-20;intermediario
+1346;  Marcos Souza Barbosa ;Porto Alegre;RS;2025-01-19;intermediario
+1347;Tatiane Souza Cardoso;Belo Horizonte;MG;2025-01-28;completo
+1348;Isabela Araújo Machado;Niterói;RJ;2024-01-20;basico
+1349;Rafael Silva Silva;Belo Horizonte;MG;2022-03-18;basico
+1350;Zeca Lopes Ribeiro;São Paulo;SP;2022-06-01;completo
+1351;Fernanda Martins Souza;Fortaleza;CE;2022-08-19;intermediario
+1352;Sabrina Ramos Costa;Goiânia;GO;2021-12-22;basico
+1353;Gustavo Nunes Carvalho;Rio de Janeiro;RJ;2023-03-31;basico
+1354;Yasmin Gomes Oliveira;Rio de Janeiro;RJ;2024-08-26;completo
+1355;Tatiane Carvalho Rocha;Brasília;DF;2023-08-31;intermediario
+1356;Marcos Oliveira Cardoso;São Paulo;SP;2021-11-26;intermediario
+1357;Mariana Barbosa Martins;Curitiba;PR;2022-10-30;completo
+1358;Patrícia Pereira Oliveira;Belo Horizonte;MG;2025-02-01;basico
+1359;Olívia Oliveira Costa;Salvador;BA;2022-04-26;basico
+1360;Xavier Mendes Moreira;São Paulo;SP;2025-06-08;intermediario
+1361;Lucas Mendes Gomes;Salvador;BA;2022-11-17;completo
+1362;Gabriela Cardoso Araújo;Niterói;RJ;2022-11-13;basico
+1363;Mariana Nunes Cardoso;Porto Alegre;RS;2022-04-10;intermediario
+1364;Henrique Oliveira Araújo;São Paulo;SP;2022-09-28;basico
+1365;Bruno Dias Gomes;Belo Horizonte;MG;2021-10-19;basico
+1366;Henrique Rocha Carvalho;Curitiba;PR;2024-06-10;completo
+1367;Nelson Lima Nunes;Campinas;SP;2024-11-08;basico
+1368;Rodrigo Dias Lima;São Paulo;SP;2022-07-20;basico
+1369;Simone Santos Ribeiro;Campinas;SP;2025-09-04;completo
+1370;Bruno Freitas Souza;Rio de Janeiro;RJ;2024-03-07;intermediario
+1371;Thiago Pereira Lima;São Paulo;SP;2021-02-25;intermediario
+1372;Vitor Mendes Silva;Florianópolis;SC;2022-12-27;completo
+1373;Felipe Ribeiro Lopes;Belo Horizonte;MG;2025-06-10;basico
+1374;Carla Pereira Gomes;Fortaleza;CE;2022-04-10;intermediario
+1375;Lucas Souza Barbosa;Vitória;ES;2021-04-11;intermediario
+1376;Vitor Pereira Moreira;São Paulo;SP;2025-03-06;basico
+1377;Bruno Cardoso Costa;Porto Alegre;RS;2023-02-28;intermediario
+1378;Henrique Pereira Freitas;Brasília;DF;2023-05-26;intermediario
+1379;Rafael Moreira Lima;Porto Alegre;RS;2021-05-06;completo
+1380;Bruno Silva Martins;Belo Horizonte;MG;2024-03-03;completo
+1381;Lucas Teixeira Teixeira;Belo Horizonte;MG;2022-06-29;completo
+1382;Karen Gomes Carvalho;São Paulo;SP;2022-11-04;intermediario
+1383;Xavier Dias Nunes;Curitiba;PR;2026-04-09;basico
+1384;Bruno Almeida Ramos;Manaus;AM;2022-06-23;completo
+1385;Lucas Pereira Pereira;Vitória;ES;2023-08-10;intermediario
+1386;Ana Teixeira Silva;São Paulo;SP;2023-12-06;intermediario
+1387;Ursula Carvalho Oliveira;Salvador;BA;2025-07-20;completo
+1388;Tatiane Cardoso Mendes;Rio de Janeiro;RJ;2021-09-24;basico
+1389;Fernanda Machado Moreira;Brasília;DF;2022-10-21;basico
+1390;Sabrina Moreira Martins;São Paulo;SP;2021-04-12;intermediario
+1391;Gabriela Carvalho Martins;Florianópolis;SC;2022-09-20;intermediario
+1392;Bruno Freitas Machado;Goiânia;GO;2022-12-26;basico
+1393;Olívia Araújo Freitas;São Paulo;SP;2023-08-22;intermediario
+1394;Pedro Moreira Araújo;São Paulo;SP;2023-04-02;completo
+1395;João Teixeira Pereira;Goiânia;GO;2023-02-06;intermediario
+1396;Henrique Moreira Moreira;São Paulo;SP;2024-12-04;basico
+1397;Gustavo Moreira Silva;Curitiba;PR;2022-05-16;intermediario
+1398;Simone Gomes Silva;Florianópolis;SC;2021-06-13;completo
+1399;Ursula Pereira Gomes;Londrina;PR;2022-02-22;completo
+1400;Quésia Souza Freitas;Belo Horizonte;MG;2023-05-14;basico
+1401;Rafael Ramos Martins;Belo Horizonte;MG;2022-03-07;completo
+1402;Ursula Mendes Lima;São Paulo;SP;2023-03-06;completo
+1403;Rodrigo Pereira Ramos;Vitória;ES;2022-08-15;intermediario
+1404;Wanessa Araújo Lima;Rio de Janeiro;RJ;2025-03-30;intermediario
+1405;Thiago Barbosa Ramos;Campinas;SP;2023-03-09;basico
+1406;Simone Araújo Carvalho;Rio de Janeiro;RJ;2024-01-15;intermediario
+1407;  Nelson Carvalho Silva ;Vitória;ES;2025-03-22;basico
+1408;Bruno Cardoso Costa;São Paulo;SP;2021-09-20;basico
+1409;Olívia Moreira Dias;Brasília;DF;2023-01-09;completo
+1410;Mariana Cardoso Santos;Salvador;BA;2023-06-03;basico
+1411;Quésia Oliveira Barbosa;Goiânia;GO;2023-04-13;completo
+1412;Diego Lopes Nunes;Vitória;ES;2023-10-24;intermediario
+1413;Isabela Dias Almeida;Goiânia;GO;2021-06-06;completo
+1414;Sabrina Pereira Araújo;Florianópolis;SC;2022-04-12;basico
+1415;Diego Santos Rocha;São Paulo;SP;2024-02-08;intermediario
+1416;Rafael Ribeiro Souza;Fortaleza;CE;2021-09-13;intermediario
+1417;Olívia Lopes Moreira;Curitiba;PR;2024-10-31;completo
+1418;Carla Lopes Gomes;Curitiba;PR;2024-10-11;basico
+1419;Ursula Silva Ribeiro;Brasília;DF;2022-08-12;basico
+1420;Patrícia Almeida Pereira;Vitória;ES;2023-05-16;completo
+1421;Diego Lopes Mendes;Salvador;BA;2022-11-09;basico
+1422;Bruno Lopes Mendes;Uberlândia;MG;2023-04-24;intermediario
+1423;Mariana Nunes Costa;Belo Horizonte;MG;2021-08-27;basico
+1424;Isabela Moreira Lima;Belo Horizonte;MG;2023-08-28;basico
+1425;Mariana Almeida Santos;Niterói;RJ;2021-09-19;intermediario
+1426;Renato Nunes Freitas;Belo Horizonte;MG;2024-06-08;intermediario
+1427;Sabrina Pereira Costa;São Paulo;SP;2022-09-08;intermediario
+1428;Mariana Lopes Lima;São Paulo;SP;2023-09-18;intermediario
+1429;Yasmin Santos Lopes;Fortaleza;CE;2021-05-28;intermediario
+1430;Wanessa Gomes Almeida;Belo Horizonte;MG;2022-04-22;completo
+1431;Mariana Lima Rocha;Florianópolis;SC;2023-07-13;basico
+1432;Tatiane Costa Cardoso;Porto Alegre;RS;2023-08-11;intermediario
+1433;Thiago Teixeira Teixeira;São Paulo;SP;2022-09-03;intermediario
+1434;Bruno Silva Machado;São Paulo;SP;2025-02-07;completo
+1435;Felipe Rocha Cardoso;Campinas;SP;2022-10-07;intermediario
+1436;Rafael Silva Silva;Vitória;ES;2023-12-12;intermediario
+1437;Xavier Machado Almeida;Campinas;SP;2021-11-05;intermediario
+1438;Thiago Lopes Mendes;Curitiba;PR;2023-11-29;intermediario
+1439;Sabrina Nunes Ramos;Florianópolis;SC;2024-02-09;completo
+1440;Patrícia Gomes Moreira;Vitória;ES;2023-08-13;intermediario
+1441;Lucas Lopes Oliveira;Campinas;SP;2023-10-14;intermediario
+1442;Henrique Almeida Lima;São Paulo;SP;2024-11-09;basico
+1443;Ursula Moreira Machado;São Paulo;SP;2023-06-05;intermediario
+1444;Rafael Dias Rocha;São Paulo;SP;2024-05-24;basico
+1445;Ana Moreira Silva;Campinas;SP;2022-12-14;completo
+1446;Thiago Ramos Teixeira;Londrina;PR;2021-11-05;intermediario
+1447;Rafael Ribeiro Mendes;Florianópolis;SC;2024-01-02;basico
+1448;Tatiane Carvalho Oliveira;Curitiba;PR;2025-10-14;basico
+1449;Ursula Dias Lopes;Porto Alegre;RS;2021-07-23;intermediario
+1450;Rodrigo Lima Costa;Campinas;SP;2025-11-06;completo
+1451;Larissa Almeida Martins;Fortaleza;CE;2022-03-31;intermediario
+1452;Karen Carvalho Rocha;Porto Alegre;RS;2023-01-16;basico
+1453;Karen Gomes Almeida;Brasília;DF;2022-02-14;intermediario
+1454;Diego Teixeira Machado;Florianópolis;SC;2024-08-06;completo
+1455;Rafael Lima Nunes;Rio de Janeiro;RJ;2024-08-13;completo
+1456;Sabrina Barbosa Rocha;Sao Paulo;SP;2023-03-06;basico
+1457;Zeca Souza Oliveira;Campinas;SP;2025-02-09;intermediario
+1458;Diego Santos Ramos;Belo Horizonte;MG;2025-01-13;completo
+1459;Zeca Nunes Moreira;Florianópolis;SC;2023-11-26;completo
+1460;Bruno Lima Teixeira;Niterói;RJ;2022-10-23;intermediario
+1461;Quésia Araújo Cardoso;Fortaleza;CE;2023-08-20;intermediario
+1462;Carla Teixeira Moreira;Curitiba;PR;2022-09-21;intermediario
+1463;Olívia Araújo Souza;Campinas;SP;2022-06-12;basico
+1464;Henrique Costa Freitas;Rio de Janeiro;RJ;2022-01-24;basico
+1465;Diego Ribeiro Santos;Porto Alegre;RS;2022-03-23;intermediario
+1466;João Silva Costa;Salvador;BA;2022-03-30;basico
+1467;  Zeca Teixeira Carvalho ;Belo Horizonte;MG;2023-08-05;intermediario
+1468;Yasmin Dias Machado;Campinas;SP;2023-10-22;completo
+1469;Renato Lima Rocha;Recife;PE;2022-11-02;completo
+1470;Patrícia Ribeiro Rocha;São Paulo;SP;2021-08-04;basico
+1471;Olívia Ribeiro Pereira;Florianópolis;SC;2023-03-15;basico
+1472;Bruno Cardoso Mendes;Campinas;SP;2026-05-27;intermediario
+1473;Wanessa Costa Silva;São Paulo;SP;2022-05-15;intermediario
+1474;Wanessa Pereira Barbosa;Uberlândia;MG;2024-02-19;basico
+1475;Gustavo Silva Rocha;Curitiba;PR;2023-05-01;completo
+1476;Larissa Almeida Mendes;Curitiba;PR;2024-10-04;basico
+1477;Renato Araújo Ribeiro;Belo Horizonte;MG;2021-04-16;basico
+1478;Xavier Dias Martins;Manaus;AM;2022-07-01;intermediario
+1479;Gabriela Cardoso Lima;Uberlândia;MG;2024-01-26;intermediario
+1480;Eduarda Souza Martins;Uberlândia;MG;2021-06-22;intermediario
+1481;Eduarda Almeida Costa;Belo Horizonte;MG;2023-03-29;intermediario
+1482;Quésia Teixeira Martins;São Paulo;SP;2021-09-01;completo
+1483;Thiago Santos Oliveira;Londrina;PR;2021-06-22;basico
+1484;Larissa Dias Silva;Campinas;SP;2023-11-23;intermediario
+1485;Thiago Silva Souza;Porto Alegre;RS;2024-02-12;basico
+1486;Nelson Nunes Dias;São Paulo;SP;2022-05-11;intermediario
+1487;Patrícia Pereira Pereira;Manaus;AM;2023-06-26;intermediario
+1488;Sabrina Freitas Cardoso;Belo Horizonte;MG;2025-01-13;intermediario
+1489;Xavier Oliveira Freitas;Brasília;DF;2023-03-20;basico
+1490;Larissa Rocha Almeida;Uberlândia;MG;2022-12-11;completo
+1491;Xavier Nunes Lopes;São Paulo;SP;2021-08-07;intermediario
+1492;Diego Araújo Moreira;Goiânia;GO;2023-04-06;completo
+1493;Mariana Freitas Souza;porto alegre;RS;2021-04-24;intermediario
+1494;Diego Teixeira Santos;Fortaleza;CE;2022-07-11;completo
+1495;Olívia Ribeiro Moreira;Belo Horizonte;MG;2022-05-02;intermediario
+1496;Ana Almeida Ramos;Porto Alegre;RS;2021-07-19;intermediario
+1497;Mariana Rocha Ramos;Brasília;DF;2023-06-27;intermediario
+1498;Vitor Cardoso Lopes;Porto Alegre;RS;2023-06-11;completo
+1499;Vitor Mendes Araújo;Rio de Janeiro;RJ;2021-07-31;intermediario
+1500;Renato Nunes Almeida;Salvador;BA;2022-07-02;intermediario
